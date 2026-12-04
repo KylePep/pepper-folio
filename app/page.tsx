@@ -2,17 +2,7 @@
 export default function Home() {
   return (
     <>
-      <header className="flex flex-1 flex-col w-full max-w-3xl mx-auto pt-10">
-        <h1>PEPPER-FOLIO</h1>
-        <nav>
-          <ul className="font-pixel-sans">
-            <li>Stuff</li>
-            <li>Things</li>
-          </ul>
-        </nav>
-      </header>
-
-      <main className="flex flex-1 w-full max-w-3xl flex-col mx-auto gap-16">
+      <main className="flex flex-1 w-full max-w-5xl flex-col mx-auto gap-16 py-16">
         <article className="flex flex-col gap-4">
           <h2>
             Next header
@@ -30,9 +20,7 @@ export default function Home() {
         </aside>
       </main>
 
-      <footer className="flex flex-1 flex-col w-full max-w-3xl mx-auto ">
-        <p>Copy right sub bro</p>
-      </footer>
+
     </>
   );
 }

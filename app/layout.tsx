@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Pixelify_Sans, Press_Start_2P } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/navbar";
+import { SiteBadge } from "@/components/siteBadge";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,7 +36,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${pixelSans.variable} ${pixelMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="h-screen flex flex-col overflow-hidden bg-red-500 relative" >
+        <SiteBadge />
+        <Navbar />
+        {children}
+        <footer className="hidden w-full max-w-3xl mx-auto ">
+          <p>Copy right sub bro</p>
+        </footer>
+      </body>
     </html>
   );
 }
