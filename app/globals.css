@@ -10,6 +10,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pixel-sans: var(--font-pixel-sans);
+  --font-pixel-mono: var(--font-pixel-mono);
 }
 
 @media (prefers-color-scheme: dark) {
