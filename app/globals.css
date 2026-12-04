@@ -16,7 +16,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #c06b36;
     --foreground: #ededed;
   }
 }
@@ -33,10 +33,102 @@ h3 {
   font-family: var(--font-pixel-mono);
 }
 
-p {
-  font-family: var(--font-pixel-sans);
-}
-
 h1 {
   font-size: 2rem;
+}
+
+/* --- Channel change --- */
+
+.channel-change {
+  transform-origin: center;
+  animation: channel-in 450ms ease-in-out;
+}
+
+@keyframes channel-in {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.02);
+    filter: brightness(3) contrast(2);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scaleY(0.02);
+  }
+
+  35% {
+    transform: scaleY(1.04) skewX(4deg);
+    filter: brightness(2) contrast(1.5);
+  }
+
+  50% {
+    transform: translateX(-6px) skewX(-3deg);
+  }
+
+  65% {
+    transform: translateX(4px);
+    filter: brightness(1.2);
+  }
+
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+.tv-static {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:
+    static-flicker 100ms steps(3) 5,
+    static-fade 550ms ease-out forwards;
+}
+
+@keyframes static-flicker {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+
+  33% {
+    background-position: 0 1px, -50px 30px;
+  }
+
+  66% {
+    background-position: 0 2px, 40px -60px;
+  }
+
+  100% {
+    background-position: 0 0, -20px 80px;
+  }
+}
+
+@keyframes static-fade {
+  0% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Respect users who turn off motion in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  .channel-change {
+    animation: none;
+  }
+
+  .tv-static {
+    display: none;
+  }
+
 }
