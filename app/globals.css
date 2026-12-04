@@ -26,3 +26,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-pixel-mono);
+}
+
+p {
+  font-family: var(--font-pixel-sans);
+}
+
+h1 {
+  font-size: 2rem;
+}

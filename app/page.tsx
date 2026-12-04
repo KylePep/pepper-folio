@@ -2,8 +2,8 @@
 export default function Home() {
   return (
     <>
-      <header className="flex flex-1 flex-col w-full max-w-3xl mx-auto">
-        <h1 className="text-4xl font-pixel-mono">PEPPER-FOLIO</h1>
+      <header className="flex flex-1 flex-col w-full max-w-3xl mx-auto pt-10">
+        <h1>PEPPER-FOLIO</h1>
         <nav>
           <ul className="font-pixel-sans">
             <li>Stuff</li>
@@ -14,23 +14,23 @@ export default function Home() {
 
       <main className="flex flex-1 w-full max-w-3xl flex-col mx-auto gap-16">
         <article className="flex flex-col gap-4">
-          <h2 className="font-pixel-mono">
+          <h2>
             Next header
           </h2>
           <p className="font-pixel-sans">Dun Dun DUNNNNNN</p>
           <section>
-            <h3 className="font-pixel-mono">Sub-section</h3>
+            <h3>Sub-section</h3>
             <p className="font-pixel-sans">details and things</p>
           </section>
         </article>
 
         <aside>
-          <h3 className="font-pixel-mono">Sidebar</h3>
+          <h3>Sidebar</h3>
           <p className="font-pixel-sans">Related links and widgets.</p>
         </aside>
       </main>
 
-      <footer className="flex flex-1 flex-col w-full max-w-3xl mx-auto font-pixel-mono">
+      <footer className="flex flex-1 flex-col w-full max-w-3xl mx-auto ">
         <p>Copy right sub bro</p>
       </footer>
     </>
