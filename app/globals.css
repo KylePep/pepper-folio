@@ -47,6 +47,20 @@ h1 {
       close);
 }
 
+.no-scrollbar {
+  overflow: auto;
+  /* Ensures the element remains scrollable */
+  scrollbar-width: none;
+  /* Firefox, Chrome 121+, Safari 18.2+, Edge 121+ */
+  -ms-overflow-style: none;
+  /* Legacy Internet Explorer and Edge */
+}
+
+/* Older Chrome, Safari, and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* --- Channel change --- */
 
 .channel-change {
@@ -170,6 +184,21 @@ h1 {
 
 .cart-return {
   animation: cart-return 400ms ease-out 150ms both;
+}
+
+.infinite-scroll {
+  animation: infinite-scroll 30s linear infinite;
+}
+
+/* infinite scroll background */
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 
