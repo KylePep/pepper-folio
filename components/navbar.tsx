@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import NavCart from "./NavCart";
 import NavConsole from "./NavConsole";
 import type { NavLink } from "./navTypes";
+import { useState } from "react";
 
 const CONSOLE_SLOT = "/playing";
 
@@ -18,13 +19,21 @@ const links: NavLink[] = [
 export default function Navbar() {
   const pathName = usePathname();
 
+  const [currentPath, setCurrentPath] = useState(pathName);
+  const [returningHref, setReturnHref] = useState<string | null>(null);
+
+  if (pathName !== currentPath) {
+    setReturnHref(currentPath);
+    setCurrentPath(pathName);
+  }
+
   // The cart for the current page goes in the console
   const insertedLink = links.find(
     (link) => link.href === pathName && link.href !== CONSOLE_SLOT
   );
 
   return (
-    <aside className="z-10 w-full h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 bg-linear-to-b from-transparent to-black/50">
+    <aside className="z-10 w-full h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 bg-linear-to-b from-transparent from-70% to-black/50">
       <nav className="flex items-end gap-2 font-pixel-mono">
         {links.map((link) => {
           // The placeholder spot becomes the console
@@ -43,7 +52,14 @@ export default function Navbar() {
             );
           }
 
-          return <NavCart key={link.href} link={link} placement="shelf" />;
+          return (
+            <NavCart
+              key={link.href}
+              link={link}
+              placement="shelf"
+              returning={link.href === returningHref}
+            />
+          );
         })}
       </nav>
     </aside>

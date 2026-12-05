@@ -25,7 +25,7 @@ export default function ScreenShake({ children }: { children: ReactNode }) {
         { transform: "translate(2px, -1px)" },
         { transform: "translate(0, 0)" },
       ],
-      { duration: 300, easing: "ease-out" }
+      { duration: 300, easing: "ease-out", delay: 400 }
     );
   }, [pathName]);
 
