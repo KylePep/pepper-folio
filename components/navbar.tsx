@@ -1,50 +1,51 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import NavCart from "./NavCart";
+import NavConsole from "./NavConsole";
+import type { NavLink } from "./navTypes";
 
-type NavLink = {
-  href: string;
-  label: string;
-}
+const CONSOLE_SLOT = "/playing";
 
 const links: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/playing", label: "Playing" },
+  { href: CONSOLE_SLOT, label: "Playing" },
   { href: "/projects", label: "Projects" },
-  { href: "/skills", label: "Skills" }
-]
+  { href: "/skills", label: "Skills" },
+];
 
 export default function Navbar() {
   const pathName = usePathname();
 
+  // The cart for the current page goes in the console
+  const insertedLink = links.find(
+    (link) => link.href === pathName && link.href !== CONSOLE_SLOT
+  );
+
   return (
-    <aside className="z-10 w-full h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 bg-linear-to-b from-transparent to-red-black">
-      <nav className="flex gap-2 font-pixel-mono">
+    <aside className="z-10 w-full h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 bg-linear-to-b from-transparent to-black/50">
+      <nav className="flex items-end gap-2 font-pixel-mono">
         {links.map((link) => {
-          const active = pathName === link.href;
-          const activeLink = links.find((link) => link.href == pathName)
-          if (active) {
+          // The placeholder spot becomes the console
+          if (link.href === CONSOLE_SLOT) {
+            return <NavConsole key={link.href} link={insertedLink} />;
+          }
+
+          // The current page's cart is in the console, so leave its spot empty
+          if (link.href === pathName) {
             return (
-              <div key={link.href} className="px-3 py-6 w-48 rounded-t-xl text-white/30 text-center bg-slate-950">{link.label}</div>
+              <div
+                key={link.href}
+                aria-hidden="true"
+                className="w-48 rounded-t-xl border-2 border-dashed border-slate-900"
+              />
             );
           }
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`
-                px-3 py-6  rounded-t-xl text-center 
-                ${active ? "bg-foreground text-background" : "hover:bg-slate-500"} 
-                ${link?.label == "Playing" ? "-mt-8 text-slate-900 pointer-events-none bg-slate-500 w-64 text-2xl" : "text-slate-950 bg-slate-600 w-48"}
-                `}
-            >
-              {link.label == "Playing" ? activeLink?.label : link.label}
-            </Link>
-          )
+
+          return <NavCart key={link.href} link={link} placement="shelf" />;
         })}
       </nav>
-    </aside >
-  )
+    </aside>
+  );
 }
