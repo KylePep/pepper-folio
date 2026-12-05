@@ -16,7 +16,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #c06b36;
+    --background: #0a0a0a;
     --foreground: #ededed;
   }
 }
@@ -35,6 +35,16 @@ h3 {
 
 h1 {
   font-size: 2rem;
+}
+
+.cart-shape {
+  --arc: 14px;
+  /* how far the corners sit below the peak */
+  clip-path: shape(from 0% var(--arc),
+      curve to 100% var(--arc) with 50% calc(var(--arc) * -1),
+      line to 100% 100%,
+      line to 0% 100%,
+      close);
 }
 
 /* --- Channel change --- */

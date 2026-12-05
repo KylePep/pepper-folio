@@ -33,7 +33,7 @@ export default function Navbar() {
   );
 
   return (
-    <aside className="z-10 w-full h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 bg-linear-to-b from-transparent from-70% to-black/50">
+    <aside className="z-10 w-full h-24 shrink-0 flex gap-8 justify-center absolute bottom-0">
       <nav className="flex items-end gap-2 font-pixel-mono">
         {links.map((link) => {
           // The placeholder spot becomes the console

@@ -1,6 +1,6 @@
 export function SiteHeader() {
   return (
-    <div className="absolute w-full flex justify-between p-4">
+    <div className="absolute w-full flex justify-between p-4 z-10">
 
       <h1 className="">
         Kyle
