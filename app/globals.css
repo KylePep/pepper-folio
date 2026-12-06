@@ -186,6 +186,23 @@ h1 {
   animation: cart-return 400ms ease-out 150ms both;
 }
 
+.cart-float {
+  animation: float 4800ms ease-in-out infinite;
+}
+
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 .infinite-scroll {
   animation: infinite-scroll 30s linear infinite;
 }

@@ -11,7 +11,7 @@ export default function NavConsole({ link }: NavConsoleProps) {
       {link ? (
         <NavCart key={link.href} link={link} placement="console" />
       ) : (
-        <span className="self-center text-slate-500">NO CART</span>
+        <span className="flex items-end text-slate-500 h-full border-b-8 border-slate-950 w-50 my-3"></span>
       )}
       <div className="py-1">
         -K----

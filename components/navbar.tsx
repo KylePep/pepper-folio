@@ -9,7 +9,7 @@ import { useState } from "react";
 const CONSOLE_SLOT = "/playing";
 
 const links: NavLink[] = [
-  { href: "/", label: "Home" },
+  { href: "/home", label: "Home" },
   { href: "/about", label: "About" },
   { href: CONSOLE_SLOT, label: "Playing" },
   { href: "/projects", label: "Projects" },
@@ -21,6 +21,7 @@ export default function Navbar() {
 
   const [currentPath, setCurrentPath] = useState(pathName);
   const [returningHref, setReturnHref] = useState<string | null>(null);
+
 
   if (pathName !== currentPath) {
     setReturnHref(currentPath);

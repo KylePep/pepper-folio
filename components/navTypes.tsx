@@ -3,4 +3,4 @@ export type NavLink = {
   label: string;
 }
 
-export type CartPlacement = "shelf" | "console";
+export type CartPlacement = "shelf" | "console" | "floating";

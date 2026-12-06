@@ -1,7 +1,9 @@
+"use client"
+
 import Link from "next/link";
 import type { NavLink, CartPlacement } from "./navTypes";
 import { MouseEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 type NavCartProps = {
   link: NavLink;
@@ -14,11 +16,13 @@ const LIFT_MS = 300;
 const placementClasses: Record<CartPlacement, string> = {
   shelf: "text-slate-950 bg-slate-500 hover:h-26 transition-all duration-300 ease-in-out",
   console: "cart-insert -mt-8 text-slate-900 bg-slate-500 pointer-events-none",
+  floating: "cart-float text-slate-950 bg-slate-500 h-26",
 };
 
 export default function NavCart({ link, placement, returning = false }: NavCartProps) {
   const router = useRouter();
   const [lifting, setLifting] = useState(false);
+  const pathName = usePathname();
 
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
     if (placement !== "shelf") return;
@@ -38,7 +42,12 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
       href={link.href}
       onClick={handleClick}
       aria-current={placement === "console" ? "page" : undefined}
-      className={`h-24 w-48 px-4 py-3 cart-shape rounded-b text-center relative overflow-hidden border-2 border-slate-900/50 ${placementClasses[placement]} ${lifting ? "-translate-y-8 h-26" : ""} ${returning ? "cart-return" : ""}`}
+      className={`h-24 w-48 px-4 py-3 cart-shape rounded-b text-center relative overflow-hidden border-2 border-slate-900/50 
+        ${placementClasses[placement]} 
+        ${lifting ? "-translate-y-8 h-26" : ""} 
+        ${returning ? "cart-return" : ""}
+        ${pathName == "/" && placement != "floating" ? "-bottom-64" : "bottom-0"} duration-300 ease-in-out transition-all
+        `}
     >
       <img src="https://images.unsplash.com/photo-1650963310446-011fc6a28367?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="" className="cart-shape border border-slate-950/50" />
       <span className={`absolute top-6 left-0 w-48 text-center h-24 
