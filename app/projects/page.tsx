@@ -1,8 +1,19 @@
+import WorldMap from "@/components/WorldMap";
+
 export default function ProjectPage() {
   return (
-    <div className="h-full w-full bg-red-800 px-64 py-32">
-      <h2 className="text-3xl mb-4">Projects</h2>
-      <p>These are my projects</p>
+    <div className="relative h-full min-h-[600px] w-full overflow-hidden">
+      <WorldMap />
+
+      {/* Vignette */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(60,40,20,0.55)_100%)]"
+      />
+
+      <h2 className="pointer-events-none absolute left-1/2 top-6 z-10 -translate-x-1/2 text-3xl font-semibold text-stone-800 drop-shadow-[0_1px_2px_rgba(244,236,216,0.9)]">
+        Projects
+      </h2>
     </div>
-  )
+  );
 }
