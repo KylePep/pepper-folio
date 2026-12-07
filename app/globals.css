@@ -82,6 +82,169 @@ h1 {
   clip-path: var(--shape);
 }
 
+.pixel-bubble {
+  --pixel-size: 4px;
+  --bg-color: #000000;
+  --border-color: #ffffff;
+
+  position: relative;
+  padding: 16px 20px;
+  margin: calc(var(--pixel-size) * 4);
+  background-color: var(--bg-color);
+  color: var(--border-color);
+  font-family: monospace;
+  font-size: 16px;
+
+  /* Stepped 8-bit border using layered box-shadows */
+  box-shadow:
+    /* Top & Bottom inner edges */
+    0 calc(var(--pixel-size) * -1) 0 0 var(--bg-color),
+    0 var(--pixel-size) 0 0 var(--bg-color),
+    /* Left & Right inner edges */
+    calc(var(--pixel-size) * -1) 0 0 0 var(--bg-color),
+    var(--pixel-size) 0 0 0 var(--bg-color),
+    /* Outer border (Top, Bottom, Left, Right) */
+    0 calc(var(--pixel-size) * -2) 0 0 var(--border-color),
+    0 calc(var(--pixel-size) * 2) 0 0 var(--border-color),
+    calc(var(--pixel-size) * -2) 0 0 0 var(--border-color),
+    calc(var(--pixel-size) * 2) 0 0 0 var(--border-color),
+    /* Corner pixels */
+    calc(var(--pixel-size) * -1) calc(var(--pixel-size) * -1) 0 0 var(--border-color),
+    var(--pixel-size) calc(var(--pixel-size) * -1) 0 0 var(--border-color),
+    calc(var(--pixel-size) * -1) var(--pixel-size) 0 0 var(--border-color),
+    var(--pixel-size) var(--pixel-size) 0 0 var(--border-color);
+}
+
+.pixel-speech-bubble {
+  --pixel-size: 4px;
+  --bg-color: #ffffff;
+  --border-color: #000000;
+
+  position: relative;
+  display: inline-block;
+  padding: 16px 20px;
+  margin: calc(var(--pixel-size) * 4);
+  background-color: var(--bg-color);
+  color: var(--border-color);
+  font-family: monospace;
+  font-size: 16px;
+
+  /* Stepped 8-bit border using layered box-shadows */
+  box-shadow:
+    /* Top & Bottom inner edges */
+    0 calc(var(--pixel-size) * -1) 0 0 var(--bg-color),
+    0 var(--pixel-size) 0 0 var(--bg-color),
+    /* Left & Right inner edges */
+    calc(var(--pixel-size) * -1) 0 0 0 var(--bg-color),
+    var(--pixel-size) 0 0 0 var(--bg-color),
+    /* Outer border (Top, Bottom, Left, Right) */
+    0 calc(var(--pixel-size) * -2) 0 0 var(--border-color),
+    0 calc(var(--pixel-size) * 2) 0 0 var(--border-color),
+    calc(var(--pixel-size) * -2) 0 0 0 var(--border-color),
+    calc(var(--pixel-size) * 2) 0 0 0 var(--border-color),
+    /* Corner pixels */
+    calc(var(--pixel-size) * -1) calc(var(--pixel-size) * -1) 0 0 var(--border-color),
+    var(--pixel-size) calc(var(--pixel-size) * -1) 0 0 var(--border-color),
+    calc(var(--pixel-size) * -1) var(--pixel-size) 0 0 var(--border-color),
+    var(--pixel-size) var(--pixel-size) 0 0 var(--border-color);
+}
+
+/* Pixelated bottom-left tail */
+.pixel-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--pixel-size) * -2);
+  left: 24px;
+  width: var(--pixel-size);
+  height: var(--pixel-size);
+  background: var(--bg-color);
+
+  /* Draw each "pixel" of the tail relative to the anchor */
+  box-shadow:
+    /* Row 1 (covers bottom border to connect bubble interior) */
+    var(--pixel-size) 0 0 var(--bg-color),
+    calc(var(--pixel-size) * 2) 0 0 var(--bg-color),
+    calc(var(--pixel-size) * -1) 0 0 var(--border-color),
+    calc(var(--pixel-size) * 3) 0 0 var(--border-color),
+    /* Row 2 */
+    calc(var(--pixel-size) * -1) var(--pixel-size) 0 var(--border-color),
+    0 var(--pixel-size) 0 var(--bg-color),
+    var(--pixel-size) var(--pixel-size) 0 var(--bg-color),
+    calc(var(--pixel-size) * 2) var(--pixel-size) 0 var(--border-color),
+    /* Row 3 */
+    calc(var(--pixel-size) * -1) calc(var(--pixel-size) * 2) 0 var(--border-color),
+    0 calc(var(--pixel-size) * 2) 0 var(--bg-color),
+    var(--pixel-size) calc(var(--pixel-size) * 2) 0 var(--border-color),
+    /* Row 4 (tip) */
+    calc(var(--pixel-size) * -1) calc(var(--pixel-size) * 3) 0 var(--border-color),
+    0 calc(var(--pixel-size) * 3) 0 var(--border-color);
+}
+
+.reveal-content {
+  transform-origin: bottom left;
+  /* grow out of the tail */
+}
+
+/* Only animate where scroll-driven animations are supported;
+   everywhere else the bubble just shows normally. */
+@supports (animation-timeline: view()) {
+  .reveal-content {
+    /* `animation` must come before `animation-timeline`, because the shorthand resets it */
+    animation: bubble linear both;
+    animation-timeline: view(inline);
+    /* 0% = leading edge enters on the right, 50% = centered, 100% = trailing edge leaves on the left */
+    animation-range: cover;
+  }
+
+}
+
+@keyframes bubble {
+
+  0%,
+  40% {
+    opacity: 0;
+    visibility: hidden;
+    /* can't be hovered, clicked or selected while invisible */
+    transform: translateY(0.75rem) scale(0.9);
+    animation-timing-function: ease-out;
+  }
+
+  50%,
+  85% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* Reduced motion: same timing, no movement */
+@keyframes bubble-fade {
+
+  0%,
+  40% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  50%,
+  85% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 .no-scrollbar {
   overflow: auto;
   /* Ensures the element remains scrollable */
@@ -271,6 +434,10 @@ h1 {
 
   .cart-return {
     animation: none;
+  }
+
+  .reveal-content {
+    animation-name: bubble-fade;
   }
 
 }

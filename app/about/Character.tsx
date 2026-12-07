@@ -98,7 +98,7 @@ export default function Character({
     >
       {/* All three images stay loaded and stacked; CSS shows the one matching the state,
           so there's no flicker or load delay when it changes. */}
-      <div ref={spriteRef} className="relative size-full origin-bottom scale-300 [image-rendering:pixelated]">
+      <div ref={spriteRef} className="relative size-full origin-bottom scale-500 [image-rendering:pixelated]">
         <img
           src="/character/idle.png"
           alt=""
