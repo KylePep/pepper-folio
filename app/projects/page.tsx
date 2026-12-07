@@ -16,7 +16,7 @@ export default function ProjectPage() {
         Projects
       </h2>
 
-      <MapLegend className="absolute top-18 left-3 z-10" />
+      {/* <MapLegend className="absolute top-18 left-3 z-10" /> */}
     </div>
   );
 }
