@@ -5,6 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 const DRAG_THRESHOLD = 5; // px of movement before a press counts as a drag
 const FRICTION = 0.95;    // momentum decay per ~16ms frame (closer to 1 = longer glide)
+const WHEEL_EASE = 0.15;  // share of the remaining wheel distance covered per ~16ms frame (higher = snappier)
 
 export default function HorizontalRoom({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -12,6 +13,9 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const maxScroll = () => el.scrollWidth - el.clientWidth;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     // ---------- momentum ----------
     let momentumId = 0;
@@ -30,6 +34,37 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
       momentumId = requestAnimationFrame(step);
     };
 
+    // ---------- smooth wheel ----------
+    // Each wheel tick moves a target; a rAF loop eases the real scroll toward it.
+    // `pos` is tracked as a float because browsers may round scrollLeft, which
+    // would otherwise stall the easing on the last few pixels.
+    let wheelId = 0;
+    let wheelTarget = 0;
+    let wheelPos = 0;
+
+    const stopWheel = () => {
+      cancelAnimationFrame(wheelId);
+      wheelId = 0;
+    };
+
+    const runWheel = () => {
+      let last = performance.now();
+      const step = (now: number) => {
+        const dt = now - last;
+        last = now;
+        const diff = wheelTarget - wheelPos;
+        if (Math.abs(diff) < 0.5) {
+          el.scrollLeft = wheelPos = wheelTarget;
+          wheelId = 0;
+          return;
+        }
+        wheelPos += diff * (1 - Math.pow(1 - WHEEL_EASE, dt / 16)); // frame-rate independent
+        el.scrollLeft = wheelPos;
+        wheelId = requestAnimationFrame(step);
+      };
+      wheelId = requestAnimationFrame(step);
+    };
+
     // ---------- mouse wheel -> horizontal ----------
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return;
@@ -39,7 +74,17 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
       e.preventDefault();
       stopMomentum();
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientWidth : 1;
-      el.scrollLeft += e.deltaY * unit;
+      const delta = e.deltaY * unit;
+
+      if (reducedMotion.matches) {
+        el.scrollLeft += delta;
+        return;
+      }
+
+      // Starting fresh: pick up wherever the room actually is (drag, keyboard, scrollbar...)
+      if (!wheelId) wheelTarget = wheelPos = el.scrollLeft;
+      wheelTarget = Math.max(0, Math.min(maxScroll(), wheelTarget + delta));
+      if (!wheelId) runWheel();
     };
 
     // ---------- click & drag (mouse only; touch already swipes natively) ----------
@@ -53,6 +98,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
     let velocity = 0;
 
     const onPointerDown = (e: PointerEvent) => {
+      stopWheel(); // any press (mouse or touch) takes over from a wheel glide
       if (e.pointerType !== "mouse" || e.button !== 0) return;
       // ignore presses on the scrollbar itself
       if (e.clientY > el.getBoundingClientRect().top + el.clientHeight) return;
@@ -128,6 +174,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
 
     return () => {
       stopMomentum();
+      stopWheel();
       el.removeEventListener("wheel", onWheel);
       el.removeEventListener("pointerdown", onPointerDown);
       el.removeEventListener("pointermove", onPointerMove);
@@ -141,6 +188,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
   return (
     <div
       ref={ref}
+      data-room
       tabIndex={0}
       className="no-scrollbar h-dvh w-full cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain outline-none data-[dragging]:cursor-grabbing data-[dragging]:select-none"
     >
