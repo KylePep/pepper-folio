@@ -16,7 +16,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 const TILES_PATH = "/map/world.pmtiles"; // public/map/world.pmtiles
 const PROJECTS_PATH = "/map/projects.geojson"; // public/map/projects.geojson
 const START_SLUG = "portfolio"; // the "You Are Here" point
-const START_ZOOM = 5; // lower = see more of the world at load
+const START_ZOOM = 3; // lower = see more of the world at load
 
 // Free hosted fonts so labels work right away. Swap for a fantasy font later.
 const GLYPHS =
@@ -238,7 +238,7 @@ function buildStyle(projects: ProjectCollection): StyleSpecification {
         "source-layer": "rivers",
         paint: {
           "line-color": COLORS.river,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 8, 2.5],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1, 8, 2.5],
         },
       },
 
@@ -331,9 +331,9 @@ function buildStyle(projects: ProjectCollection): StyleSpecification {
         paint: {
           "circle-radius": [
             "case",
-            ["boolean", ["feature-state", "hover"], false], 10,
-            isStart, 8,
-            7,
+            ["boolean", ["feature-state", "hover"], false], 14,
+            isStart, 12,
+            10,
           ],
           "circle-color": ["case", isStart, COLORS.start, zoneColor()],
           "circle-stroke-color": "#ffffff",
@@ -347,7 +347,7 @@ function buildStyle(projects: ProjectCollection): StyleSpecification {
         layout: {
           "text-field": ["get", "title"],
           "text-font": FONT_BOLD,
-          "text-size": 13,
+          "text-size": 18,
           "text-anchor": "top",
           "text-offset": [0, 1.1],
         },

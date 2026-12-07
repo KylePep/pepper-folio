@@ -1,4 +1,5 @@
 import WorldMap from "@/components/WorldMap";
+import MapLegend from "@/components/MapLegend";
 
 export default function ProjectPage() {
   return (
@@ -14,6 +15,8 @@ export default function ProjectPage() {
       <h2 className="pointer-events-none absolute left-1/2 top-6 z-10 -translate-x-1/2 text-3xl font-semibold text-stone-800 drop-shadow-[0_1px_2px_rgba(244,236,216,0.9)]">
         Projects
       </h2>
+
+      <MapLegend className="absolute top-18 left-3 z-10" />
     </div>
   );
 }
