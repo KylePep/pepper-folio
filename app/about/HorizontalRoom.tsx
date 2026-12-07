@@ -190,7 +190,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
       ref={ref}
       data-room
       tabIndex={0}
-      className="no-scrollbar h-dvh w-full cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain outline-none data-[dragging]:cursor-grabbing data-[dragging]:select-none"
+      className="no-scrollbar h-dvh w-full pt-16 cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain outline-none data-[dragging]:cursor-grabbing data-[dragging]:select-none"
     >
       {children}
     </div>

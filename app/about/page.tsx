@@ -60,6 +60,11 @@ export default function AboutPage() {
 
           {/* START SCREEN */}
           <SideScrollGrid cols={3} rows={3} showGrid>
+            <GridCell col={1} row={1} colSpan={3}>
+              <h1 className="text-3xl text-center leading-relaxed bg-red-800 p-4 border-4 border-black w-full mx-2">
+                Adventure begins: <br /> About Me
+              </h1>
+            </GridCell>
             <GridCell col={3} row={2}>
               <div className="flex flex-col pixel-bubble">
                 <p className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</p>
@@ -284,7 +289,7 @@ export default function AboutPage() {
 
         </div>
       </HorizontalRoom>
-      <Character floor={32} stepUp={6400} />
+      <Character floor={16} stepUp={6400} />
     </>
   );
 }

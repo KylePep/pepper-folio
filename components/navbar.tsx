@@ -9,11 +9,11 @@ import { useState } from "react";
 const CONSOLE_SLOT = "/playing";
 
 const links: NavLink[] = [
-  { href: "/home", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: CONSOLE_SLOT, label: "Playing" },
+  { href: "/about", label: "Adventure" },
   { href: "/projects", label: "Projects" },
+  { href: CONSOLE_SLOT, label: "Playing" },
   { href: "/skills", label: "Skills" },
+  { href: "/more", label: "Expansion Pack" },
 ];
 
 export default function Navbar() {

@@ -14,9 +14,9 @@ type NavCartProps = {
 const LIFT_MS = 300;
 
 const placementClasses: Record<CartPlacement, string> = {
-  shelf: "text-slate-950 bg-slate-500 -mt-3 lg:mt-0 hover:h-26 transition-all duration-300 ease-in-out",
+  shelf: "text-slate-950 bg-slate-500 -mt-3 lg:mt-0 hover:mb-2 transition-all duration-300 ease-in-out",
   console: "cart-insert -mt-8 lg:-mt-12 text-slate-900 bg-slate-500 pointer-events-none",
-  floating: "cart-float text-slate-950 bg-slate-500 h-13 lg:h-26",
+  floating: "cart-float text-slate-950 bg-slate-500",
 };
 
 export default function NavCart({ link, placement, returning = false }: NavCartProps) {
@@ -44,7 +44,7 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
       aria-current={placement === "console" ? "page" : undefined}
       className={`h-12 lg:h-24 w-24 lg:w-48 px-2 lg:px-4 pt-1.5 lg:pt-3 cart-shape rounded-b text-center relative overflow-hidden border-x-2 border-slate-900/50 
         ${placementClasses[placement]} 
-        ${lifting ? "-translate-y-8 h-13 lg:h-26" : ""} 
+        ${lifting ? "-translate-y-8" : ""} 
         ${returning ? "cart-return" : ""}
         ${pathName == "/" && placement != "floating" ? "-bottom-64" : "bottom-0"} duration-300 ease-in-out transition-all
         `}
