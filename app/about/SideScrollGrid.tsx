@@ -19,9 +19,9 @@ export default function SideScrollGrid({
 }: SideScrollGridProps) {
   return (
     <section
-      className={`grid h-full shrink-0 ${className}`}
+      className={`grid h-full shrink-0 [--col-w:7rem] lg:[--col-w:20rem] ${className}`}
       style={{
-        gridTemplateColumns: `repeat(${cols}, ${colWidth})`,
+        gridTemplateColumns: `repeat(${cols}, var(--col-w))`,
         gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
       }}
     >

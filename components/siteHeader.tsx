@@ -8,7 +8,7 @@ export function SiteHeader() {
 
   if (pathName == "/") return;
   return (
-    <div className="absolute w-full flex justify-between p-4 z-10">
+    <div className="absolute w-full flex flex-col lg:flex-row justify-between p-4 z-10">
 
       <Link
         href={"/"}

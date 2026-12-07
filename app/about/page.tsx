@@ -10,7 +10,7 @@ function Sign({ world, title, children }: { world?: string; title: string; child
   return (
     <div className="pixel-bubble flex flex-col gap-2">
       {world && <p className="font-pixel-sans text-sm uppercase opacity-70">{world}</p>}
-      <h2 className="text-3xl">{title}</h2>
+      <h2 className="text-base lg:text-3xl">{title}</h2>
       {children && <p className="font-pixel-sans">{children}</p>}
     </div>
   );
@@ -59,11 +59,11 @@ export default function AboutPage() {
         <div className="flex h-full w-max bg-[url(/alien_hexagon.png)] bg-[length:auto_100%] bg-repeat-x [image-rendering:pixelated]">
 
           {/* START SCREEN */}
-          <SideScrollGrid showGrid>
+          <SideScrollGrid cols={3} rows={3} showGrid>
             <GridCell col={3} row={2}>
               <div className="flex flex-col pixel-bubble">
-                <p className="font-pixel-sans text-4xl text-center">Scroll or drag to proceed</p>
-                <div className="text-4xl text-center">→</div>
+                <p className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</p>
+                <div className="text-base lg:text-4xl text-center">→</div>
               </div>
             </GridCell>
           </SideScrollGrid>
@@ -278,6 +278,7 @@ export default function AboutPage() {
             <GridCell col={1} row={2} colSpan={3} rowSpan={1}>
               <Sign title="The future is still so much bigger than the past."></Sign>
             </GridCell>
+            <GridCell col={1} row={3}><Platform height="threeQuarter" /></GridCell>
 
           </SideScrollGrid>
 

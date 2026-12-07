@@ -14,9 +14,9 @@ type NavCartProps = {
 const LIFT_MS = 300;
 
 const placementClasses: Record<CartPlacement, string> = {
-  shelf: "text-slate-950 bg-slate-500 hover:h-26 transition-all duration-300 ease-in-out",
-  console: "cart-insert -mt-12 text-slate-900 bg-slate-500 pointer-events-none",
-  floating: "cart-float text-slate-950 bg-slate-500 h-26",
+  shelf: "text-slate-950 bg-slate-500 -mt-3 lg:mt-0 hover:h-26 transition-all duration-300 ease-in-out",
+  console: "cart-insert -mt-8 lg:-mt-12 text-slate-900 bg-slate-500 pointer-events-none",
+  floating: "cart-float text-slate-950 bg-slate-500 h-13 lg:h-26",
 };
 
 export default function NavCart({ link, placement, returning = false }: NavCartProps) {
@@ -42,9 +42,9 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
       href={link.href}
       onClick={handleClick}
       aria-current={placement === "console" ? "page" : undefined}
-      className={`h-24 w-48 px-4 pt-3 cart-shape rounded-b text-center relative overflow-hidden border-x-2 border-slate-900/50 
+      className={`h-12 lg:h-24 w-24 lg:w-48 px-2 lg:px-4 pt-1.5 lg:pt-3 cart-shape rounded-b text-center relative overflow-hidden border-x-2 border-slate-900/50 
         ${placementClasses[placement]} 
-        ${lifting ? "-translate-y-8 h-26" : ""} 
+        ${lifting ? "-translate-y-8 h-13 lg:h-26" : ""} 
         ${returning ? "cart-return" : ""}
         ${pathName == "/" && placement != "floating" ? "-bottom-64" : "bottom-0"} duration-300 ease-in-out transition-all
         `}
@@ -52,7 +52,7 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
       <div className="cart-image-frame">
         <img src="https://images.unsplash.com/photo-1650963310446-011fc6a28367?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="" />
       </div>
-      <span className={`absolute top-6 left-0 w-48 text-center h-24 
+      <span className={`absolute top-4 lg:top-6 left-0 text-xs lg:text-base text-center w-24 lg:w-48  h-12 lg:h-24 
         ${placement == "console" ? "bg-linear-to-b from-transparent via-transparent via-65% to-black/50 to-70%" : ""}
         `}>{link.label}</span>
     </Link>

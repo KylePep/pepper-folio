@@ -33,10 +33,6 @@ h3 {
   font-family: var(--font-pixel-mono);
 }
 
-h1 {
-  font-size: 2rem;
-}
-
 .cart-shape {
   --arc: 16px;
   --bw: 2px;
@@ -53,6 +49,15 @@ h1 {
   isolation: isolate;
   clip-path: var(--shape);
   background: var(--border-color);
+}
+
+@media (width >=64rem) {
+  .cart-shape {
+    --arc: 16px;
+    --bw: 1px;
+    --border-color: #5f5f5f;
+    --fill: #9d9d9d;
+  }
 }
 
 /* fill layer for carts that don't have an image */
@@ -93,7 +98,7 @@ h1 {
   background-color: var(--bg-color);
   color: var(--border-color);
   font-family: monospace;
-  font-size: 16px;
+  /* font-size: 16px; */
 
   /* Stepped 8-bit border using layered box-shadows */
   box-shadow:
@@ -127,7 +132,7 @@ h1 {
   background-color: var(--bg-color);
   color: var(--border-color);
   font-family: monospace;
-  font-size: 16px;
+  /* font-size: 16px; */
 
   /* Stepped 8-bit border using layered box-shadows */
   box-shadow:
