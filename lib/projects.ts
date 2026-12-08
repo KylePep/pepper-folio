@@ -1,0 +1,544 @@
+/* ============================================================================
+ * SKILL REGISTRY
+ * ----------------------------------------------------------------------------
+ * Single source of truth for every skill that can appear in the palette.
+ * Projects reference skills by id, so the summoning circle can match on ids
+ * instead of fragile strings ("Vue" vs "Vue.js" vs "vue").
+ * ==========================================================================*/
+
+export type StackLayer =
+  | "language"
+  | "frontend"
+  | "styling"
+  | "backend"
+  | "database"
+  | "auth"
+  | "devops"
+  | "integration"
+  | "practice";
+
+export const STACK_LAYERS: { id: StackLayer; label: string }[] = [
+  { id: "language", label: "Languages" },
+  { id: "frontend", label: "Frontend" },
+  { id: "styling", label: "Styling & UI" },
+  { id: "backend", label: "Backend" },
+  { id: "database", label: "Data & ORM" },
+  { id: "auth", label: "Auth & Security" },
+  { id: "devops", label: "Cloud & DevOps" },
+  { id: "integration", label: "External APIs" },
+  { id: "practice", label: "Practices" },
+];
+
+export const SKILLS = {
+  // Languages
+  typescript: { label: "TypeScript", layer: "language" },
+  javascript: { label: "JavaScript", layer: "language" },
+  csharp: { label: "C#", layer: "language" },
+  php: { label: "PHP", layer: "language" },
+  html: { label: "HTML", layer: "language" },
+
+  // Frontend
+  react: { label: "React", layer: "frontend" },
+  vue: { label: "Vue.js", layer: "frontend" },
+  nextjs: { label: "Next.js", layer: "frontend" },
+  threejs: { label: "Three.js", layer: "frontend" },
+  phaser: { label: "Phaser", layer: "frontend" },
+
+  // Styling & UI
+  css: { label: "CSS", layer: "styling" },
+  tailwind: { label: "Tailwind CSS", layer: "styling" },
+  bootstrap: { label: "Bootstrap", layer: "styling" },
+
+  // Backend
+  dotnet: { label: "ASP.NET Core / .NET", layer: "backend" },
+  nodejs: { label: "Node.js", layer: "backend" },
+  express: { label: "Express", layer: "backend" },
+  mongoose: { label: "Mongoose", layer: "database" },
+  laravel: { label: "Laravel", layer: "backend" },
+
+  // Data & ORM
+  postgresql: { label: "PostgreSQL", layer: "database" },
+  mysql: { label: "MySQL", layer: "database" },
+  mongodb: { label: "MongoDB", layer: "database" },
+  efcore: { label: "EF Core", layer: "database" },
+
+  // Auth & Security
+  jwt: { label: "JWT", layer: "auth" },
+  bcrypt: { label: "BCrypt", layer: "auth" },
+  nextauth: { label: "NextAuth.js", layer: "auth" },
+  oauth: { label: "OAuth (Google)", layer: "auth" },
+  auth0: { label: "Auth0", layer: "auth" },
+
+  // Cloud & DevOps
+  docker: { label: "Docker", layer: "devops" },
+  gcs: { label: "Google Cloud Storage", layer: "devops" },
+  vercel: { label: "Vercel", layer: "devops" },
+  render: { label: "Render", layer: "devops" },
+  ghpages: { label: "GitHub Pages", layer: "devops" },
+
+  // External APIs
+  rawg: { label: "RAWG.io API", layer: "integration" },
+  usda: { label: "USDA FoodData API", layer: "integration" },
+
+  // Practices
+  rest: { label: "REST API Design", layer: "practice" },
+  seo: { label: "SEO", layer: "practice" },
+  responsive: { label: "Responsive Design", layer: "practice" },
+  teamwork: { label: "Team / Shared Repo", layer: "practice" },
+  product: { label: "Product Ownership / PM", layer: "practice" },
+} as const satisfies Record<string, { label: string; layer: StackLayer }>;
+
+export type SkillId = keyof typeof SKILLS;
+
+/* ============================================================================
+ * PROJECTS
+ * ==========================================================================*/
+
+export type ProjectStack = Partial<Record<StackLayer, SkillId[]>>;
+
+export type ProjectKind = "personal" | "team" | "client" | "open-source";
+
+export type Project = {
+  id: string;
+  title: string;
+  kind: ProjectKind;
+  featured?: boolean;
+  /** Your role, mainly for team / client work. */
+  role?: string;
+  description: string;
+  longDescription: string;
+  heroImage: string;
+  images: string[];
+  /** Tech organized by stack layer. A skill may sit in a different layer than
+   *  its registry default (e.g. Next.js used as a backend in Postit). */
+  stack: ProjectStack;
+  liveUrl?: string;
+  liveNote?: string;
+  githubUrl?: string;
+  /** Optional accent for cards / summoning-circle glow (carried from old site). */
+  accent?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "partyup",
+    title: "PartyUp",
+    kind: "personal",
+    featured: true,
+    description:
+      "Full-stack SaaS matchmaking platform for multiplayer gaming built around structured character-based data models and API-driven UI.",
+    longDescription:
+      "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend. The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching. The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records. The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
+    heroImage: "/projects/partyup/hero.png",
+    images: [
+      "/projects/partyup/1.png",
+      "/projects/partyup/2.png",
+      "/projects/partyup/3.png",
+      "/projects/partyup/4.png",
+    ],
+    stack: {
+      language: ["typescript", "csharp"],
+      frontend: ["react"],
+      backend: ["dotnet"],
+      database: ["postgresql", "efcore"],
+      auth: ["jwt", "bcrypt"],
+      devops: ["docker"],
+      integration: ["rawg"],
+      practice: ["rest"],
+    },
+    liveUrl: "https://partyup.kylepep.dev/",
+  },
+  {
+    id: "calorie-counter",
+    title: "Calorie Counter",
+    kind: "personal",
+    featured: true,
+    description: "Track calories, meals, and progress with persistent user data.",
+    longDescription:
+      "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.",
+    heroImage: "/projects/calorie/hero.png",
+    images: [
+      "/projects/calorie/calculator.png",
+      "/projects/calorie/count.png",
+      "/projects/calorie/food.png",
+      "/projects/calorie/history.png",
+    ],
+    stack: {
+      language: ["javascript", "php"],
+      frontend: ["vue"],
+      styling: ["tailwind"],
+      backend: ["laravel"],
+      database: ["postgresql"],
+      devops: ["gcs"],
+      integration: ["usda"],
+      practice: ["rest"],
+    },
+  },
+  {
+    id: "postit",
+    title: "Postit",
+    kind: "personal",
+    description: "Full-stack web forum with posts, comments, and Google sign-in.",
+    longDescription:
+      "Postit is a full-stack forum built with Next.js, React, and TypeScript, backed by PostgreSQL. Users sign in with their Google account through NextAuth.js, then create posts and comment on others. It was my first project pairing React with a server-rendered framework and a relational database.",
+    heroImage: "/projects/postit/hero.png", // old: /images/apps/postIt.png
+    images: ["/projects/postit/1.png", "/projects/postit/2.png"],
+    stack: {
+      language: ["typescript"],
+      frontend: ["react", "nextjs"],
+      styling: ["tailwind"],
+      backend: ["nextjs"],
+      database: ["postgresql"],
+      auth: ["nextauth", "oauth"],
+      devops: ["vercel"],
+    },
+    liveUrl: "https://postit-4enw.vercel.app/",
+    githubUrl: "https://github.com/KylePep/postit",
+    accent: "#18B0B0",
+  },
+  {
+    id: "world-war-dragon",
+    title: "World War Dragon",
+    kind: "personal",
+    featured: true,
+    description:
+      "Cooperative online game with shared progression and persistent state.",
+    longDescription:
+      "Built with Vue and Phaser on the frontend and an Express + MongoDB (Mongoose) API with Auth0 authentication. I designed the backend systems and data models that support a shared world state across players, and implemented pseudo-multiplayer through persistent data instead of real-time networking.",
+    heroImage: "/projects/dragon/hero.png",
+    images: [
+      "/projects/dragon/1.png",
+      "/projects/dragon/2.png",
+      "/projects/dragon/3.png",
+    ],
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue", "phaser"],
+      backend: ["nodejs", "express"],
+      database: ["mongodb", "mongoose"],
+      auth: ["auth0"],
+      devops: ["render"],
+      practice: ["rest"],
+    },
+    liveUrl: "https://world-war-dragon.onrender.com/",
+    liveNote: "Hosted on Render's free tier — may take up to a minute to wake up.",
+  },
+  {
+    id: "codeworks-challenges",
+    title: "CodeWorks Challenges",
+    kind: "open-source",
+    featured: true,
+    description:
+      "Open-source post-grad platform for the CodeWorks community, built by a four-person alumni team.",
+    longDescription:
+      "Together with three other CodeWorks alumni, I co-founded and curated an open-source platform that helps the CodeWorks community keep learning after graduation. We built it in a shared repository with a Vue frontend, Express API, and MongoDB, and practiced team workflows like branching, code review, and splitting features. My largest contributions were on the backend.",
+    heroImage: "/projects/challenges/hero.jpg", // old: /images/apps/challenges1.jpg
+    images: [
+      "/projects/challenges/1.jpg",
+      "/projects/challenges/2.jpg",
+      "/projects/challenges/3.jpg",
+    ],
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue"],
+      styling: ["bootstrap"],
+      backend: ["nodejs", "express"],
+      database: ["mongodb"],
+      practice: ["rest", "teamwork"],
+    },
+    githubUrl:
+      "https://github.com/codeworksacademy/challenges.codeworksacademy.com",
+    accent: "#DE7119",
+  },
+  {
+    id: "keepr",
+    title: "Keepr",
+    kind: "personal",
+    description:
+      "Social media app for organizing and sharing user-generated content.",
+    longDescription:
+      "Keepr is a social media application built with a .NET backend in C# and a Vue.js frontend. Users create and manage their own content and curate posts from other users into personalized vaults. This project strengthened my full-stack skills, especially C#, RESTful APIs, and relational data modeling with MySQL.",
+    heroImage: "/projects/keepr/hero.png",
+    images: [
+      "/projects/keepr/1.png",
+      "/projects/keepr/2.png",
+      "/projects/keepr/3.png",
+    ],
+    stack: {
+      language: ["csharp", "javascript"],
+      frontend: ["vue"],
+      styling: ["bootstrap"],
+      backend: ["dotnet"],
+      database: ["mysql"],
+      practice: ["rest"],
+    },
+    githubUrl: "https://github.com/KylePep/Keepr",
+    accent: "#18B0B0",
+  },
+  {
+    id: "all-spice",
+    title: "All-Spice",
+    kind: "personal",
+    description: "Recipe-sharing app for saving, discovering, and favoriting dishes.",
+    longDescription:
+      "All-Spice is a recipe-sharing web app where users save their own recipes, discover new dishes, and favorite the ones they love. It's built with a C# backend, a MySQL relational schema (recipes, ingredients, favorites), and a Vue frontend. The project sharpened my skills in designing user-friendly interfaces and modeling many-to-many relationships.",
+    heroImage: "/projects/allspice/hero.png", // old: /images/apps/allSpice.png
+    images: ["/projects/allspice/1.png", "/projects/allspice/2.png"],
+    stack: {
+      language: ["csharp", "javascript"],
+      frontend: ["vue"],
+      styling: ["bootstrap"],
+      backend: ["dotnet"],
+      database: ["mysql"],
+      practice: ["rest"],
+    },
+    githubUrl: "https://github.com/KylePep/allSpice",
+    accent: "#18B0B0",
+  },
+  {
+    id: "tower",
+    title: "Tower",
+    kind: "personal",
+    description: "Event management app for creating events and reserving tickets.",
+    longDescription:
+      "Tower is an event management web app where users create events, discover new ones, and reserve tickets. Building it taught me how to handle capacity limits, ticket reservations, and event cancellation states with a Vue + Express + MongoDB stack.",
+    heroImage: "/projects/tower/hero.png", // old: /images/apps/tower.png
+    images: ["/projects/tower/1.png", "/projects/tower/2.png"],
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue"],
+      styling: ["bootstrap"],
+      backend: ["nodejs", "express"],
+      database: ["mongodb"],
+      practice: ["rest"],
+    },
+    githubUrl: "https://github.com/KylePep/Tower",
+    accent: "#DE7119",
+  },
+  {
+    id: "codefitness",
+    title: "CodeFitness",
+    kind: "team",
+    role: "Project Manager / Product Owner & Developer",
+    description: "Gamified fitness app with custom routines and earnable points.",
+    longDescription:
+      "CodeFitness turns working out into a game. Users browse a large exercise library, build personalized routines, and earn points for completing workouts. On this group project I served as project manager and product owner — defining features, prioritizing the backlog, and keeping the team aligned — while also contributing as a developer. It taught me a lot about leading a team as well as using gamification to make a web app engaging and motivating.",
+    heroImage: "/projects/codefitness/hero.png", // old: /images/apps/codeFitness.png
+    images: [
+      "/projects/codefitness/1.png",
+      "/projects/codefitness/2.png",
+      "/projects/codefitness/3.png",
+    ],
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue"],
+      styling: ["bootstrap"],
+      backend: ["nodejs", "express"],
+      database: ["mongodb"],
+      devops: ["render"],
+      practice: ["rest", "teamwork", "product"],
+    },
+    liveUrl: "https://codefitness-16iw.onrender.com/",
+    liveNote: "Hosted on Render's free tier — may take up to a minute to wake up.",
+    githubUrl: "https://github.com/EwanStubblefield-Allen/CodeFitness",
+    accent: "#DE7119",
+  },
+  {
+    id: "puppy-love-suites",
+    title: "PuppyLoveSuites",
+    kind: "client",
+    description: "Client website for a pet-boarding business, built with SEO in mind.",
+    longDescription:
+      "A production website built for a client that has driven real traffic to their business. Search visibility was the client's top priority, so this project was a deep dive into SEO: semantic markup, metadata, page performance, and responsive layouts.",
+    heroImage: "/projects/puppylove/hero.png", // old: /images/apps/puppylovesuites.png
+    images: ["/projects/puppylove/1.png", "/projects/puppylove/2.png"],
+    stack: {
+      language: ["javascript", "html"],
+      frontend: ["vue"],
+      styling: ["bootstrap", "css"],
+      practice: ["seo", "responsive"],
+    },
+    liveUrl: "https://puppylovesuites.com",
+    accent: "#DEE3E2",
+  },
+  {
+    id: "glx-trvl",
+    title: "glx-trvl",
+    kind: "personal",
+    description: "Recreation of a futuristic galaxy-travel agency site in React.",
+    longDescription:
+      "A front-end reproduction of a futuristic galaxy travel agency website, built with React, TypeScript, and Tailwind. It was an exercise in translating a design into reusable, typed components and responsive layouts.",
+    heroImage: "/projects/glxtrvl/hero.png", // old: /images/apps/glxTrvl.png
+    images: ["/projects/glxtrvl/1.png"],
+    stack: {
+      language: ["typescript"],
+      frontend: ["react"],
+      styling: ["tailwind"],
+      practice: ["responsive"],
+    },
+    githubUrl: "https://github.com/KylePep/glx-trvl",
+    accent: "#18B0B0",
+  },
+  {
+    id: "saiyan-clicker",
+    title: "Saiyan Clicker",
+    kind: "personal",
+    description: "Dragon Ball–themed clicker game in raw HTML, CSS, and JavaScript.",
+    longDescription:
+      "A clicker game where you fight your way through enemies from Dragon Ball Z, with an upgrade shop and unlockable characters. Built with raw HTML, CSS, and JavaScript — no frameworks or libraries — it was a great exercise in DOM manipulation, game-state management, and layout fundamentals.",
+    heroImage: "/projects/saiyan/hero.png",
+    images: [
+      "/projects/saiyan/1.png",
+      "/projects/saiyan/2.png",
+      "/projects/saiyan/3.png",
+    ],
+    stack: {
+      language: ["javascript", "html"],
+      styling: ["css"],
+      devops: ["ghpages"],
+    },
+    liveUrl: "https://kylepep.github.io/saiyanClicker/",
+    githubUrl: "https://github.com/KylePep/saiyanClicker",
+    accent: "#116979",
+  },
+  {
+    id: "vue-homepage",
+    title: "Portfolio v1 & v2",
+    kind: "personal",
+    description: "My earlier portfolio sites: a Three.js 3D version and its Vue rebuild.",
+    longDescription:
+      "My first portfolio used Three.js to build an interactive 3D landing page. Over the following months I rebuilt it as a cleaner, more maintainable Vue + Bootstrap site with a centralized reactive data store and filterable project tags. Comparing the two shows how my approach to structure and scalability evolved.",
+    heroImage: "/projects/homepage/hero.png", // old: /images/apps/landing.png
+    images: [
+      "/projects/homepage/1.png", // old: oldLanding.png
+      "/projects/homepage/2.png", // old: oldLanding2.png
+      "/projects/homepage/3.png", // old: landing2.png
+    ],
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue", "threejs"],
+      styling: ["bootstrap"],
+      practice: ["responsive"],
+    },
+    liveUrl: "https://home.kylepep.dev",
+    githubUrl: "https://github.com/KylePep/vue-HomePage",
+    accent: "#ff8c00",
+  },
+];
+
+/* ============================================================================
+ * HELPERS FOR THE SUMMONING CIRCLE
+ * ----------------------------------------------------------------------------
+ * Core layers are the "ingredients" the player drags into the circle.
+ * Everything else (auth, devops, integrations, practices) is "flair" that
+ * floats around a project once it has been summoned.
+ * ==========================================================================*/
+
+export const CORE_LAYERS = ["language", "frontend", "backend", "database"] as const;
+export type CoreLayer = (typeof CORE_LAYERS)[number];
+
+export function isCoreLayer(layer: StackLayer): layer is CoreLayer {
+  return (CORE_LAYERS as readonly StackLayer[]).includes(layer);
+}
+
+/** Every unique skill a project uses, across all layers. */
+export function getProjectSkills(project: Project): Set<SkillId> {
+  return new Set(Object.values(project.stack).flat());
+}
+
+/** Flat, de-duplicated label list (handy for tech badges on cards). */
+export function getProjectTechLabels(project: Project): string[] {
+  return [...getProjectSkills(project)].map((id) => SKILLS[id].label);
+}
+
+/** The core skills needed to summon a project. */
+export function getProjectRecipe(project: Project): Set<SkillId> {
+  return new Set(CORE_LAYERS.flatMap((layer) => project.stack[layer] ?? []));
+}
+
+/** Non-core skills that orbit a summoned project. */
+export function getProjectFlair(project: Project): SkillId[] {
+  const recipe = getProjectRecipe(project);
+  const flair = (Object.keys(project.stack) as StackLayer[])
+    .filter((layer) => !isCoreLayer(layer))
+    .flatMap((layer) => project.stack[layer] ?? [])
+    .filter((id) => !recipe.has(id));
+  return [...new Set(flair)];
+}
+
+export type PaletteGroup = { layer: StackLayer; label: string; skills: SkillId[] };
+
+/**
+ * Palette data grouped by layer. Defaults to the core layers only, and only
+ * skills that appear in at least one project's recipe for that layer.
+ */
+export function getSkillPalette(
+  layers: readonly StackLayer[] = CORE_LAYERS,
+): PaletteGroup[] {
+  return STACK_LAYERS.filter(({ id }) => layers.includes(id))
+    .map(({ id, label }) => {
+      const used = new Set(projects.flatMap((p) => p.stack[id] ?? []));
+      return {
+        layer: id,
+        label,
+        skills: (Object.keys(SKILLS) as SkillId[]).filter((s) => used.has(s)),
+      };
+    })
+    .filter((g) => g.skills.length > 0);
+}
+
+export const FLAIR_LAYERS = STACK_LAYERS.map((l) => l.id).filter(
+  (l) => !isCoreLayer(l),
+);
+
+/** Flair palette: non-core skills (styling, auth, devops, APIs, practices). */
+export function getFlairPalette(): PaletteGroup[] {
+  return getSkillPalette(FLAIR_LAYERS);
+}
+
+/* ----------------------------------------------------------------------------
+ * Circle logic: one slot per core layer, each holding a single skill.
+ * --------------------------------------------------------------------------*/
+
+export type CircleSlots = Partial<Record<CoreLayer, SkillId>>;
+
+/** Core layers a project actually uses (e.g. Saiyan Clicker has no backend). */
+export function getProjectCoreLayers(project: Project): CoreLayer[] {
+  return CORE_LAYERS.filter((l) => (project.stack[l]?.length ?? 0) > 0);
+}
+
+/** Every filled slot's skill appears in that same layer of the project. */
+export function isCompatible(project: Project, slots: CircleSlots): boolean {
+  return CORE_LAYERS.every((layer) => {
+    const skill = slots[layer];
+    return !skill || (project.stack[layer] ?? []).includes(skill);
+  });
+}
+
+export function getCompatibleProjects(slots: CircleSlots): Project[] {
+  return projects.filter((p) => isCompatible(p, slots));
+}
+
+/** Skills that can still go in `layer` and lead to at least one project. */
+export function getValidOptions(slots: CircleSlots, layer: CoreLayer): Set<SkillId> {
+  const others: CircleSlots = { ...slots, [layer]: undefined };
+  return new Set(getCompatibleProjects(others).flatMap((p) => p.stack[layer] ?? []));
+}
+
+/** Layers the player can still pick from: empty and with at least one valid option. */
+export function getOpenLayers(slots: CircleSlots): CoreLayer[] {
+  return CORE_LAYERS.filter(
+    (l) => !slots[l] && getValidOptions(slots, l).size > 0,
+  );
+}
+
+/**
+ * Projects fully summoned by the circle: compatible, and every core layer the
+ * project uses is filled. Featured projects first.
+ */
+export function getSummonedProjects(slots: CircleSlots): Project[] {
+  if (Object.values(slots).every((s) => !s)) return [];
+  return getCompatibleProjects(slots)
+    .filter((p) => getProjectCoreLayers(p).every((l) => !!slots[l]))
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+}
