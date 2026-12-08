@@ -11,6 +11,7 @@ export type StackLayer =
   | "frontend"
   | "styling"
   | "backend"
+  | "cms"
   | "database"
   | "auth"
   | "devops"
@@ -22,6 +23,7 @@ export const STACK_LAYERS: { id: StackLayer; label: string }[] = [
   { id: "frontend", label: "Frontend" },
   { id: "styling", label: "Styling & UI" },
   { id: "backend", label: "Backend" },
+  { id: "cms", label: "CMS & E-commerce" },
   { id: "database", label: "Data & ORM" },
   { id: "auth", label: "Auth & Security" },
   { id: "devops", label: "Cloud & DevOps" },
@@ -43,6 +45,7 @@ export const SKILLS = {
   nextjs: { label: "Next.js", layer: "frontend" },
   threejs: { label: "Three.js", layer: "frontend" },
   phaser: { label: "Phaser", layer: "frontend" },
+  vite: { label: "Vite", layer: "frontend" },
 
   // Styling & UI
   css: { label: "CSS", layer: "styling" },
@@ -53,13 +56,18 @@ export const SKILLS = {
   dotnet: { label: "ASP.NET Core / .NET", layer: "backend" },
   nodejs: { label: "Node.js", layer: "backend" },
   express: { label: "Express", layer: "backend" },
-  mongoose: { label: "Mongoose", layer: "database" },
   laravel: { label: "Laravel", layer: "backend" },
+
+  // CMS & E-commerce
+  wordpress: { label: "WordPress", layer: "cms" },
+  woocommerce: { label: "WooCommerce", layer: "cms" },
+  elementor: { label: "Elementor", layer: "cms" },
 
   // Data & ORM
   postgresql: { label: "PostgreSQL", layer: "database" },
   mysql: { label: "MySQL", layer: "database" },
   mongodb: { label: "MongoDB", layer: "database" },
+  mongoose: { label: "Mongoose", layer: "database" },
   efcore: { label: "EF Core", layer: "database" },
 
   // Auth & Security
@@ -71,21 +79,33 @@ export const SKILLS = {
 
   // Cloud & DevOps
   docker: { label: "Docker", layer: "devops" },
+  aws: { label: "AWS EC2", layer: "devops" },
+  azure: { label: "Microsoft Azure", layer: "devops" },
+  azuredevops: { label: "Azure DevOps", layer: "devops" },
+  cicd: { label: "CI/CD", layer: "devops" },
   gcs: { label: "Google Cloud Storage", layer: "devops" },
   vercel: { label: "Vercel", layer: "devops" },
   render: { label: "Render", layer: "devops" },
   ghpages: { label: "GitHub Pages", layer: "devops" },
 
   // External APIs
+  anthropic: { label: "Anthropic API", layer: "integration" },
   rawg: { label: "RAWG.io API", layer: "integration" },
   usda: { label: "USDA FoodData API", layer: "integration" },
 
   // Practices
   rest: { label: "REST API Design", layer: "practice" },
+  mvc: { label: "MVC Architecture", layer: "practice" },
+  testing: { label: "Automated Testing", layer: "practice" },
+  accessibility: { label: "Accessibility", layer: "practice" },
+  wcag: { label: "WCAG Compliance", layer: "practice" },
   seo: { label: "SEO", layer: "practice" },
   responsive: { label: "Responsive Design", layer: "practice" },
+  ecommerce: { label: "E-commerce", layer: "practice" },
+  plugin: { label: "Plugin Development", layer: "practice" },
   teamwork: { label: "Team / Shared Repo", layer: "practice" },
   product: { label: "Product Ownership / PM", layer: "practice" },
+  hackathon: { label: "Hackathon", layer: "practice" },
 } as const satisfies Record<string, { label: string; layer: StackLayer }>;
 
 export type SkillId = keyof typeof SKILLS;
@@ -120,6 +140,67 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // ───────────── NEW: client / government work (from map) ─────────────
+  {
+    id: "combat-sport-supply-rebuild",
+    title: "Combat Sport Supply Rebuild",
+    kind: "client",
+    featured: true,
+    description:
+      "E-commerce rebuild for a combat-sports retailer on WordPress and WooCommerce.",
+    longDescription:
+      // TODO: review — written from the map tags only. Add specifics (scope, catalog size, results).
+      "A rebuild of Combat Sport Supply's online store on WordPress and WooCommerce. The work covered the storefront, product catalog, and checkout experience, with custom PHP and JavaScript where the stock theme and plugins fell short.",
+    heroImage: "/projects/combat-sport-supply/hero.png",
+    images: [], // TODO: add screenshots
+    stack: {
+      language: ["php", "javascript"],
+      cms: ["wordpress", "woocommerce"],
+      practice: ["ecommerce"],
+    },
+    // liveUrl: "", // TODO: map row has no url — add the store URL here and on the map
+  },
+  {
+    id: "dfm-website-rebuild",
+    title: "DFM Website Rebuild",
+    kind: "client",
+    featured: true,
+    description:
+      "Rebuild of the Idaho Division of Financial Management website on WordPress.",
+    longDescription:
+      // TODO: review — written from the map tags only. Add your role and specifics.
+      "A rebuild of the Idaho Division of Financial Management's public website. It runs on WordPress with custom PHP organized in an MVC structure and is hosted on Azure. As a government site, accessibility was a core requirement throughout the build.",
+    heroImage: "/projects/dfm/hero.png",
+    images: [], // TODO: add screenshots
+    stack: {
+      language: ["php"],
+      cms: ["wordpress"],
+      devops: ["azure"],
+      practice: ["mvc", "accessibility"],
+    },
+    liveUrl: "https://dfm.idaho.gov/",
+  },
+  {
+    id: "itc-accessibility-remediation",
+    title: "ITC Accessibility Remediation",
+    kind: "client",
+    featured: true,
+    description:
+      "WCAG accessibility remediation for the Idaho State Tax Commission website.",
+    longDescription:
+      // TODO: review — written from the map tags only. Add audit scope, standard level (e.g. WCAG 2.1 AA), and outcomes.
+      "Accessibility remediation for the Idaho State Tax Commission's WordPress website, bringing pages in line with WCAG guidelines. Work was tracked and delivered through Azure DevOps.",
+    heroImage: "/projects/itc/hero.png",
+    images: [], // TODO: add screenshots
+    stack: {
+      cms: ["wordpress"],
+      devops: ["azuredevops"],
+      practice: ["accessibility", "wcag"],
+    },
+    liveUrl: "https://tax.idaho.gov/",
+  },
+
+  // ───────────── existing ─────────────
   {
     id: "partyup",
     title: "PartyUp",
@@ -128,6 +209,7 @@ export const projects: Project[] = [
     description:
       "Full-stack SaaS matchmaking platform for multiplayer gaming built around structured character-based data models and API-driven UI.",
     longDescription:
+      // TODO: the map now lists Anthropic API, AWS EC2 and CI/CD — add a sentence on how each is used.
       "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend. The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching. The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records. The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
     heroImage: "/projects/partyup/hero.png",
     images: [
@@ -142,8 +224,8 @@ export const projects: Project[] = [
       backend: ["dotnet"],
       database: ["postgresql", "efcore"],
       auth: ["jwt", "bcrypt"],
-      devops: ["docker"],
-      integration: ["rawg"],
+      devops: ["docker", "aws", "cicd"], // + aws, cicd (from map)
+      integration: ["rawg", "anthropic"], // + anthropic (from map)
       practice: ["rest"],
     },
     liveUrl: "https://partyup.kylepep.dev/",
@@ -152,7 +234,7 @@ export const projects: Project[] = [
     id: "calorie-counter",
     title: "Calorie Counter",
     kind: "personal",
-    featured: true,
+    featured: true, // note: map does NOT tag this Featured
     description: "Track calories, meals, and progress with persistent user data.",
     longDescription:
       "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.",
@@ -173,6 +255,7 @@ export const projects: Project[] = [
       integration: ["usda"],
       practice: ["rest"],
     },
+    githubUrl: "https://github.com/KylePep/calorie-counter", // + from map
   },
   {
     id: "postit",
@@ -200,10 +283,11 @@ export const projects: Project[] = [
     id: "world-war-dragon",
     title: "World War Dragon",
     kind: "personal",
-    featured: true,
+    featured: true, // note: map does NOT tag this Featured
     description:
       "Cooperative online game with shared progression and persistent state.",
     longDescription:
+      // TODO: map tags this "Hackathon" — consider mentioning which hackathon.
       "Built with Vue and Phaser on the frontend and an Express + MongoDB (Mongoose) API with Auth0 authentication. I designed the backend systems and data models that support a shared world state across players, and implemented pseudo-multiplayer through persistent data instead of real-time networking.",
     heroImage: "/projects/dragon/hero.png",
     images: [
@@ -218,16 +302,36 @@ export const projects: Project[] = [
       database: ["mongodb", "mongoose"],
       auth: ["auth0"],
       devops: ["render"],
-      practice: ["rest"],
+      practice: ["rest", "hackathon"], // + hackathon (from map)
     },
     liveUrl: "https://world-war-dragon.onrender.com/",
     liveNote: "Hosted on Render's free tier — may take up to a minute to wake up.",
   },
+
+  // ───────────── NEW: game (from map) ─────────────
+  {
+    id: "tohero",
+    title: "ToHero",
+    kind: "personal",
+    description: "Browser game built with Phaser and Vue.",
+    longDescription:
+      // TODO: review — written from the map tags only. Add genre, core loop and what you learned.
+      "ToHero is a browser game built with Phaser for the game itself and Vue for the surrounding UI, bundled with Vite and deployed on Vercel.",
+    heroImage: "/projects/tohero/hero.png",
+    images: [], // TODO: add screenshots
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue", "phaser", "vite"],
+      devops: ["vercel"],
+    },
+    liveUrl: "https://demo-game-v3-ybb1.vercel.app",
+  },
+
   {
     id: "codeworks-challenges",
     title: "CodeWorks Challenges",
     kind: "open-source",
-    featured: true,
+    featured: true, // note: map does not have this project yet
     description:
       "Open-source post-grad platform for the CodeWorks community, built by a four-person alumni team.",
     longDescription:
@@ -250,6 +354,45 @@ export const projects: Project[] = [
       "https://github.com/codeworksacademy/challenges.codeworksacademy.com",
     accent: "#DE7119",
   },
+
+  // ───────────── NEW: freelance / plugin (from map) ─────────────
+  {
+    id: "4-bar-m-construction",
+    title: "4 Bar M Construction",
+    kind: "client",
+    description: "Freelance marketing website for a construction company.",
+    longDescription:
+      // TODO: review — written from the map tags only. Add client goals and results.
+      "A freelance website for 4 Bar M Construction, built with Vue and Vite and styled with Tailwind. The site presents the company's services and work with a fast, responsive layout.",
+    heroImage: "/projects/4barm/hero.png",
+    images: [], // TODO: add screenshots
+    stack: {
+      language: ["javascript"],
+      frontend: ["vue", "vite"],
+      styling: ["tailwind"],
+      practice: ["responsive"],
+    },
+    liveUrl: "https://www.4barmconstruction.com/",
+  },
+  {
+    id: "filter-forge",
+    title: "Filter Forge",
+    kind: "personal", // TODO: change to "open-source" or "client" if that fits better
+    description:
+      "WordPress plugin for filtering WooCommerce products, with Elementor support.",
+    longDescription:
+      // TODO: review — written from the map tags only. Add filter types, how it hooks into Elementor, and test setup.
+      "Filter Forge is a WordPress plugin written in PHP that adds product filtering to WooCommerce stores and integrates with Elementor so filters can be placed from the page builder. The plugin is covered by automated tests.",
+    heroImage: "/projects/filter-forge/hero.png",
+    images: [], // TODO: add screenshots
+    stack: {
+      language: ["php"],
+      cms: ["wordpress", "woocommerce", "elementor"],
+      practice: ["plugin", "testing"],
+    },
+    githubUrl: "https://github.com/KylePep/Product-Filter",
+  },
+
   {
     id: "keepr",
     title: "Keepr",
@@ -354,11 +497,12 @@ export const projects: Project[] = [
     images: ["/projects/puppylove/1.png", "/projects/puppylove/2.png"],
     stack: {
       language: ["javascript", "html"],
-      frontend: ["vue"],
+      frontend: ["vue", "vite"], // + vite (from map)
       styling: ["bootstrap", "css"],
       practice: ["seo", "responsive"],
     },
     liveUrl: "https://puppylovesuites.com",
+    githubUrl: "https://github.com/KylePep/vue-PuppyLoveSuites", // + from map
     accent: "#DEE3E2",
   },
   {
