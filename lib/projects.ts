@@ -13,6 +13,7 @@ export type StackLayer =
   | "backend"
   | "cms"
   | "database"
+  | "orm"
   | "auth"
   | "devops"
   | "integration"
@@ -24,7 +25,8 @@ export const STACK_LAYERS: { id: StackLayer; label: string }[] = [
   { id: "styling", label: "Styling & UI" },
   { id: "backend", label: "Backend" },
   { id: "cms", label: "CMS & E-commerce" },
-  { id: "database", label: "Data & ORM" },
+  { id: "database", label: "Data" },
+  { id: "orm", label: "ORM"},
   { id: "auth", label: "Auth & Security" },
   { id: "devops", label: "Cloud & DevOps" },
   { id: "integration", label: "External APIs" },
@@ -45,7 +47,6 @@ export const SKILLS = {
   nextjs: { label: "Next.js", layer: "frontend" },
   threejs: { label: "Three.js", layer: "frontend" },
   phaser: { label: "Phaser", layer: "frontend" },
-  vite: { label: "Vite", layer: "frontend" },
 
   // Styling & UI
   css: { label: "CSS", layer: "styling" },
@@ -54,8 +55,7 @@ export const SKILLS = {
 
   // Backend
   dotnet: { label: "ASP.NET Core / .NET", layer: "backend" },
-  nodejs: { label: "Node.js", layer: "backend" },
-  express: { label: "Express", layer: "backend" },
+  nodejs_express: { label: "Node.js / Express", layer: "backend" },
   laravel: { label: "Laravel", layer: "backend" },
 
   // CMS & E-commerce
@@ -67,8 +67,10 @@ export const SKILLS = {
   postgresql: { label: "PostgreSQL", layer: "database" },
   mysql: { label: "MySQL", layer: "database" },
   mongodb: { label: "MongoDB", layer: "database" },
-  mongoose: { label: "Mongoose", layer: "database" },
-  efcore: { label: "EF Core", layer: "database" },
+
+  // ORM
+  mongoose: { label: "Mongoose", layer: "orm" },
+  efcore: { label: "EF Core", layer: "orm" },
 
   // Auth & Security
   jwt: { label: "JWT", layer: "auth" },
@@ -87,6 +89,7 @@ export const SKILLS = {
   vercel: { label: "Vercel", layer: "devops" },
   render: { label: "Render", layer: "devops" },
   ghpages: { label: "GitHub Pages", layer: "devops" },
+  vite: { label: "Vite", layer: "devops" },
 
   // External APIs
   anthropic: { label: "Anthropic API", layer: "integration" },
@@ -222,7 +225,8 @@ export const projects: Project[] = [
       language: ["typescript", "csharp"],
       frontend: ["react"],
       backend: ["dotnet"],
-      database: ["postgresql", "efcore"],
+      database: ["postgresql"],
+      orm: [ "efcore"],
       auth: ["jwt", "bcrypt"],
       devops: ["docker", "aws", "cicd"], // + aws, cicd (from map)
       integration: ["rawg", "anthropic"], // + anthropic (from map)
@@ -298,8 +302,9 @@ export const projects: Project[] = [
     stack: {
       language: ["javascript"],
       frontend: ["vue", "phaser"],
-      backend: ["nodejs", "express"],
-      database: ["mongodb", "mongoose"],
+      backend: ["nodejs_express"],
+      database: ["mongodb"],
+      orm: ["mongoose"],
       auth: ["auth0"],
       devops: ["render"],
       practice: ["rest", "hackathon"], // + hackathon (from map)
@@ -321,8 +326,8 @@ export const projects: Project[] = [
     images: [], // TODO: add screenshots
     stack: {
       language: ["javascript"],
-      frontend: ["vue", "phaser", "vite"],
-      devops: ["vercel"],
+      frontend: ["vue", "phaser"],
+      devops: ["vercel", "vite"],
     },
     liveUrl: "https://demo-game-v3-ybb1.vercel.app",
   },
@@ -346,7 +351,7 @@ export const projects: Project[] = [
       language: ["javascript"],
       frontend: ["vue"],
       styling: ["bootstrap"],
-      backend: ["nodejs", "express"],
+      backend: ["nodejs_express"],
       database: ["mongodb"],
       practice: ["rest", "teamwork"],
     },
@@ -368,8 +373,9 @@ export const projects: Project[] = [
     images: [], // TODO: add screenshots
     stack: {
       language: ["javascript"],
-      frontend: ["vue", "vite"],
+      frontend: ["vue"],
       styling: ["tailwind"],
+      devops: [ "vite"],
       practice: ["responsive"],
     },
     liveUrl: "https://www.4barmconstruction.com/",
@@ -451,7 +457,7 @@ export const projects: Project[] = [
       language: ["javascript"],
       frontend: ["vue"],
       styling: ["bootstrap"],
-      backend: ["nodejs", "express"],
+      backend: ["nodejs_express"],
       database: ["mongodb"],
       practice: ["rest"],
     },
@@ -476,7 +482,7 @@ export const projects: Project[] = [
       language: ["javascript"],
       frontend: ["vue"],
       styling: ["bootstrap"],
-      backend: ["nodejs", "express"],
+      backend: ["nodejs_express"],
       database: ["mongodb"],
       devops: ["render"],
       practice: ["rest", "teamwork", "product"],
@@ -497,7 +503,8 @@ export const projects: Project[] = [
     images: ["/projects/puppylove/1.png", "/projects/puppylove/2.png"],
     stack: {
       language: ["javascript", "html"],
-      frontend: ["vue", "vite"], // + vite (from map)
+      frontend: ["vue"],
+      devops: ["vite"],
       styling: ["bootstrap", "css"],
       practice: ["seo", "responsive"],
     },
