@@ -33,20 +33,22 @@ export const STACK_LAYERS: { id: StackLayer; label: string }[] = [
   { id: "practice", label: "Practices" },
 ];
 
-export const SKILLS = {
+type Skill = {label: string; layer: StackLayer; icon?: string};
+
+export const SKILL_DEFS = {
   // Languages
-  typescript: { label: "TypeScript", layer: "language" },
-  javascript: { label: "JavaScript", layer: "language" },
-  csharp: { label: "C#", layer: "language" },
-  php: { label: "PHP", layer: "language" },
-  html: { label: "HTML", layer: "language" },
+  typescript: { label: "TypeScript", layer: "language", icon: "/icons/languages/typescript.png" },
+  javascript: { label: "JavaScript", layer: "language", icon: "/icons/languages/javascript.png" },
+  csharp: { label: "C#", layer: "language", icon: "/icons/languages/csharp.png" },
+  php: { label: "PHP", layer: "language", icon: "/icons/languages/php.svg"},
+  html: { label: "HTML", layer: "language", icon: "/icons/languages/html.png" },
 
   // Frontend
-  react: { label: "React", layer: "frontend" },
-  vue: { label: "Vue.js", layer: "frontend" },
-  nextjs: { label: "Next.js", layer: "frontend" },
-  threejs: { label: "Three.js", layer: "frontend" },
-  phaser: { label: "Phaser", layer: "frontend" },
+  react: { label: "React", layer: "frontend", icon: "/icons/frontend/react.png" },
+  vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png" },
+  nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg" },
+  threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png" },
+  phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png" },
 
   // Styling & UI
   css: { label: "CSS", layer: "styling" },
@@ -54,19 +56,19 @@ export const SKILLS = {
   bootstrap: { label: "Bootstrap", layer: "styling" },
 
   // Backend
-  dotnet: { label: "ASP.NET Core / .NET", layer: "backend" },
-  nodejs_express: { label: "Node.js / Express", layer: "backend" },
-  laravel: { label: "Laravel", layer: "backend" },
+  dotnet: { label: "ASP.NET Core / .NET", layer: "backend", icon: "/icons/backend/dotnet.svg" },
+  nodejs_express: { label: "Node.js / Express", layer: "backend", icon: "/icons/backend/nodejs_express.svg" },
+  laravel: { label: "Laravel", layer: "backend", icon: "/icons/backend/laravel.svg" },
 
   // CMS & E-commerce
   wordpress: { label: "WordPress", layer: "cms" },
   woocommerce: { label: "WooCommerce", layer: "cms" },
   elementor: { label: "Elementor", layer: "cms" },
 
-  // Data & ORM
-  postgresql: { label: "PostgreSQL", layer: "database" },
-  mysql: { label: "MySQL", layer: "database" },
-  mongodb: { label: "MongoDB", layer: "database" },
+  // Data
+  postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg" },
+  mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png" },
+  mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png" },
 
   // ORM
   mongoose: { label: "Mongoose", layer: "orm" },
@@ -109,9 +111,10 @@ export const SKILLS = {
   teamwork: { label: "Team / Shared Repo", layer: "practice" },
   product: { label: "Product Ownership / PM", layer: "practice" },
   hackathon: { label: "Hackathon", layer: "practice" },
-} as const satisfies Record<string, { label: string; layer: StackLayer }>;
+} as const satisfies Record<string, Skill>;
 
-export type SkillId = keyof typeof SKILLS;
+export type SkillId = keyof typeof SKILL_DEFS;
+export const SKILLS: Record<SkillId, Skill> = SKILL_DEFS;
 
 /* ============================================================================
  * PROJECTS
