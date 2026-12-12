@@ -3,7 +3,7 @@ import MapLegend from "@/components/MapLegend";
 
 export default function ProjectPage() {
   return (
-    <div className="relative h-full min-h-[600px] w-full overflow-hidden pt-14">
+    <div className="relative h-full min-h-[600px] w-full overflow-hidden pt-18 md:pt-14">
       <WorldMap />
 
       {/* Vignette */}

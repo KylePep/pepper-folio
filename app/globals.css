@@ -92,9 +92,9 @@ h3 {
   --bg-color: #000000;
   --border-color: #ffffff;
 
-  position: relative;
+  /* position: relative; */
   padding: 16px 20px;
-  margin: calc(var(--pixel-size) * 4);
+  /* margin: calc(var(--pixel-size) * 4); */
   background-color: var(--bg-color);
   color: var(--border-color);
   font-family: monospace;
@@ -418,6 +418,42 @@ h3 {
 
   to {
     transform: translateX(-100%);
+  }
+}
+
+@keyframes pull-in {
+  from {
+    transform: translateX(-35vw) scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes page-fwd {
+  from {
+    transform: rotateY(-75deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes page-back {
+  from {
+    transform: rotateY(75deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
   }
 }
 
