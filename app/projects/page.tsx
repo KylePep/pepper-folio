@@ -1,11 +1,10 @@
-import WorldMap from "@/components/WorldMap";
 import MapLegend from "@/components/MapLegend";
+import WorldMap from "./world-map";
 
 export default function ProjectPage() {
   return (
     <div className="relative h-full min-h-[600px] w-full overflow-hidden pt-18 md:pt-14">
       <WorldMap />
-
       {/* Vignette */}
       <div
         aria-hidden
