@@ -19,6 +19,8 @@ function matchTable<K extends string | number>(
   return ["match", input, ...pairs, fallback] as ExpressionSpecification;
 }
 
+export const isFeatured: ExpressionSpecification = ["boolean", ["get", "featured"], false];
+
 export const zoneColor = (): ExpressionSpecification =>
   matchTable(["get", "zone"], ZONE_COLORS, COLORS.zoneDefault);
 

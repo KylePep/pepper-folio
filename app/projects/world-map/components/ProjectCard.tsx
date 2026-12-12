@@ -12,17 +12,17 @@ export function ProjectCard({ project, onClose, onSelect }: Props) {
 
       <div className="p-4">
         <div className="mb-1 flex items-start justify-between gap-2">
-          <h3 className="text-lg font-semibold leading-tight">{project.title}</h3>
+          <h3 className="text-sm md:text-lg font-semibold leading-tight">{project.title}</h3>
           <CloseButton onClick={onClose} />
         </div>
 
         {zoneName && (
-          <p className="mb-3 text-xs uppercase tracking-widest text-stone-500">{zoneName}</p>
+          <p className="mb-3 text-xs uppercase tracking-widest text-stone-500 font-pixel-sans">{zoneName}</p>
         )}
 
         <TagList tags={project.tags} />
 
-        <button onClick={() => onSelect(project)} className="inline-block rounded bg-stone-800 px-3 py-1.5 text-sm text-amber-50 hover:bg-stone-700">
+        <button onClick={() => onSelect(project)} className="inline-block rounded bg-stone-800 px-3 py-1.5 text-xs md:text-sm text-amber-50 hover:bg-stone-700 font-pixel-mono">
           Explore →
         </button>
       </div>
@@ -58,7 +58,7 @@ function TagList({ tags }: { tags: string[] }) {
   return (
     <ul className="mb-4 flex flex-wrap gap-1.5">
       {tags.map((tag) => (
-        <li key={tag} className="rounded-full bg-amber-900/10 px-2 py-0.5 text-xs">
+        <li key={tag} className="rounded-full bg-amber-900/10 px-2 py-0.5 text-xs font-pixel-sans">
           {tag}
         </li>
       ))}

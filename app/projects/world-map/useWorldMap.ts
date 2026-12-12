@@ -6,6 +6,7 @@ import { attachProjectInteractions } from "./interactions";
 import { loadMapLibre } from "./maplibre";
 import { buildStyle } from "./style/buildStyle";
 import type { Project } from "./types";
+import { registerMarkerIcons } from "./markerIcons";
 
 /** Creates the map inside the returned ref and tracks selection + load errors. */
 export function useWorldMap() {
@@ -32,6 +33,7 @@ export function useWorldMap() {
         center: start?.coordinates ?? [0, 0],
         zoom: START_ZOOM,
       });
+      registerMarkerIcons(map);
       mapRef.current = map;
       map.addControl(new NavigationControl({ showCompass: false }), "bottom-right");
 

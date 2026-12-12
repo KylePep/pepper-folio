@@ -33,7 +33,7 @@ export const COLORS = {
 
 // Where a selected project sits on screen (0–1 across, 0–1 down).
 export const FOCUS_POINT = {
-  desktop: { x: 0.75, y: 0.5 }, // right half; panel covers the left
+  desktop: { x: 0.875, y: 0.5 }, // right half; panel covers the left
   mobile: { x: 0.5, y: 0.125 }, // top half; panel covers the bottom
 };
 export const CENTER_POINT = { x: 0.5, y: 0.5 };
@@ -46,10 +46,10 @@ export const MOBILE_QUERY = "(max-width: 767px)";
 /* ------------------------------------------------------------------ */
 
 export const ZONE_NAMES: Record<string, string> = {
-  citadel: "Mainline Keep",
-  market: "Merge Harbor",
-  workshop: "The Build Foundry",
-  wilds: "Debugmire",
+  citadel: "Professional",
+  market: "Freelance",
+  workshop: "Projects",
+  wilds: "Games",
   unexplored: "Unexplored",
 };
 

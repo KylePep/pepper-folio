@@ -1,6 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { START_ZOOM } from "./config";
-import { PROJECTS_CLICK_LAYER, PROJECTS_SOURCE } from "./style/layers";
+import { PROJECT_MARKER_LAYERS, PROJECTS_SOURCE } from "./style/layers";
 import type { Project } from "./types";
 
 type Options = {
@@ -8,14 +8,14 @@ type Options = {
   onPreview: (project: Project) => void;
 };
 
-/** Hover highlight + click-to-fly for project markers. */
+/** Hover highlight + click-to-fly for project markers (circles and stars). */
 export function attachProjectInteractions(map: MapLibreMap, { bySlug, onPreview }: Options) {
   let hovered: string | null = null;
 
   const setHover = (slug: string, hover: boolean) =>
     map.setFeatureState({ source: PROJECTS_SOURCE, id: slug }, { hover });
 
-  map.on("mousemove", PROJECTS_CLICK_LAYER, (e) => {
+  map.on("mousemove", PROJECT_MARKER_LAYERS, (e) => {
     const slug = e.features?.[0]?.properties?.slug as string | undefined;
     if (!slug) return;
     map.getCanvas().style.cursor = "pointer";
@@ -24,14 +24,13 @@ export function attachProjectInteractions(map: MapLibreMap, { bySlug, onPreview 
     setHover(slug, true);
   });
 
-  map.on("mouseleave", PROJECTS_CLICK_LAYER, () => {
+  map.on("mouseleave", PROJECT_MARKER_LAYERS, () => {
     map.getCanvas().style.cursor = "";
     if (hovered) setHover(hovered, false);
     hovered = null;
   });
 
-  // Click → fly there and report the selection
-  map.on("click", PROJECTS_CLICK_LAYER, (e) => {
+  map.on("click", PROJECT_MARKER_LAYERS, (e) => {
     const slug = e.features?.[0]?.properties?.slug as string | undefined;
     const project = slug ? bySlug.get(slug) : undefined;
     if (!project) return;

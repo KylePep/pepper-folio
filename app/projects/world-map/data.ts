@@ -2,19 +2,23 @@ import type { Feature, Point } from "geojson";
 import { PROJECTS_PATH } from "./config";
 import type { Project, ProjectCollection, ProjectProps } from "./types";
 
+function hasFeaturedTag(tags: string | null | undefined){
+  return (tags ?? "").split(",").some((t) => t.trim().toLowerCase() === "featured");
+}
+
 // Trim stray spaces/line breaks (e.g. the "\n" in thumbnail) from every text value.
 export function cleanCollection(raw: ProjectCollection): ProjectCollection {
   return {
     ...raw,
-    features: raw.features.map((f) => ({
-      ...f,
-      properties: Object.fromEntries(
-        Object.entries(f.properties ?? {}).map(([k, v]) => [
+    features: raw.features.map((f) => {
+      const props = Object.fromEntries(
+        Object.entries(f.properties ?? {}).map(([k,v]) => [
           k,
           typeof v === "string" ? v.trim() : v,
         ]),
-      ) as ProjectProps,
-    })),
+      ) as ProjectProps;
+      return { ...f, properties: { ...props, featured: hasFeaturedTag(props.tags)}};
+    }),
   };
 }
 

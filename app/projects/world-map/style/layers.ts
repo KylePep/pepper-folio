@@ -2,17 +2,22 @@ import type { LayerSpecification } from "maplibre-gl";
 import { COLORS, FONT_BOLD, FONT_REGULAR } from "../config";
 import {
   biomeColor,
+  isFeatured,
   isHovered,
   isPath,
   isStart,
   zoneColor,
   zoneLabel,
 } from "./expressions";
+import { STAR_PREFIX } from "../markerIcons";
 
 // Source ids shared with buildStyle and the interaction code.
 export const WORLD_SOURCE = "world";
 export const PROJECTS_SOURCE = "projects";
 export const PROJECTS_CLICK_LAYER = "projects-circle";
+export const FEATURED_LAYER = "projects-featured";
+
+export const PROJECT_MARKER_LAYERS = [PROJECTS_CLICK_LAYER, FEATURED_LAYER];
 
 const textHalo = (width: number) => ({
   "text-halo-color": COLORS.halo,
@@ -190,12 +195,35 @@ export const projectLayers: LayerSpecification[] = [
     id: PROJECTS_CLICK_LAYER,
     type: "circle",
     source: PROJECTS_SOURCE,
+    filter: ["!", isFeatured],
     paint: {
       "circle-radius": ["case", isHovered, 14, isStart, 12, 10],
       "circle-color": ["case", isStart, COLORS.start, zoneColor()],
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 2,
     },
+  },
+  {
+    id: "featured-hover",
+    type: "circle",
+    source: PROJECTS_SOURCE,
+    filter: isFeatured,
+    paint: {
+      "circle-radius": 22,
+      "circle-color": zoneColor(),
+      "circle-opacity": ["case", isHovered, 0.35, 0],
+    },
+  },
+  {
+    id: FEATURED_LAYER,
+    type: "symbol",
+    source: PROJECTS_SOURCE,
+    filter: isFeatured,
+    layout: {
+      "icon-image": ["concat", STAR_PREFIX, ["coalesce", ["get", "zone"], "default"]],
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+    }
   },
   {
     id: "projects-label",

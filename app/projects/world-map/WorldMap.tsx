@@ -4,7 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { MapError } from "./components/MapError";
 import { ProjectCard } from "./components/ProjectCard";
 import { useWorldMap } from "./useWorldMap";
-import { ProjectView } from "./components/ProjectView";
+import { ProjectView } from "./components/project-view/ProjectView";
 
 export default function WorldMap() {
   const { containerRef, previewing, selected, select, clearPreviewing, clearSelected, error } = useWorldMap();
