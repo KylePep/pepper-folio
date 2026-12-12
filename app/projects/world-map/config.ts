@@ -31,6 +31,16 @@ export const COLORS = {
   wilds: "#a8432f",
 };
 
+// Where a selected project sits on screen (0–1 across, 0–1 down).
+export const FOCUS_POINT = {
+  desktop: { x: 0.75, y: 0.5 }, // right half; panel covers the left
+  mobile: { x: 0.5, y: 0.125 }, // top half; panel covers the bottom
+};
+export const CENTER_POINT = { x: 0.5, y: 0.5 };
+
+// Match Tailwind's `md` breakpoint so the map and the panel switch layouts together.
+export const MOBILE_QUERY = "(max-width: 767px)";
+
 /* ------------------------------------------------------------------ */
 /* Zones — add a new zone here and it's picked up everywhere           */
 /* ------------------------------------------------------------------ */

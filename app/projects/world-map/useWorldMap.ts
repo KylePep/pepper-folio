@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Map as MapLibreMap } from "maplibre-gl";
-import { START_SLUG, START_ZOOM } from "./config";
+import { CENTER_POINT, FOCUS_POINT, MOBILE_QUERY, START_SLUG, START_ZOOM } from "./config";
 import { loadProjects } from "./data";
 import { attachProjectInteractions } from "./interactions";
 import { loadMapLibre } from "./maplibre";
@@ -57,17 +57,26 @@ export function useWorldMap() {
     };
   }, []);
 
-  function focusAt(x: number, project?: Project){
-    const map = mapRef.current;
-    if (!map) return;
-    const width = map.getContainer().clientWidth;
-    const left = Math.max(0, (2*x-1) *width);
-    map.easeTo({
-      ...(project && {center: project.coordinates}),
-      padding: { left, right: 0, top: 0, bottom: 0 },
-      duration: 800,
-    });
-  }
+/** Moves the map's center to (x, y) as fractions of the screen, optionally flying to a project. */
+function focusAt({ x, y }: { x: number; y: number }, project?: Project) {
+  const map = mapRef.current;
+  if (!map) return;
+  const { clientWidth: w, clientHeight: h } = map.getContainer();
+  map.easeTo({
+    ...(project && { center: project.coordinates }),
+    padding: {
+      left: Math.max(0, (2 * x - 1) * w),
+      right: Math.max(0, (1 - 2 * x) * w),
+      top: Math.max(0, (2 * y - 1) * h),
+      bottom: Math.max(0, (1 - 2 * y) * h),
+    },
+    duration: 800,
+  });
+}
+
+function focusPointForScreen() {
+  return window.matchMedia(MOBILE_QUERY).matches ? FOCUS_POINT.mobile : FOCUS_POINT.desktop;
+}
 
   return {
     containerRef,
@@ -75,12 +84,12 @@ export function useWorldMap() {
     selected,
     select: (project: Project) => {
       setSelected(project);
-      focusAt(0.75, project);
+      focusAt(focusPointForScreen(), project);
     },
     clearPreviewing: () => setPreviewing(null),
     clearSelected: () => {
       setSelected(null);
-      focusAt(0.5);
+      focusAt(CENTER_POINT);
     },
     error,
   };
