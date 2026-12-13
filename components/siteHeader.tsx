@@ -8,7 +8,7 @@ export function SiteHeader() {
 
   if (pathName == "/") return;
   return (
-    <div className="absolute w-full flex flex-col lg:flex-row justify-between p-4 z-10">
+    <div className="absolute w-full flex flex-row justify-between items-center p-4 z-10">
 
       <Link
         href={"/"}
@@ -17,9 +17,9 @@ export function SiteHeader() {
           Kyle
         </h1>
       </Link>
-      <div className="flex gap-16">
-        <p className="font-pixel-mono">Score: xx</p>
-        <a href="" className="p-0 m-0 font-pixel-mono">Contact</a>
+      <div className="flex gap-4 md:gap-16">
+        <p className="font-pixel-mono text-xs md:text-base">Score: xx</p>
+        <a href="" className="p-0 m-0 font-pixel-mono text-xs md:text-base">Contact</a>
       </div>
     </div>
   )
