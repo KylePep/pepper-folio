@@ -34,7 +34,7 @@ export const COLORS = {
 // Where a selected project sits on screen (0–1 across, 0–1 down).
 export const FOCUS_POINT = {
   desktop: { x: 0.875, y: 0.5 }, // right half; panel covers the left
-  mobile: { x: 0.5, y: 0.125 }, // top half; panel covers the bottom
+  mobile: { x: 0.5, y: 0.1 }, // top half; panel covers the bottom
 };
 export const CENTER_POINT = { x: 0.5, y: 0.5 };
 

@@ -51,9 +51,8 @@ export function Gallery({ title, images }: Props) {
                 {shown.map((src, i) => (
                   <span
                     key={src}
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === current ? "w-5 bg-[var(--accent)]" : "w-1.5 bg-amber-50/60"
-                    }`}
+                    className={`h-1.5 rounded-full transition-all ${i === current ? "w-5 bg-[var(--accent)]" : "w-1.5 bg-amber-50/60"
+                      }`}
                   />
                 ))}
               </div>
@@ -70,11 +69,10 @@ export function Gallery({ title, images }: Props) {
                 onClick={() => setIndex(i)}
                 aria-label={`Show screenshot ${i + 1}`}
                 aria-current={i === current}
-                className={`block h-14 w-24 overflow-hidden rounded-sm border-2 transition ${
-                  i === current
+                className={`block h-14 w-24 overflow-hidden rounded-sm border-2 transition ${i === current
                     ? "border-[var(--accent)] shadow-[0_0_0_2px_rgb(244_236_216),0_0_10px_var(--accent)]"
                     : "border-amber-900/15 opacity-60 hover:opacity-100"
-                }`}
+                  }`}
               >
                 <img src={src} alt="" className="h-full w-full object-cover" onError={() => markBroken(src)} />
               </button>
