@@ -7,7 +7,7 @@ export function StackList({ stack }: { stack: ProjectStack }) {
   if (layers.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-3">
       {layers.map(({ id, label }) => (
         <div key={id}>
           <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">{label}</p>

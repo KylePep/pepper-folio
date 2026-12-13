@@ -9,17 +9,19 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 const CONSOLE_SLOT = "/playing";
 const HOLD_MS = 1500; // minimum time the navbar stays up after load / route change
 
+
 const links: NavLink[] = [
   { href: "/about", label: "Adventure" },
   { href: "/projects", label: "Projects" },
   { href: CONSOLE_SLOT, label: "Playing" },
   { href: "/skills", label: "Skills" },
-  { href: "/more", label: "Expansion Pack" },
+  { href: "/more", label: "Expansion" },
 ];
 
 export default function Navbar() {
   const pathName = usePathname();
   const asideRef = useRef<HTMLElement>(null);
+  const isHome = pathName === "/";
 
   const [currentPath, setCurrentPath] = useState(pathName);
   const [returningHref, setReturnHref] = useState<string | null>(null);
@@ -98,7 +100,7 @@ export default function Navbar() {
     <aside
       ref={asideRef}
       onClick={handleClick}
-      className={`z-10 w-full h-auto lg:h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 lg:duration-600 ${raised ? "" : "lg:translate-y-10 lg:hover:translate-y-0"
+      className={`z-10 w-full h-auto lg:h-24 shrink-0 flex gap-8 justify-center absolute bottom-0 lg:duration-300 ${raised || isHome ? "" : "lg:translate-y-10 lg:hover:translate-y-0"
         }`}
     >
       {/* Desktop: one row */}

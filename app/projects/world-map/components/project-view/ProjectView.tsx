@@ -45,7 +45,7 @@ export function ProjectView({ project, onClose }: Props) {
       role="dialog"
       aria-labelledby="quest-title"
       style={{ "--accent": accent, "--rarity": rarity.color } as CSSProperties}
-      className="qv-panel absolute inset-x-0 bottom-0 z-20 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:pb-0 md:mt-4 md:inset-x-auto md:inset-y-0 md:left-0 md:h-3/4 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
+      className="qv-panel absolute inset-x-0 bottom-0 z-20 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:pb-0 md:mt-4 md:inset-x-auto md:inset-y-0 md:left-0 md:h-4/5 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
     >
       <div className="max-h-full overflow-auto">
 
