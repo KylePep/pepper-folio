@@ -31,7 +31,7 @@ export function Gallery({ title, images }: Props) {
   if (count === 0) return null;
 
   return (
-    <section aria-label={`${title} screenshots`}>
+    <section aria-label={`${title} screenshots`} className="qv-gallery min-w-0 flex-1">
       <Frame>
         <div className="relative aspect-video overflow-hidden bg-stone-900">
           <img
@@ -70,8 +70,8 @@ export function Gallery({ title, images }: Props) {
                 aria-label={`Show screenshot ${i + 1}`}
                 aria-current={i === current}
                 className={`block h-14 w-24 overflow-hidden rounded-sm border-2 transition ${i === current
-                    ? "border-[var(--accent)] shadow-[0_0_0_2px_rgb(244_236_216),0_0_10px_var(--accent)]"
-                    : "border-amber-900/15 opacity-60 hover:opacity-100"
+                  ? "border-[var(--accent)] shadow-[0_0_0_2px_rgb(244_236_216),0_0_10px_var(--accent)]"
+                  : "border-amber-900/15 opacity-60 hover:opacity-100"
                   }`}
               >
                 <img src={src} alt="" className="h-full w-full object-cover" onError={() => markBroken(src)} />

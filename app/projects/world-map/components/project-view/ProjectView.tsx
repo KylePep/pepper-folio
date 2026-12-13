@@ -45,7 +45,7 @@ export function ProjectView({ project, onClose }: Props) {
       role="dialog"
       aria-labelledby="quest-title"
       style={{ "--accent": accent, "--rarity": rarity.color } as CSSProperties}
-      className="qv-panel absolute inset-x-0 bottom-0 z-20 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:inset-x-auto md:inset-y-0 md:left-0 md:h-3/4 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
+      className="qv-panel absolute inset-x-0 bottom-0 z-20 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:pb-0 md:mt-4 md:inset-x-auto md:inset-y-0 md:left-0 md:h-3/4 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
     >
       <div className="max-h-full overflow-auto">
 
@@ -97,19 +97,24 @@ export function ProjectView({ project, onClose }: Props) {
         {/* ───── Body (keyed so animations replay per project) ───── */}
         <div key={project.slug} className="flex flex-1 flex-col gap-9 px-3 md:px-6 py-6">
           {/* empty:hidden collapses the slot if every image fails to load */}
-          <div className="flex flex-col md:flex-row gap-8 qv-rise empty:hidden" style={rise()}>
+          <div className="qv-rise qv-media-row flex flex-col gap-8 md:flex-row" style={rise()}>
             <Gallery title={title} images={images} />
 
             {details && (
-              <Section title="Quest Log" style={rise()} className=" md:min-w-1/3 md:max-w-1/3">
-                <p className="border-l-2 border-[var(--accent)] pl-3 text-lg italic leading-snug text-stone-900 ">
-                  {details.description}
-                </p>
-                {paragraphs.map((text, i) => (
-                  <p key={i} className="mt-3 leading-relaxed text-stone-700">
-                    {text}
-                  </p>
-                ))}
+              <Section title="Quest Log" className="flex flex-col md:w-1/3 md:shrink-0">
+                {/* Stretches to the gallery's height; the inner box scrolls inside it */}
+                <div className="relative min-h-0 flex-1">
+                  <div className="qv-log-scroll space-y-3">
+                    <p className="border-l-2 border-[var(--accent)] pl-3 text-lg italic leading-snug text-stone-900">
+                      {details.description}
+                    </p>
+                    {paragraphs.map((text, i) => (
+                      <p key={i} className="leading-relaxed text-stone-700">
+                        {text}
+                      </p>
+                    ))}
+                  </div>
+                </div>
               </Section>
             )}
           </div>

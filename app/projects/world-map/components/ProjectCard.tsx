@@ -7,7 +7,7 @@ export function ProjectCard({ project, onClose, onSelect }: Props) {
   const zoneName = project.zone ? ZONE_NAMES[project.zone] : undefined;
 
   return (
-    <aside className="absolute left-0 bottom-0 w-full z-10 mb-24 md:mb-0 md:w-80 md:max-w-[calc(100%-2rem)] overflow-hidden md:top-4 md:left-4">
+    <aside className="absolute left-0 bottom-0 w-full z-10 mb-24 md:mb-0 md:w-100 md:max-w-[calc(100%-2rem)] overflow-hidden md:top-4 md:left-4">
       <div className="relative rounded-lg border border-amber-900/30 bg-[#f4ecd8] text-stone-800 shadow-xl m-4">
         <div className="absolute top-0 right-0 m-2 flex items-start justify-between gap-2 bg-[#f4ecd8] border border-amber-900/30 rounded">
           <CloseButton onClick={onClose} />

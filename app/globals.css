@@ -457,7 +457,19 @@ h3 {
   }
 }
 
-
+/* Side by side with a gallery: the Quest Log matches the gallery's height and scrolls. */
+@media (min-width: 768px) {
+  .qv-media-row:has(> .qv-gallery) .qv-log-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    padding: 0 .5rem 1.5rem 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 60%, transparent) transparent;
+  }
+}
 
 /* Respect users who turn off motion in their OS settings */
 @media (prefers-reduced-motion: reduce) {
