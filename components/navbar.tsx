@@ -11,11 +11,11 @@ const HOLD_MS = 1500; // minimum time the navbar stays up after load / route cha
 
 
 const links: NavLink[] = [
-  { href: "/about", label: "About", subLabel: "Adventure" },
-  { href: "/projects", label: "Works", subLabel: "Projects" },
-  { href: CONSOLE_SLOT, label: "Playing", subLabel: "playing" },
-  { href: "/skills", label: "Skills", subLabel: "Summon" },
-  { href: "/more", label: "More", subLabel: "Expansion Pack" },
+  { href: "/about", label: "About", subLabel: "Adventure", bgImage: "/forestBackground.png", fontColor: "#bc8fff" },
+  { href: "/projects", label: "Works", subLabel: "Projects", bgImage: "/alien_hexagon.png", fontColor: "#fd9f33" },
+  { href: CONSOLE_SLOT, label: "Playing", subLabel: "playing", bgImage: "/alien_hexagon.png", fontColor: "#c9822f" },
+  { href: "/skills", label: "Skills", subLabel: "Summon", bgImage: "/wood_texture.jpg", fontColor: "#65d3ff" },
+  { href: "/more", label: "More", subLabel: "Expansion Pack", bgImage: "/grass_block.png", fontColor: "#ff5c3c" },
 ];
 
 export default function Navbar() {

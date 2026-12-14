@@ -9,7 +9,7 @@ export default function Landing() {
       <div className="flex justify-center items-center w-full h-full font-pixel-mono">
         <NavCart
           key={"/about"}
-          link={{ href: "/about", label: "Adventure" }}
+          link={{ href: "/about", label: "About", subLabel: "Adventure", bgImage: "/forestBackground.png", fontColor: "#bc8fff" }}
           placement="floating"
         />
       </div>

@@ -87,6 +87,34 @@ h3 {
   clip-path: var(--shape);
 }
 
+.cart-label-About {
+  corner-shape: scoop;
+}
+
+.cart-label-About .label,
+.cart-label-About .sub-label {
+  color: black;
+}
+
+.cart-label-Works {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
+    url("/wood_texture.jpg") !important;
+  background-size: cover;
+}
+
+.cart-label-Skills {
+  background-image:
+    linear-gradient(to bottom, rgb(59, 59, 59), black) !important;
+  border-color: #000 !important;
+  corner-shape: bevel;
+}
+
+.cart-label-More {
+  background-image: none !important;
+  border: none !important;
+}
+
 .pixel-bubble {
   --pixel-size: 4px;
   --bg-color: #000000;

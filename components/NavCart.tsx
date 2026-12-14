@@ -49,14 +49,27 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
         ${pathName == "/" && placement != "floating" ? "-bottom-64" : "bottom-0"} duration-300 ease-in-out transition-all
         `}
     >
-      <div className="cart-image-frame">
-        <img src="https://images.unsplash.com/photo-1650963310446-011fc6a28367?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="" />
+      <div
+        className="cart-image-frame">
+        <img src={link.bgImage} alt="" />
       </div>
-      <div className={`absolute top-4 lg:top-6 left-0 text-[10px] lg:text-base text-center w-24 lg:w-48  h-12 lg:h-24 
+      <div className={`absolute flex justify-center top-4 lg:top-6 left-0 text-[10px] lg:text-base text-center w-24 lg:w-48  h-12 lg:h-24 
         ${placement == "console" ? "bg-linear-to-b from-transparent via-transparent via-65% to-black/50 to-70%" : ""}
         `}>
-        <span>{link.label}</span>
-        <span className="hidden md:block font-pixel-sans">{link.subLabel}</span>
+        <div
+          style={{
+            color: link.fontColor,
+            borderColor: `color-mix(in srgb, ${link.fontColor} 40%, black)`,
+            backgroundImage: `linear-gradient(35deg,
+      color-mix(in srgb, ${link.fontColor} 50%, black),
+      color-mix(in srgb, ${link.fontColor} 80%, black) 50%,
+      color-mix(in srgb, ${link.fontColor} 60%, black))`,
+          }}
+          className={`cart-label-${link.label} border-1 md:border-2 rounded-xs md:rounded-lg px-0.5 md:px-3 py-0.5 md:py-1 w-min h-min`}
+        >
+          <span className="label">{link.label}</span>
+          <span className="sub-label hidden md:block font-pixel-sans text-nowrap">{link.subLabel}</span>
+        </div>
       </div>
     </Link>
   );
