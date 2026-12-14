@@ -58,12 +58,12 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
         `}>
         <div
           style={{
-            color: link.fontColor,
-            borderColor: `color-mix(in srgb, ${link.fontColor} 40%, black)`,
+            color: link.accentColor,
+            borderColor: `color-mix(in srgb, ${link.accentColor} 40%, black)`,
             backgroundImage: `linear-gradient(35deg,
-      color-mix(in srgb, ${link.fontColor} 50%, black),
-      color-mix(in srgb, ${link.fontColor} 80%, black) 50%,
-      color-mix(in srgb, ${link.fontColor} 60%, black))`,
+      color-mix(in srgb, ${link.accentColor} 50%, black),
+      color-mix(in srgb, ${link.accentColor} 80%, black) 50%,
+      color-mix(in srgb, ${link.accentColor} 60%, black))`,
           }}
           className={`cart-label-${link.label} border-1 md:border-2 rounded-xs md:rounded-lg px-0.5 md:px-3 py-0.5 md:py-1 w-min h-min`}
         >
