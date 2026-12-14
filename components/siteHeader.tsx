@@ -8,13 +8,15 @@ export function SiteHeader() {
 
   if (pathName == "/") return;
   return (
-    <div className="absolute w-full flex flex-row justify-between items-center p-4 z-10">
+    <div className="absolute w-full flex flex-row justify-between items-center px-4 py-1 z-10">
 
       <Link
         href={"/"}
       >
-        <h1 className="">
-          Kyle
+        <h1 className="relative w-24 [image-rendering:pixelated]">
+          <img src="/sword-icon-outline.png" alt="" className="inset-0" />
+          <img src="/sword-icon.png" alt="" className="absolute top-0 left-0 inset-0 z-10 brightness-10" />
+          <img src="/name-icon.png" alt="" className="absolute top-0 left-0 inset-0 z-20 brightness-200" />
         </h1>
       </Link>
       <div className="flex gap-4 md:gap-16">
