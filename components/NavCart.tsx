@@ -52,9 +52,12 @@ export default function NavCart({ link, placement, returning = false }: NavCartP
       <div className="cart-image-frame">
         <img src="https://images.unsplash.com/photo-1650963310446-011fc6a28367?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="" />
       </div>
-      <span className={`absolute top-4 lg:top-6 left-0 text-xs lg:text-base text-center w-24 lg:w-48  h-12 lg:h-24 
+      <div className={`absolute top-4 lg:top-6 left-0 text-[10px] lg:text-base text-center w-24 lg:w-48  h-12 lg:h-24 
         ${placement == "console" ? "bg-linear-to-b from-transparent via-transparent via-65% to-black/50 to-70%" : ""}
-        `}>{link.label}</span>
+        `}>
+        <span>{link.label}</span>
+        <span className="hidden md:block font-pixel-sans">{link.subLabel}</span>
+      </div>
     </Link>
   );
 }
