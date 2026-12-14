@@ -70,7 +70,7 @@ export default function AboutPage() {
             <GridCell col={3} row={2}>
               <Sign title="">
                 <span className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</span>
-                <div className="text-base lg:text-4xl text-center">→</div>
+                <span className="text-base lg:text-4xl text-center">→</span>
               </Sign>
             </GridCell>
           </SideScrollGrid>

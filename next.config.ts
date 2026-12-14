@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  output: 'export',
+  // output: 'export',
   turbopack: {
     rules: {
       "*.css": {
