@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${pixelSans.variable} ${pixelMono.variable} h-full antialiased`}
     >
-      <body className="h-screen flex flex-col overflow-hidden relative" >
+      <body className="h-dvh flex flex-col overflow-hidden relative" >
         <SiteHeader />
         <Navbar />
 
