@@ -8,9 +8,9 @@ import SideScrollGrid, { GridCell } from "./SideScrollGrid";
 /** Static bubble hanging in the air: a level sign / headline. */
 function Sign({ world, title, children }: { world?: string; title: string; children?: ReactNode }) {
   return (
-    <div className="pixel-bubble flex flex-col gap-2">
+    <div className="pixel-bubble flex flex-col gap-2 w-full m-4">
       {world && <p className="font-pixel-sans text-sm uppercase opacity-70">{world}</p>}
-      <h2 className="text-base lg:text-3xl">{title}</h2>
+      <span className="text-base lg:text-3xl font-pixel-mono">{title}</span>
       {children && <p className="font-pixel-sans">{children}</p>}
     </div>
   );
@@ -61,31 +61,27 @@ export default function AboutPage() {
           {/* START SCREEN */}
           <SideScrollGrid cols={3} rows={3} showGrid>
             <GridCell col={1} row={1} colSpan={3}>
-              <h1 className="text-3xl text-center leading-relaxed bg-red-800 p-4 border-4 border-black w-full mx-2">
-                Adventure begins: <br /> About Me
-              </h1>
+              <Sign world="World 0" title="Adventure begins:">
+                <span className="text-2xl leading-relaxed font-pixel-sans">
+                  About Me
+                </span>
+              </Sign>
             </GridCell>
             <GridCell col={3} row={2}>
-              <div className="flex flex-col pixel-bubble">
+              <Sign title="">
                 <p className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</p>
                 <div className="text-base lg:text-4xl text-center">→</div>
-              </div>
+              </Sign>
             </GridCell>
           </SideScrollGrid>
 
           {/* INTRO */}
           <SideScrollGrid cols={3} rows={3} showGrid>
             <GridCell col={1} row={2} colSpan={2}>
-              <div className="text-black pixel-speech-bubble reveal-content">
-                <h2 className="text-3xl">Alrighty,</h2>
+              <Say>
+                <span className="text-3xl">Alrighty,</span>
                 <p className="font-pixel-sans">Long road ahead.</p>
-              </div>
-            </GridCell>
-            <GridCell col={3} row={2} className="items-start">
-              <div className="text-black pixel-speech-bubble reveal-content">
-                <h2 className="mb-4 text-3xl">About me</h2>
-                <p className="font-pixel-sans">How I got here</p>
-              </div>
+              </Say>
             </GridCell>
             <GridCell col={3} row={3}>
               <Platform height="quarter" />
