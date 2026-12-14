@@ -69,7 +69,7 @@ export default function AboutPage() {
             </GridCell>
             <GridCell col={3} row={2}>
               <Sign title="">
-                <p className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</p>
+                <span className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</span>
                 <div className="text-base lg:text-4xl text-center">→</div>
               </Sign>
             </GridCell>
@@ -80,7 +80,7 @@ export default function AboutPage() {
             <GridCell col={1} row={2} colSpan={2}>
               <Say>
                 <span className="text-3xl">Alrighty,</span>
-                <p className="font-pixel-sans">Long road ahead.</p>
+                <span className="font-pixel-sans">Long road ahead.</span>
               </Say>
             </GridCell>
             <GridCell col={3} row={3}>
