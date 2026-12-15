@@ -18,7 +18,7 @@ type CharacterProps = {
 };
 
 export default function Character({
-  x = "30vw",
+  x = "24vw",
   width = 48,
   height = 64,
   floor = 32,
@@ -27,6 +27,10 @@ export default function Character({
 }: CharacterProps) {
   const ref = useRef<HTMLDivElement>(null);
   const spriteRef = useRef<HTMLDivElement>(null);
+  const WALK_START = 0.15; // px/ms (~2.5px per frame at 60Hz) to start walking
+  const WALK_STOP = 0.05;  // px/ms to be considered stopped
+  const STOP_DELAY = 120;  // ms to keep walking after slowing down
+  const SMOOTHING = 80;    // ms; higher = steadier but laggier
 
   useEffect(() => {
     const el = ref.current;
@@ -39,14 +43,23 @@ export default function Character({
     let lastScroll = room?.scrollLeft ?? 0;
     let last = performance.now();
     let raf = 0;
+    let appliedY = 0; // the translateY we last set
+    let speed = 0;       // smoothed scroll speed, px/ms (signed)
+    let walking = false;
+    let lastMoveAt = 0;
 
     const step = (now: number) => {
-      const dt = Math.min(now - last, 50); // don't teleport after a background tab
+      const dt = Math.min(now - last, 50);
       last = now;
 
-      // ---------- find the ground under us ----------
-      const { left, right } = el.getBoundingClientRect();
-      let ground = window.innerHeight - floor;
+      const rect = el.getBoundingClientRect();
+      const { left, right } = rect;
+      // Where top:0 actually sits on screen. A transformed ancestor (ScreenShake)
+      // makes `fixed` relative to that ancestor, which now starts below the header.
+      const originTop = rect.top - appliedY;
+      const roomBottom = room?.getBoundingClientRect().bottom ?? window.innerHeight;
+
+      let ground = roomBottom - floor;
       if (Number.isNaN(feet)) feet = ground;
 
       for (const p of document.querySelectorAll<HTMLElement>("[data-platform]")) {
@@ -68,19 +81,29 @@ export default function Character({
         if (feet === ground) vy = 0;
       }
 
-      el.style.transform = `translate3d(0, ${feet - height}px, 0)`;
+      appliedY = feet - height - originTop;
+      el.style.transform = `translate3d(0, ${appliedY}px, 0)`;
 
-      // ---------- facing + state, from scroll direction ----------
+      // ---------- facing + state, from smoothed scroll speed ----------
       const scroll = room?.scrollLeft ?? 0;
-      const dx = scroll - lastScroll;
+      const v = dt > 0 ? (scroll - lastScroll) / dt : 0;
       lastScroll = scroll;
-      const moving = Math.abs(dx) > 1;
-      if (moving) sprite.style.transform = dx < 0 ? "scaleX(-1)" : "";
+      speed += (v - speed) * Math.min(1, dt / SMOOTHING);
 
-      // States are exclusive: airborne wins over walking, so only one image shows.
-      const airborne = feet < ground;
+      const abs = Math.abs(speed);
+      if (abs > WALK_START || (walking && abs > WALK_STOP)) {
+        walking = true;
+        lastMoveAt = now;
+      } else if (walking && now - lastMoveAt > STOP_DELAY) {
+        walking = false;
+      }
+
+      // Only turn around on a clear, intentional move, not drag jitter
+      if (abs > WALK_START) sprite.style.transform = speed < 0 ? "scaleX(-1)" : "";
+
+      const airborne = ground - feet > 4;
       el.toggleAttribute("data-airborne", airborne);
-      el.toggleAttribute("data-walking", moving && !airborne);
+      el.toggleAttribute("data-walking", walking && !airborne);
 
       raf = requestAnimationFrame(step);
     };
@@ -98,21 +121,21 @@ export default function Character({
     >
       {/* All three images stay loaded and stacked; CSS shows the one matching the state,
           so there's no flicker or load delay when it changes. */}
-      <div ref={spriteRef} className="relative size-full origin-bottom scale-400 [image-rendering:pixelated]">
+      <div ref={spriteRef} className="relative size-full origin-bottom scale-250 [image-rendering:pixelated]">
         <img
-          src="/character/idle.png"
+          src="/adventure/character/idle.png"
           alt=""
           draggable={false}
           className="absolute inset-0 size-full group-data-[walking]:hidden group-data-[airborne]:hidden"
         />
         <img
-          src="/character/run.gif"
+          src="/adventure/character/run.gif"
           alt=""
           draggable={false}
           className="absolute inset-0 hidden size-full group-data-[walking]:block"
         />
         <img
-          src="/character/fall.png"
+          src="/adventure/character/fall.png"
           alt=""
           draggable={false}
           className="absolute inset-0 hidden size-full group-data-[airborne]:block"

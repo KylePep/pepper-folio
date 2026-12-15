@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation";
 export function SiteHeader() {
   const pathName = usePathname();
 
-  if (pathName == "/") return;
+  if (pathName === "/") return null;
+
   return (
-    <div className="absolute w-full flex flex-row justify-between items-center px-4 py-1 z-10">
+    <header className="relative z-10 flex w-full shrink-0 flex-row items-center justify-between px-4 py-1">
 
       <Link
         href={"/"}
@@ -23,6 +24,6 @@ export function SiteHeader() {
         <p className="font-pixel-mono text-xs md:text-base">Score: xx</p>
         <a href="" className="p-0 m-0 font-pixel-mono text-xs md:text-base">Contact</a>
       </div>
-    </div>
+    </header>
   )
 }

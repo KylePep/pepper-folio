@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { emitRoomScroll } from "./roomScroll";
 
 const DRAG_THRESHOLD = 5; // px of movement before a press counts as a drag
 const FRICTION = 0.95;    // momentum decay per ~16ms frame (closer to 1 = longer glide)
@@ -28,6 +29,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
         const dt = now - last;
         last = now;
         el.scrollLeft += v * dt;
+        emitRoomScroll();
         v *= Math.pow(FRICTION, dt / 16); // same feel at 60Hz or 120Hz
         if (Math.abs(v) > 0.02) momentumId = requestAnimationFrame(step);
       };
@@ -55,11 +57,13 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
         const diff = wheelTarget - wheelPos;
         if (Math.abs(diff) < 0.5) {
           el.scrollLeft = wheelPos = wheelTarget;
+          emitRoomScroll();
           wheelId = 0;
           return;
         }
         wheelPos += diff * (1 - Math.pow(1 - WHEEL_EASE, dt / 16)); // frame-rate independent
         el.scrollLeft = wheelPos;
+        emitRoomScroll();
         wheelId = requestAnimationFrame(step);
       };
       wheelId = requestAnimationFrame(step);
@@ -78,6 +82,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
 
       if (reducedMotion.matches) {
         el.scrollLeft += delta;
+        emitRoomScroll();
         return;
       }
 
@@ -126,6 +131,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
       }
 
       el.scrollLeft = startScroll - dx;
+      emitRoomScroll();
 
       const now = performance.now();
       const dt = now - lastT;
@@ -171,6 +177,8 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
     el.addEventListener("pointercancel", onPointerCancel);
     el.addEventListener("click", onClickCapture, true);
     el.addEventListener("dragstart", onDragStart);
+    // Native scrolling (touch swipes, keyboard, trackpad sideways) also moves the parallax
+    el.addEventListener("scroll", emitRoomScroll, { passive: true });
 
     return () => {
       stopMomentum();
@@ -182,6 +190,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
       el.removeEventListener("pointercancel", onPointerCancel);
       el.removeEventListener("click", onClickCapture, true);
       el.removeEventListener("dragstart", onDragStart);
+      el.removeEventListener("scroll", emitRoomScroll);
     };
   }, []);
 
@@ -190,7 +199,7 @@ export default function HorizontalRoom({ children }: { children: ReactNode }) {
       ref={ref}
       data-room
       tabIndex={0}
-      className="no-scrollbar h-dvh w-full pt-14 cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain outline-none data-[dragging]:cursor-grabbing data-[dragging]:select-none"
+      className="no-scrollbar h-full w-full cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain outline-none data-[dragging]:cursor-grabbing data-[dragging]:select-none"
     >
       {children}
     </div>

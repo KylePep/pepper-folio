@@ -30,7 +30,7 @@ export default function ScreenShake({ children }: { children: ReactNode }) {
   }, [pathName]);
 
   return (
-    <div ref={ref} className="flex flex-1 h-full w-full">
+    <div ref={ref} className="flex min-h-0 flex-1 h-full w-full">
       {children}
     </div>
   )
