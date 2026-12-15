@@ -9,7 +9,7 @@ import World, { WorldGate } from "./World";
 /** Static bubble hanging in the air: a level sign / headline. */
 function Sign({ world, title, children }: { world?: string; title: string; children?: ReactNode }) {
   return (
-    <div className="pixel-bubble flex flex-col gap-2 w-full m-4">
+    <div className="pixel-bubble flex flex-col gap-2 w-full m-4 z-100">
       {world && <p className="font-pixel-sans text-sm uppercase opacity-70">{world}</p>}
       <span className="text-base lg:text-3xl font-pixel-mono">{title}</span>
       {children && <p className="font-pixel-sans">{children}</p>}
@@ -34,7 +34,7 @@ const platformHeights = {
   quarter: "h-1/4",
 } as const;
 
-function Platform({ height = "full", visible = true }: { height?: keyof typeof platformHeights; visible?: boolean }) {
+function Platform({ height = "full", visible = false }: { height?: keyof typeof platformHeights; visible?: boolean }) {
   return (
     <div className="flex h-full w-full items-end">
       <div data-platform className={`${platformHeights[height]} w-full bg-[url(/grass_block.png)] bg-cover scale-x-110 ${visible ? "opacity-100" : "opacity-0"}`} />
@@ -60,13 +60,15 @@ export default function AboutPage() {
         <div className="flex h-full w-max">
           <World
             background={[
-              { src: "/adventure/hexagon/hexagon_5.png", speed: 0 },
-              { src: "/adventure/hexagon/hexagon_4.png", speed: 0.2 },
-              { src: "/adventure/hexagon/hexagon_3.png", speed: 0.45 },
-              { src: "/adventure/hexagon/hexagon_2.png", speed: 0.7, height: "100%" },
+              { src: "/adventure/1_dawn/dawn_5.png", speed: 0 },
+              { src: "/adventure/1_dawn/dawn_4.png", speed: 0.1 },
+              { src: "/adventure/1_dawn/dawn_3.png", speed: 0.12 },
+              { src: "/adventure/1_dawn/dawn_2.png", speed: 0.15, height: "100%" },
+              { src: "/adventure/1_dawn/dawn_1.png", speed: 0.2, height: "100%" },
+              { src: "/adventure/1_dawn/dawn_0.png", speed: .8, height: "100%" },
             ]}
             foreground={[
-              { src: "/adventure/hexagon/hexagon_1.png", speed: 1.4, height: "100%" },
+              { src: "/adventure/1_dawn/dawn_0.png", speed: 1.4, height: "50%" },
             ]}
           >
 
@@ -100,7 +102,37 @@ export default function AboutPage() {
               </GridCell>
             </SideScrollGrid>
 
+          </World>
+
+          <WorldGate>
+            <SideScrollGrid cols={1} rows={4}>
+              <GridCell col={1} row={1}>
+                <p className="font-pixel-mono text-xl"> WORLD 2</p>
+              </GridCell>
+              <GridCell col={1} row={3}>
+                <Platform height="quarter" visible={false} />
+              </GridCell>
+            </SideScrollGrid>
+          </WorldGate>
+
+          <World
+            background={[
+              { src: "/adventure/2_sunrise/sunrise_6.png", speed: 0, },
+              { src: "/adventure/2_sunrise/sunrise_5.png", speed: 0.1 },
+              { src: "/adventure/2_sunrise/sunrise_4.png", speed: 0.2 },
+              { src: "/adventure/2_sunrise/sunrise_3.png", speed: 0.4 },
+              { src: "/adventure/2_sunrise/sunrise_2.png", speed: 0.6, },
+              { src: "/adventure/2_sunrise/sunrise_1.png", speed: 0.8, },
+              // { src: "/adventure/1_dawn/dawn_1.png", speed: 0.8, height: "70%" },
+            ]}
+            foreground={[
+              // { src: "/adventure/1_dawn/dawn_0.png", speed: 1.4, height: "50%" },
+            ]}
+          >
+
             {/* WORLD 1: THE GAMEMAKER YEARS — gentle step down off the intro ledge */}
+            <SideScrollGrid />
+
             <SideScrollGrid cols={3} rows={4} showGrid>
               <GridCell col={1} row={1} colSpan={2}>
                 <Sign world="World 1" title="Where It Started">
@@ -118,6 +150,8 @@ export default function AboutPage() {
               </GridCell>
             </SideScrollGrid>
 
+            <SideScrollGrid />
+
           </World>
 
           <WorldGate>
@@ -133,13 +167,16 @@ export default function AboutPage() {
 
           <World
             background={[
-              { src: "/adventure/jungle/jungle_5.png", speed: 0 },
-              { src: "/adventure/jungle/jungle_4.png", speed: 0.2 },
-              { src: "/adventure/jungle/jungle_3.png", speed: 0.45 },
-              { src: "/adventure/jungle/jungle_2.png", speed: 0.7, height: "100%" },
+              { src: "/adventure/3_day/day_6.png", speed: 0 },
+              { src: "/adventure/3_day/day_5.png", speed: 0.1 },
+              { src: "/adventure/3_day/day_4.png", speed: 0.2 },
+              { src: "/adventure/3_day/day_3.png", speed: 0.4 },
+              { src: "/adventure/3_day/day_2.png", speed: 0.6, height: "80%" },
+              { src: "/adventure/3_day/day_1.png", speed: 1, height: "40%" },
+              // { src: "/adventure/1_dawn/dawn_1.png", speed: 0.8, height: "70%" },
             ]}
             foreground={[
-              { src: "/adventure/jungle/jungle_1.png", speed: 1.4, height: "100%" },
+              // { src: "/adventure/1_dawn/dawn_0.png", speed: 1.4, height: "50%" },
             ]}
           >
 
@@ -232,6 +269,30 @@ export default function AboutPage() {
               <GridCell col={3} row={3}><Platform height="half" /></GridCell>
             </SideScrollGrid>
 
+
+          </World>
+
+          <WorldGate>
+            <SideScrollGrid cols={1} rows={4}>
+              <GridCell col={1} row={1}>
+                <p className="font-pixel-mono text-xl"> WORLD FINAL</p>
+              </GridCell>
+              <GridCell col={1} row={3}>
+                <Platform height="quarter" visible={false} />
+              </GridCell>
+            </SideScrollGrid>
+          </WorldGate>
+
+          <World
+            background={[
+              { src: "/adventure/4_dusk/dusk_3.png", speed: 0 },
+              { src: "/adventure/4_dusk/dusk_2.png", speed: 0.2 },
+            ]}
+            foreground={[
+              { src: "/adventure/4_dusk/dusk_1.png", speed: 1.5, height: "100%" },
+            ]}
+          >
+
             {/* WORLD 7: CONTINUE? — sharp drop, then the climb back */}
             <SideScrollGrid cols={4} rows={4} showGrid>
               <GridCell col={1} row={1}>
@@ -262,6 +323,8 @@ export default function AboutPage() {
               <GridCell col={4} row={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
 
+
+
             {/* WORLD 8: THIS LEVEL */}
             <SideScrollGrid cols={3} rows={4} showGrid>
               <GridCell col={1} row={1} colSpan={2}>
@@ -289,9 +352,35 @@ export default function AboutPage() {
               <GridCell col={2} row={3}><Platform height="quarter" /></GridCell>
               <GridCell col={3} row={3}><Platform height="quarter" /></GridCell>
             </SideScrollGrid>
+          </World>
 
+          <WorldGate>
+            <SideScrollGrid cols={1} rows={4}>
+              <GridCell col={1} row={1}>
+                <p className="font-pixel-mono text-xl"> WORLD FINAL</p>
+              </GridCell>
+              <GridCell col={1} row={3}>
+                <Platform height="quarter" visible={false} />
+              </GridCell>
+            </SideScrollGrid>
+          </WorldGate>
+
+          <World
+            background={[
+              { src: "/adventure/5_night/Starry_night_8.png", speed: 0 },
+              { src: "/adventure/5_night/Starry_night_7.png", speed: 0.1 },
+              { src: "/adventure/5_night/Starry_night_6.png", speed: 0.12 },
+              { src: "/adventure/5_night/Starry_night_5.png", speed: 0.15, height: "100%" },
+              { src: "/adventure/5_night/Starry_night_4.png", speed: 0.2, height: "100%" },
+              { src: "/adventure/5_night/Starry_night_3.png", speed: .4, height: "100%" },
+              { src: "/adventure/5_night/Starry_night_2.png", speed: .8, height: "100%" },
+            ]}
+            foreground={[
+              { src: "/adventure/5_night/Starry_night_1.png", speed: 1.4, height: "100%" },
+            ]}
+          >
             {/* FINISH FLAG */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
+            <SideScrollGrid cols={3} rows={4} >
               <GridCell col={1} row={2}>
                 <Say>That's the story so far.</Say>
               </GridCell>
@@ -307,16 +396,18 @@ export default function AboutPage() {
                   <a href="mailto:YOU@example.com">Email</a>
                 </nav>
               </GridCell>
-              <GridCell col={1} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="half" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="threeQuarter" /></GridCell>
+              {/* <GridCell col={1} row={3}><Platform visible={false} height="quarter" /></GridCell>
+              <GridCell col={2} row={3}><Platform visible={false} height="half" /></GridCell>
+              <GridCell col={3} row={3}><Platform visible={false} height="threeQuarter" /></GridCell> */}
             </SideScrollGrid>
 
-            <SideScrollGrid cols={3} rows={4} showGrid>
+            <SideScrollGrid cols={3} rows={4} />
+
+            <SideScrollGrid cols={3} rows={4} >
               <GridCell col={1} row={2} colSpan={3} rowSpan={1}>
                 <Sign title="The future is still so much bigger than the past."></Sign>
               </GridCell>
-              <GridCell col={1} row={3}><Platform height="threeQuarter" /></GridCell>
+              {/* <GridCell col={1} row={3}><Platform visible={false} height="threeQuarter" /></GridCell> */}
 
             </SideScrollGrid>
           </World>
