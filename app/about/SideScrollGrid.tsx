@@ -1,9 +1,8 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 
 type SideScrollGridProps = {
   cols?: number;
   rows?: number;
-  colWidth?: string;
   showGrid?: boolean;
   className?: string;
   children?: ReactNode;
@@ -12,18 +11,20 @@ type SideScrollGridProps = {
 export default function SideScrollGrid({
   cols = 3,
   rows = 3,
-  colWidth = "20rem",
   showGrid = false,
   className = "",
   children,
 }: SideScrollGridProps) {
   return (
     <section
-      className={`grid h-full shrink-0 [--col-w:7rem] lg:[--col-w:20rem] ${className}`}
-      style={{
-        gridTemplateColumns: `repeat(${cols}, var(--col-w))`,
-        gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
-      }}
+      // --per-screen: how many grids share one screen (1 on mobile, 2 on desktop)
+      className={`grid h-full shrink-0 [--per-screen:1] lg:[--per-screen:2] ${className}`}
+      style={
+        {
+          gridTemplateColumns: `repeat(${cols}, calc(100cqw / var(--per-screen) / ${cols}))`,
+          gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+        } as CSSProperties
+      }
     >
       {showGrid &&
         Array.from({ length: cols * rows }, (_, i) => {
@@ -39,11 +40,12 @@ export default function SideScrollGrid({
             </div>
           );
         })}
-
       {children}
     </section>
   );
 }
+
+// GridCell unchanged
 
 type GridCellProps = {
   col: number;
