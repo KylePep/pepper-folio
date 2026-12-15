@@ -123,19 +123,19 @@ export default function Character({
           so there's no flicker or load delay when it changes. */}
       <div ref={spriteRef} className="relative size-full origin-bottom scale-250 [image-rendering:pixelated]">
         <img
-          src="/adventure/character/idle.png"
+          src="/adventure/character/Idle.png"
           alt=""
           draggable={false}
           className="absolute inset-0 size-full group-data-[walking]:hidden group-data-[airborne]:hidden"
         />
         <img
-          src="/adventure/character/run.gif"
+          src="/adventure/character/Run.gif"
           alt=""
           draggable={false}
           className="absolute inset-0 hidden size-full group-data-[walking]:block"
         />
         <img
-          src="/adventure/character/fall.png"
+          src="/adventure/character/Fall.png"
           alt=""
           draggable={false}
           className="absolute inset-0 hidden size-full group-data-[airborne]:block"
