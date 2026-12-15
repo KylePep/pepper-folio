@@ -4,6 +4,14 @@ import HorizontalRoom from "./HorizontalRoom";
 import SideScrollGrid, { GridCell } from "./SideScrollGrid";
 import World, { WorldGate } from "./World";
 
+/*
+  Layout convention (rows = 4):
+    rows 1–2  signs (neutral, informative)
+    row 3     speech bubbles: the cell right above the character
+    row 4     the ground. The character runs along here, about one cell tall.
+  When a platform raises him, his bubble moves up to row 2.
+*/
+
 /* ---------- Small helpers so each "world" reads like level data ---------- */
 
 /** Static bubble hanging in the air: a level sign / headline. */
@@ -11,8 +19,8 @@ function Sign({ world, title, children }: { world?: string; title: string; child
   return (
     <div className="pixel-bubble flex flex-col gap-2 w-full m-4 z-100">
       {world && <p className="font-pixel-sans text-sm uppercase opacity-70">{world}</p>}
-      <span className="text-base lg:text-3xl font-pixel-mono">{title}</span>
-      {children && <p className="font-pixel-sans">{children}</p>}
+      {title && <span className="text-base lg:text-3xl font-pixel-mono">{title}</span>}
+      {children && <div className="font-pixel-sans text-sm lg:text-base">{children}</div>}
     </div>
   );
 }
@@ -20,8 +28,8 @@ function Sign({ world, title, children }: { world?: string; title: string; child
 /** Speech bubble the character "says" as it pops in. */
 function Say({ children }: { children: ReactNode }) {
   return (
-    <div className="text-black pixel-speech-bubble reveal-content">
-      <p className="font-pixel-sans">{children}</p>
+    <div className="text-black pixel-speech-bubble reveal-content z-200">
+      <p className="font-pixel-sans text-sm lg:text-base">{children}</p>
     </div>
   );
 }
@@ -32,6 +40,7 @@ const platformHeights = {
   threeQuarter: "h-3/4",
   half: "h-1/2",
   quarter: "h-1/4",
+  none: "h-0",
 } as const;
 
 function Platform({ height = "full", visible = false }: { height?: keyof typeof platformHeights; visible?: boolean }) {
@@ -42,12 +51,104 @@ function Platform({ height = "full", visible = false }: { height?: keyof typeof 
   );
 }
 
-/** Floating "+1" skill pickup. */
-function Pickup({ label }: { label: string }) {
+/** Floating pickup: "+1 VUE", "+200 WCAG fixes". */
+function Pickup({ amount = "+1", label }: { amount?: string; label: string }) {
   return (
-    <div className="pixel-bubble font-pixel-sans text-center text-xl">
-      +1 {label}
+    <div className="pixel-bubble font-pixel-sans text-center text-xs lg:text-xl">
+      {amount} {label}
     </div>
+  );
+}
+
+/* ---------- Time-of-day icons: 9×9 pixel art drawn as SVG ---------- */
+
+const icons = {
+  sunrise: {
+    color: "#f9a03f",
+    pixels: [
+      ".........",
+      "....#....",
+      ".#.....#.",
+      "...###...",
+      "..#####..",
+      "#.#####.#",
+      "#########",
+      ".........",
+      ".........",
+    ],
+  },
+  day: {
+    color: "#ffd84a",
+    pixels: [
+      "....#....",
+      ".#.....#.",
+      "...###...",
+      "..#####..",
+      "#.#####.#",
+      "..#####..",
+      "...###...",
+      ".#.....#.",
+      "....#....",
+    ],
+  },
+  dusk: {
+    color: "#e8613c",
+    pixels: [
+      ".........",
+      ".........",
+      ".........",
+      "...###...",
+      "..#####..",
+      ".#######.",
+      "#########",
+      ".........",
+      ".........",
+    ],
+  },
+  night: {
+    color: "#e8e6d9",
+    pixels: [
+      ".........",
+      "...####..",
+      "..###....",
+      ".###.....",
+      ".###.....",
+      ".###.....",
+      "..###....",
+      "...####..",
+      ".........",
+    ],
+  },
+} as const;
+
+type TimeOfDay = keyof typeof icons;
+
+function TimeIcon({ time, className = "" }: { time: TimeOfDay; className?: string }) {
+  const { color, pixels } = icons[time];
+  return (
+    <svg viewBox="0 0 9 9" shapeRendering="crispEdges" role="img" aria-label={time} className={className}>
+      {pixels.flatMap((row, y) =>
+        [...row].map((c, x) => (c === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={color} /> : null)),
+      )}
+    </svg>
+  );
+}
+
+/** Black transition between worlds: time-of-day icon + chapter name. */
+function Gate({ children, time, chapter, platHeight = "none" }: { children?: ReactNode; time: TimeOfDay; chapter: string; platHeight?: keyof typeof platformHeights }) {
+  return (
+    <WorldGate>
+      <SideScrollGrid cols={1} rows={4}>
+        <GridCell col={1} row={1} rowSpan={2} className="flex-col justify-center gap-4 text-center text-white">
+          <TimeIcon time={time} className="size-10 lg:size-16" />
+          <p className="font-pixel-mono text-base lg:text-xl">{chapter}</p>
+          <div>
+            {children}
+          </div>
+        </GridCell>
+        <GridCell col={1} row={4}><Platform height={platHeight} /></GridCell>
+      </SideScrollGrid>
+    </WorldGate>
   );
 }
 
@@ -58,6 +159,8 @@ export default function AboutPage() {
     <>
       <HorizontalRoom>
         <div className="flex h-full w-max">
+
+          {/* ================= DAWN: where it started ================= */}
           <World
             background={[
               { src: "/adventure/1_dawn/dawn_5.png", speed: 0 },
@@ -65,106 +168,99 @@ export default function AboutPage() {
               { src: "/adventure/1_dawn/dawn_3.png", speed: 0.12 },
               { src: "/adventure/1_dawn/dawn_2.png", speed: 0.15, height: "100%" },
               { src: "/adventure/1_dawn/dawn_1.png", speed: 0.2, height: "100%" },
-              { src: "/adventure/1_dawn/dawn_0.png", speed: .8, height: "100%" },
+              { src: "/adventure/1_dawn/dawn_0.png", speed: 0.8, height: "100%" },
             ]}
             foreground={[
               { src: "/adventure/1_dawn/dawn_0.png", speed: 1.4, height: "50%" },
             ]}
           >
-
-            {/* START SCREEN */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
+            {/* START */}
+            <SideScrollGrid cols={3} rows={4}>
               <GridCell col={1} row={1} colSpan={3}>
-                <Sign world="World 0" title="Adventure begins:">
-                  <span className="text-2xl leading-relaxed font-pixel-sans">
-                    About Me
-                  </span>
+                <Sign world="About" title="Kyle Peppersack">
+                  Full-stack software engineer. Meridian, Idaho.
                 </Sign>
               </GridCell>
               <GridCell col={3} row={2}>
                 <Sign title="">
-                  <span className="font-pixel-sans text-base lg:text-4xl text-center">Scroll or drag to proceed</span>
-                  <span className="text-base lg:text-4xl text-center">→</span>
+                  <span className="block text-center">Scroll or drag →</span>
                 </Sign>
               </GridCell>
+              <GridCell col={1} row={3}>
+                <Say>Might as well start at the beginning.</Say>
+              </GridCell>
+              <GridCell col={1} row={4} colSpan={3}><Platform height="half" /></GridCell>
             </SideScrollGrid>
 
-            {/* INTRO */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
-              <GridCell col={1} row={2} colSpan={2}>
-                <Say>
-                  <span className="text-3xl">Alrighty,</span>
-                  <span className="font-pixel-sans">Long road ahead.</span>
-                </Say>
+            {/* RETAIL */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={2}>
+                <Sign world="Chapter 1" title="Retail">
+                  Nearly 10 years as a retail manager. Hiring, training, and fixing problems in real time.
+                </Sign>
               </GridCell>
-              <GridCell col={3} row={3}>
-                <Platform height="quarter" />
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>Nights off went to code. My sleep schedule never fully recovered.</Say>
               </GridCell>
+              <GridCell col={1} row={4} colSpan={3}><Platform height="half" /></GridCell>
             </SideScrollGrid>
-
           </World>
 
-          <WorldGate>
-            <SideScrollGrid cols={1} rows={4}>
-              <GridCell col={1} row={1}>
-                <p className="font-pixel-mono text-xl"> WORLD 2</p>
-              </GridCell>
-              <GridCell col={1} row={3}>
-                <Platform height="quarter" visible={false} />
-              </GridCell>
-            </SideScrollGrid>
-          </WorldGate>
+          <Gate time="sunrise" chapter="Training Arc" platHeight="quarter">
+            <p>Work hard, study well, and eat and sleep plenty.</p>
+            <p>That is the Turtle Hermit way.</p>
+            <p className="mt-2 opacity-70">Master Roshi</p>
+          </Gate>
 
+          {/* ================= SUNRISE: learning ================= */}
           <World
             background={[
-              { src: "/adventure/2_sunrise/sunrise_6.png", speed: 0, },
+              { src: "/adventure/2_sunrise/sunrise_6.png", speed: 0 },
               { src: "/adventure/2_sunrise/sunrise_5.png", speed: 0.1 },
               { src: "/adventure/2_sunrise/sunrise_4.png", speed: 0.2 },
               { src: "/adventure/2_sunrise/sunrise_3.png", speed: 0.4 },
-              { src: "/adventure/2_sunrise/sunrise_2.png", speed: 0.6, },
-              { src: "/adventure/2_sunrise/sunrise_1.png", speed: 0.8, },
-              // { src: "/adventure/1_dawn/dawn_1.png", speed: 0.8, height: "70%" },
-            ]}
-            foreground={[
-              // { src: "/adventure/1_dawn/dawn_0.png", speed: 1.4, height: "50%" },
+              { src: "/adventure/2_sunrise/sunrise_2.png", speed: 0.6 },
+              { src: "/adventure/2_sunrise/sunrise_1.png", speed: 0.8 },
             ]}
           >
-
-            {/* WORLD 1: THE GAMEMAKER YEARS — gentle step down off the intro ledge */}
-            <SideScrollGrid />
-
-            <SideScrollGrid cols={3} rows={4} showGrid>
+            {/* CODEWORKS */}
+            <SideScrollGrid cols={3} rows={4}>
               <GridCell col={1} row={1} colSpan={2}>
-                <Sign world="World 1" title="Where It Started">
-                  In high school I made games in GameMaker. Small, buggy, and mine.
+                <Sign world="Chapter 2" title="CodeWorks">
+                  13-week full-time immersive, full stack. Graduated September 2023.
                 </Sign>
               </GridCell>
-              <GridCell col={1} row={3}>
-                <Platform height="half" />
-              </GridCell>
-              <GridCell col={3} row={2}>
-                <Say>My biggest hit? A game I built to ask my date to prom. She said yes.</Say>
-              </GridCell>
-              <GridCell col={3} row={3}>
-                <Platform height="quarter" />
+              <GridCell col={3} row={1}><Pickup label="VUE" /></GridCell>
+              <GridCell col={3} row={2}><Pickup label=".NET" /></GridCell>
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>Not the Hyperbolic Time Chamber. Felt like it, though.</Say>
               </GridCell>
             </SideScrollGrid>
 
-            <SideScrollGrid />
-
+            {/* HACKATHON: a small rise for variety */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={2}>
+                <Sign title="Hackathon: 2nd Place">
+                  World War Dragon. A multiplayer game with a shared world, built in one week.
+                </Sign>
+              </GridCell>
+              <GridCell col={3} row={1}>
+                <a href="/projects" className="pixel-bubble font-pixel-sans block text-center text-sm lg:text-base">
+                  View project →
+                </a>
+              </GridCell>
+              <GridCell col={2} row={2} colSpan={2} className="items-end">
+                <Say>Second place. I've made peace with it. Mostly.</Say>
+              </GridCell>
+            </SideScrollGrid>
           </World>
 
-          <WorldGate>
-            <SideScrollGrid cols={1} rows={4}>
-              <GridCell col={1} row={1}>
-                <p className="font-pixel-mono text-xl"> WORLD 2</p>
-              </GridCell>
-              <GridCell col={1} row={3}>
-                <Platform height="quarter" visible={false} />
-              </GridCell>
-            </SideScrollGrid>
-          </WorldGate>
+          <Gate time="day" chapter="Shipping" platHeight="half">
+            <p>It's over 9000!</p>
+            <p className="mt-2 opacity-70">Vegeta</p>
+          </Gate>
 
+          {/* ================= DAY: professional work ================= */}
           <World
             background={[
               { src: "/adventure/3_day/day_6.png", speed: 0 },
@@ -172,117 +268,54 @@ export default function AboutPage() {
               { src: "/adventure/3_day/day_4.png", speed: 0.2 },
               { src: "/adventure/3_day/day_3.png", speed: 0.4 },
               { src: "/adventure/3_day/day_2.png", speed: 0.6, height: "80%" },
-              { src: "/adventure/3_day/day_1.png", speed: 1, height: "40%" },
-              // { src: "/adventure/1_dawn/dawn_1.png", speed: 0.8, height: "70%" },
-            ]}
-            foreground={[
-              // { src: "/adventure/1_dawn/dawn_0.png", speed: 1.4, height: "50%" },
+              { src: "/adventure/3_day/day_1.png", speed: 1, height: "30%" },
             ]}
           >
-
-            {/* WORLD 2: THE LONG SIDE QUEST — deliberately long and flat, it's the grind */}
-            <SideScrollGrid cols={4} rows={4} showGrid>
+            {/* FREELANCE */}
+            <SideScrollGrid cols={3} rows={4}>
               <GridCell col={1} row={1} colSpan={2}>
-                <Sign world="World 2" title="10 Years in Retail">
-                  Almost a decade as a retail manager: leading teams and solving problems under pressure.
+                <Sign world="Chapter 3" title="Freelance">
+                  2024–2025. Websites and web apps for small businesses, from first call to deploy.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={2} colSpan={2}>
-                <Say>...but on my nights off, I kept coming back to code.</Say>
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>Developer, designer, and support line. Same guy.</Say>
               </GridCell>
-              {/* Low, even floor: no rises here */}
-              <GridCell col={1} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={4} row={3}><Platform height="quarter" /></GridCell>
+              <GridCell col={1} row={4} colSpan={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
 
-            {/* WORLD 3: THE TRAINING ARC — a staircase up, collecting skills */}
-            <SideScrollGrid cols={4} rows={4} showGrid>
+            {/* IN TIME TEC */}
+            <SideScrollGrid cols={3} rows={4}>
               <GridCell col={1} row={1} colSpan={2}>
-                <Sign world="World 3" title="All In">
-                  I joined Boise Codeworks' full stack cohort and coded nearly every day.
+                <Sign title="In Time Tec">
+                  Software Engineer, 2025–2026. Production apps for Idaho state agencies, two contracts at once.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={1}><Pickup label="VUE" /></GridCell>
-              <GridCell col={4} row={1}><Pickup label="REACT" /></GridCell>
-              <GridCell col={2} row={2} className="items-start">
-                <Say >Lunch breaks. After overnight shifts. Every night off.</Say>
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>Two contracts. One of me.</Say>
               </GridCell>
-              <GridCell col={3} row={2}><Pickup label=".NET" /></GridCell>
-              <GridCell col={4} row={2}><Pickup label="POSTGRES" /></GridCell>
-              <GridCell col={1} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="half" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="threeQuarter" /></GridCell>
-              <GridCell col={4} row={3}><Platform /></GridCell>
+              <GridCell col={1} row={4} colSpan={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
 
-            {/* WORLD 4: BOSS RUSH — high ground for the boss fight */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
-              <GridCell col={1} row={1} colSpan={2}>
-                <Sign world="World 4" title="Boss Rush: 2nd Place">
-                  24-hour code jams. My team's game World War Dragon took second with a shared world every player changed.
-                </Sign>
+            {/* LOOT: a short staircase */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1}><Pickup amount="+200" label="WCAG fixes in 3 days" /></GridCell>
+              <GridCell col={2} row={1}><Pickup amount="+500" label="tasks tracked" /></GridCell>
+              <GridCell col={3} row={1}><Pickup label="stalled project, unstalled" /></GridCell>
+              <GridCell col={3} row={1}><Pickup label="plugin rebuilt (MVC)" /></GridCell>
+              <GridCell col={2} row={2} colSpan={2} className="items-end">
+                <Say>Asked back by name for Phase 2. I'll take it.</Say>
               </GridCell>
-              {/* TODO: dragon silhouette art could live in col 3, row 1 */}
-              <GridCell col={3} row={1}>
-                <a href="/projects" className="pixel-bubble font-pixel-sans block text-center">
-                  View project →
-                </a>
-              </GridCell>
-              <GridCell col={2} row={2} className="items-start">
-                <Say>24 hours. No sleep. Worth it.</Say>
-              </GridCell>
-              <GridCell col={1} row={3}><Platform /></GridCell>
-              <GridCell col={2} row={3}><Platform /></GridCell>
-              <GridCell col={3} row={3}><Platform height="half" /></GridCell>
+              <GridCell col={1} row={4} colSpan={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
-
-            {/* WORLD 5: FIRST LOOT */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
-              <GridCell col={1} row={1} colSpan={2}>
-                <Sign world="World 5" title="Shipping for Real">
-                  Before landing a job, I was already building full stack apps and real websites for real clients.
-                </Sign>
-              </GridCell>
-              <GridCell col={3} row={1} className="items-end">
-                <Say>Real users. Real deadlines. Real feedback.</Say>
-              </GridCell>
-              <GridCell col={1} row={3}><Platform height="half" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="threeQuarter" /></GridCell>
-              <GridCell col={3} row={3}><Platform /></GridCell>
-            </SideScrollGrid>
-
-            {/* WORLD 6: LEVEL UP — the peak of the level */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
-              <GridCell col={1} row={1} colSpan={3}>
-                <div className="pixel-bubble text-center">
-                  <p className="text-5xl">LEVEL UP!</p>
-                  <p className="font-pixel-sans mt-2">Software Engineer, unlocked.</p>
-                </div>
-              </GridCell>
-              <GridCell col={2} row={2} colSpan={2} className="items-start">
-                <Say>After almost a year of grinding, I landed my first role. I gave it everything, and gained a party of friends I still adventure with.</Say>
-              </GridCell>
-              <GridCell col={1} row={3}><Platform height="threeQuarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="half" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="half" /></GridCell>
-            </SideScrollGrid>
-
-
           </World>
 
-          <WorldGate>
-            <SideScrollGrid cols={1} rows={4}>
-              <GridCell col={1} row={1}>
-                <p className="font-pixel-mono text-xl"> WORLD FINAL</p>
-              </GridCell>
-              <GridCell col={1} row={3}>
-                <Platform height="quarter" visible={false} />
-              </GridCell>
-            </SideScrollGrid>
-          </WorldGate>
+          <Gate time="dusk" chapter="Continue?" platHeight="half">
+            <p>To test your limits and push yourself beyond them.</p>
+            <p className="mt-2 opacity-70">Vegeta</p>
+          </Gate>
 
+          {/* ================= DUSK: setback and respawn ================= */}
           <World
             background={[
               { src: "/adventure/4_dusk/dusk_3.png", speed: 0 },
@@ -292,79 +325,65 @@ export default function AboutPage() {
               { src: "/adventure/4_dusk/dusk_1.png", speed: 1.5, height: "100%" },
             ]}
           >
-
-            {/* WORLD 7: CONTINUE? — sharp drop, then the climb back */}
-            <SideScrollGrid cols={4} rows={4} showGrid>
-              <GridCell col={1} row={1}>
-                <div className="pixel-bubble text-center">
-                  <p className="text-4xl">GAME OVER?</p>
-                </div>
-              </GridCell>
-              <GridCell col={1} row={2}>
-                <Say>Then came layoffs.</Say>
-              </GridCell>
-              <GridCell col={2} row={1}>
-                <div className="pixel-bubble text-center">
-                  <p className="text-3xl">CONTINUE?</p>
-                  <p className="font-pixel-sans">▶ YES&nbsp;&nbsp;&nbsp;NO</p>
-                </div>
-              </GridCell>
-              <GridCell col={3} row={1} colSpan={2}>
-                <Sign world="World 7" title="Respawn">
-                  I built PartyUp, a matchmaking app that finds your next party for multiplayer games, and started contracting, including rebuilding Combat Sport Supply.
+            {/* CONTRACT ENDS */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={3}>
+                <Sign world="Chapter 4" title="Game Over">
+                  February 2026. Laid off.
                 </Sign>
-              </GridCell>
-              <GridCell col={3} row={2} colSpan={2}>
-                <Say>Nah. I hit continue.</Say>
-              </GridCell>
-              <GridCell col={1} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="half" /></GridCell>
-              <GridCell col={4} row={3}><Platform height="threeQuarter" /></GridCell>
-            </SideScrollGrid>
-
-
-
-            {/* WORLD 8: THIS LEVEL */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
-              <GridCell col={1} row={1} colSpan={2}>
-                <Sign world="World 8" title="A Love Letter to the Frontend">
-                  Full stack lets me build bigger things, from the database to Docker. The frontend is where my heart is.
-                </Sign>
-              </GridCell>
-              <GridCell col={3} row={2}>
-                <Say>You're standing in proof.</Say>
-              </GridCell>
-              <GridCell col={1} row={3}><Platform height="threeQuarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="half" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="half" /></GridCell>
-            </SideScrollGrid>
-
-            {/* SAVE POINT — a calm, flat breather */}
-            <SideScrollGrid cols={3} rows={4} showGrid>
-              <GridCell col={2} row={1}>
-                <Sign title="Save Point">Off the clock.</Sign>
               </GridCell>
               <GridCell col={2} row={2} colSpan={2}>
-                <Say>Raised on Zelda, Mega Man X, and Dragon Ball. Still lost in Skyrim.</Say>
+                <Sign world="" title="Continue?">
+                  <p className="font-pixel-sans">▶ YES&nbsp;&nbsp;&nbsp;NO</p>
+                </Sign>
               </GridCell>
-              <GridCell col={1} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform height="quarter" /></GridCell>
-              <GridCell col={3} row={3}><Platform height="quarter" /></GridCell>
+              <GridCell col={3} row={3}>
+                <Say>Obviously.</Say>
+              </GridCell>
+            </SideScrollGrid>
+
+            {/* PARTYUP */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={2}>
+                <Sign title="PartyUp">
+                  Matchmaking for multiplayer gamers. Uses the Anthropic API to generate per-game profiles.
+                </Sign>
+              </GridCell>
+              <GridCell col={3} row={1}>
+                <a href="https://partyup.kylepep.dev" className="pixel-bubble font-pixel-sans block text-center text-sm lg:text-base">
+                  Play it →
+                </a>
+              </GridCell>
+              <GridCell col={3} row={2}><Pickup label="TYPESCRIPT" /></GridCell>
+              <GridCell col={2} row={3}>
+                <Say>Built my own party. Seemed fitting.</Say>
+              </GridCell>
+            </SideScrollGrid>
+
+            {/* STAYING LOUD */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={2}>
+                <Sign title="Staying Loud Marketing">
+                  Contract full-stack developer, June 2026 to now. Leading a client site rebuild.
+                </Sign>
+              </GridCell>
+              <GridCell col={3} row={1}><Pickup label="DOCKER" /></GridCell>
+              <GridCell col={3} row={2}><Pickup label="AWS" /></GridCell>
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>Back on the road.</Say>
+              </GridCell>
             </SideScrollGrid>
           </World>
 
-          <WorldGate>
-            <SideScrollGrid cols={1} rows={4}>
-              <GridCell col={1} row={1}>
-                <p className="font-pixel-mono text-xl"> WORLD FINAL</p>
-              </GridCell>
-              <GridCell col={1} row={3}>
-                <Platform height="quarter" visible={false} />
-              </GridCell>
-            </SideScrollGrid>
-          </WorldGate>
+          <Gate time="night" chapter="Miles to Go" >
+            <p>The woods are lovely, dark and deep,</p>
+            <p>But I have promises to keep,</p>
+            <p>And miles to go before I sleep,</p>
+            <p>And miles to go before I sleep.</p>
+            <p className="mt-2 opacity-70">Robert Frost</p>
+          </Gate>
 
+          {/* ================= NIGHT: now, and what's next ================= */}
           <World
             background={[
               { src: "/adventure/5_night/Starry_night_8.png", speed: 0 },
@@ -372,43 +391,62 @@ export default function AboutPage() {
               { src: "/adventure/5_night/Starry_night_6.png", speed: 0.12 },
               { src: "/adventure/5_night/Starry_night_5.png", speed: 0.15, height: "100%" },
               { src: "/adventure/5_night/Starry_night_4.png", speed: 0.2, height: "100%" },
-              { src: "/adventure/5_night/Starry_night_3.png", speed: .4, height: "100%" },
-              { src: "/adventure/5_night/Starry_night_2.png", speed: .8, height: "100%" },
+              { src: "/adventure/5_night/Starry_night_3.png", speed: 0.4, height: "100%" },
+              { src: "/adventure/5_night/Starry_night_2.png", speed: 0.8, height: "100%" },
             ]}
             foreground={[
               { src: "/adventure/5_night/Starry_night_1.png", speed: 1.4, height: "100%" },
             ]}
           >
-            {/* FINISH FLAG */}
-            <SideScrollGrid cols={3} rows={4} >
-              <GridCell col={1} row={2}>
-                <Say>That's the story so far.</Say>
+            {/* FROST */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>Miles to go. Fine by me.</Say>
               </GridCell>
-              <GridCell col={2} row={1} colSpan={2}>
-                <Sign title="Player 2 Wanted">I'm looking for my next team. Let's build something.</Sign>
-              </GridCell>
-              {/* TODO: swap in your real URLs */}
-              <GridCell col={2} row={2} colSpan={2}>
-                <nav className="pixel-bubble font-pixel-sans flex flex-wrap justify-center gap-4">
-                  <a href="/resume.pdf">Résumé</a>
-                  <a href="https://github.com/YOUR_HANDLE">GitHub</a>
-                  <a href="https://linkedin.com/in/YOUR_HANDLE">LinkedIn</a>
-                  <a href="mailto:YOU@example.com">Email</a>
-                </nav>
-              </GridCell>
-              {/* <GridCell col={1} row={3}><Platform visible={false} height="quarter" /></GridCell>
-              <GridCell col={2} row={3}><Platform visible={false} height="half" /></GridCell>
-              <GridCell col={3} row={3}><Platform visible={false} height="threeQuarter" /></GridCell> */}
             </SideScrollGrid>
 
+            {/* OFF THE CLOCK */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={2}>
+                <Sign title="Off the Clock">
+                  HEMA, fitness, game design, and Dragon Ball. Anything with a skill curve.
+                </Sign>
+              </GridCell>
+              <GridCell col={2} row={3} colSpan={2}>
+                <Say>HEMA is sword fighting. Yes, with real swords.</Say>
+              </GridCell>
+            </SideScrollGrid>
+
+            {/* PLAYER 2 WANTED */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={1} colSpan={3}>
+                <Sign title="Player 2 Wanted">
+                  Looking for a team that needs a full-stack engineer.
+                </Sign>
+              </GridCell>
+              <GridCell col={2} row={2} colSpan={2}>
+                <nav className="pixel-bubble font-pixel-sans flex flex-wrap justify-center gap-4 text-sm lg:text-base">
+                  <a href="/resume.pdf">Résumé</a>
+                  <a href="https://github.com/KylePep">GitHub</a>
+                  <a href="https://www.linkedin.com/in/kyle-peppersack">LinkedIn</a>
+                  <a href="mailto:kylepcodes@gmail.com">Email</a>
+                </nav>
+              </GridCell>
+              <GridCell col={1} row={3}>
+                <Say>Thanks for walking with me.</Say>
+              </GridCell>
+            </SideScrollGrid>
+
+            {/* breathing room under the stars */}
             <SideScrollGrid cols={3} rows={4} />
 
-            <SideScrollGrid cols={3} rows={4} >
-              <GridCell col={1} row={2} colSpan={3} rowSpan={1}>
-                <Sign title="The future is still so much bigger than the past."></Sign>
+            {/* THE END */}
+            <SideScrollGrid cols={3} rows={4}>
+              <GridCell col={1} row={2} colSpan={3}>
+                <Sign title="The future is still so much bigger than the past.">
+                  <span className="opacity-70">Tim Berners-Lee</span>
+                </Sign>
               </GridCell>
-              {/* <GridCell col={1} row={3}><Platform visible={false} height="threeQuarter" /></GridCell> */}
-
             </SideScrollGrid>
           </World>
         </div>

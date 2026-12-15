@@ -18,7 +18,7 @@ type CharacterProps = {
 };
 
 export default function Character({
-  x = "24vw",
+  x = "20vw",
   width = 48,
   height = 64,
   floor = 32,
