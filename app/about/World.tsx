@@ -4,12 +4,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { onRoomScroll } from "./roomScroll";
 
-// background={[
-//   { src: "/bg/sky-nosun.png", speed: 0 },
-//   { src: "/bg/sun.png", speed: 0.03, repeat: "none", size: "auto 20%", x: "70cqw", align: "15%" },
-//   { src: "/bg/hills.png", speed: 0.2 },
-// ]}
-
 export type ParallaxLayer = {
   src: string;
   /** 0 = pinned to the screen (sky), 1 = moves with the level,
@@ -49,6 +43,9 @@ type WorldProps = {
   children: ReactNode;
 };
 
+// ScrollTimeline isn't in every TypeScript DOM lib yet.
+type ScrollTimelineCtor = new (options: { source: Element; axis: "x" | "y" | "block" | "inline" }) => AnimationTimeline;
+
 export default function World({ background = [], foreground = [], className = "", children }: WorldProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -63,15 +60,67 @@ export default function World({ background = [], foreground = [], className = ""
       x: node.dataset.x || "0px",
     }));
 
+    const ScrollTimeline = (window as unknown as { ScrollTimeline?: ScrollTimelineCtor }).ScrollTimeline;
+
+    /* ---------- Smooth path: the browser moves the layers in step with the scroll ----------
+       Each layer is a transform animation tied to the room's scroll position, so it
+       runs on the compositor in the same frame as the scroll itself, with no JS per frame.
+       JS only measures and rebuilds when sizes change. */
+    if (ScrollTimeline) {
+      const timeline = new ScrollTimeline({ source: room, axis: "x" });
+      let animations: Animation[] = [];
+
+      const build = () => {
+        animations.forEach((a) => a.cancel());
+        animations = [];
+
+        const roomW = room.clientWidth;
+        const worldW = el.offsetWidth;
+        const maxScroll = Math.max(0, room.scrollWidth - room.clientWidth);
+        // The world's left edge measured from the very start of the scrollable content
+        const start = el.getBoundingClientRect().left - room.getBoundingClientRect().left + room.scrollLeft;
+
+        for (const { node, speed, x } of layers) {
+          const k = 1 - speed;
+          // While this world is on screen, the layer shifts somewhere in [lo, hi].
+          // Make the layer wide enough to cover the world at every point in that range.
+          const lo = Math.min(-k * roomW, k * worldW);
+          const hi = Math.max(-k * roomW, k * worldW);
+          node.style.left = `${-hi}px`;
+          node.style.right = "auto";
+          node.style.width = `${worldW + hi - lo}px`;
+          node.style.backgroundPositionX = `calc(${hi}px + ${x})`;
+
+          animations.push(
+            node.animate(
+              [
+                { transform: `translate3d(${-start * k}px, 0, 0)` },
+                { transform: `translate3d(${(maxScroll - start) * k}px, 0, 0)` },
+              ],
+              { timeline, fill: "both" },
+            ),
+          );
+        }
+      };
+
+      build();
+      const ro = new ResizeObserver(build);
+      ro.observe(room);
+      if (el.parentElement) ro.observe(el.parentElement); // total level width changes maxScroll
+      return () => {
+        ro.disconnect();
+        animations.forEach((a) => a.cancel());
+      };
+    }
+
+    /* ---------- Fallback (browsers without scroll-driven animations): update from JS ---------- */
     const update = () => {
       const roomBox = room.getBoundingClientRect();
       const box = el.getBoundingClientRect();
       if (box.right < roomBox.left || box.left > roomBox.right) return; // offscreen
 
-      // How far the world's left edge is from the room's left edge (negative once scrolled past)
       const offset = box.left - roomBox.left;
       for (const { node, speed, x } of layers) {
-        // The world already moves at speed 1; shift each layer back by the difference.
         const shift = Math.round(-offset * (1 - speed));
         node.style.backgroundPositionX = `calc(${shift}px + ${x})`;
       }
