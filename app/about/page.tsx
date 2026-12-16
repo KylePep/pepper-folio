@@ -25,11 +25,13 @@ function Sign({ world, title, children }: { world?: string; title: string; child
   );
 }
 
-/** Speech bubble the character "says" as it pops in. */
+/** Speech bubble: mapped to a cell, but displayed above the character while that cell passes. */
 function Say({ children }: { children: ReactNode }) {
   return (
-    <div className="text-black pixel-speech-bubble reveal-content z-200">
-      <p className="font-pixel-sans text-sm lg:text-base">{children}</p>
+    <div className="say-anchor flex size-full items-center justify-center">
+      <div className="text-black pixel-speech-bubble reveal-content z-200">
+        <p className="font-pixel-sans text-sm lg:text-base">{children}</p>
+      </div>
     </div>
   );
 }
@@ -181,20 +183,24 @@ export default function AboutPage() {
                   Full-stack software engineer. Meridian, Idaho.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={2}>
+              <GridCell col={3} row={3}>
                 <Sign title="">
                   <span className="block text-center">Scroll or drag →</span>
                 </Sign>
               </GridCell>
-              <GridCell col={1} row={3}>
+              {/* <GridCell col={2} row={3}>
                 <Say>Might as well start at the beginning.</Say>
-              </GridCell>
+              </GridCell> */}
               <GridCell col={1} row={4} colSpan={3}><Platform height="half" /></GridCell>
+            </SideScrollGrid>
+
+            <SideScrollGrid>
+
             </SideScrollGrid>
 
             {/* RETAIL */}
             <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign world="Chapter 1" title="Retail">
                   Nearly 10 years as a retail manager. Hiring, training, and fixing problems in real time.
                 </Sign>

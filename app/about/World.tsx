@@ -61,12 +61,16 @@ export default function World({ background = [], foreground = [], className = ""
     }));
 
     const ScrollTimeline = (window as unknown as { ScrollTimeline?: ScrollTimelineCtor }).ScrollTimeline;
+    // Touch devices scroll natively (off the main thread), so a scroll-linked animation
+    // keeps the layers in step. On desktop, HorizontalRoom drives the scroll from JS
+    // (wheel easing, drag, momentum), and the JS path below stays in sync with that instead.
+    const touchFirst = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
-    /* ---------- Smooth path: the browser moves the layers in step with the scroll ----------
+    /* ---------- Touch path: the browser moves the layers in step with the scroll ----------
        Each layer is a transform animation tied to the room's scroll position, so it
        runs on the compositor in the same frame as the scroll itself, with no JS per frame.
        JS only measures and rebuilds when sizes change. */
-    if (ScrollTimeline) {
+    if (ScrollTimeline && touchFirst) {
       const timeline = new ScrollTimeline({ source: room, axis: "x" });
       let animations: Animation[] = [];
 
@@ -113,7 +117,8 @@ export default function World({ background = [], foreground = [], className = ""
       };
     }
 
-    /* ---------- Fallback (browsers without scroll-driven animations): update from JS ---------- */
+    /* ---------- Desktop path (and browsers without scroll-driven animations) ----------
+       Runs synchronously right after HorizontalRoom sets scrollLeft, in the same frame. */
     const update = () => {
       const roomBox = room.getBoundingClientRect();
       const box = el.getBoundingClientRect();
