@@ -177,8 +177,8 @@ export default function AboutPage() {
             ]}
           >
             {/* START */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={3}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={3}>
                 <Sign world="About" title="Kyle Peppersack">
                   Full-stack software engineer. Meridian, Idaho.
                 </Sign>
@@ -191,24 +191,24 @@ export default function AboutPage() {
               {/* <GridCell col={2} row={3}>
                 <Say>Might as well start at the beginning.</Say>
               </GridCell> */}
-              <GridCell col={1} row={4} colSpan={3}><Platform height="half" /></GridCell>
+              <GridCell col={1} row={5} colSpan={3}><Platform height="half" /></GridCell>
             </SideScrollGrid>
 
             <SideScrollGrid>
-
+              <GridCell col={1} row={5} colSpan={3}><Platform height="half" /></GridCell>
             </SideScrollGrid>
 
             {/* RETAIL */}
-            <SideScrollGrid cols={3} rows={4}>
+            <SideScrollGrid>
               <GridCell col={1} row={2} colSpan={2}>
                 <Sign world="Chapter 1" title="Retail">
                   Nearly 10 years as a retail manager. Hiring, training, and fixing problems in real time.
                 </Sign>
               </GridCell>
-              <GridCell col={2} row={3} colSpan={2}>
+              <GridCell col={2} row={4} colSpan={2}>
                 <Say>Nights off went to code. My sleep schedule never fully recovered.</Say>
               </GridCell>
-              <GridCell col={1} row={4} colSpan={3}><Platform height="half" /></GridCell>
+              <GridCell col={1} row={5} colSpan={3}><Platform height="half" /></GridCell>
             </SideScrollGrid>
           </World>
 
@@ -230,32 +230,32 @@ export default function AboutPage() {
             ]}
           >
             {/* CODEWORKS */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign world="Chapter 2" title="CodeWorks">
                   13-week full-time immersive, full stack. Graduated September 2023.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={1}><Pickup label="VUE" /></GridCell>
-              <GridCell col={3} row={2}><Pickup label=".NET" /></GridCell>
-              <GridCell col={2} row={3} colSpan={2}>
+              <GridCell col={3} row={2}><Pickup label="VUE" /></GridCell>
+              <GridCell col={3} row={3}><Pickup label=".NET" /></GridCell>
+              <GridCell col={2} row={4} colSpan={2}>
                 <Say>Not the Hyperbolic Time Chamber. Felt like it, though.</Say>
               </GridCell>
             </SideScrollGrid>
 
             {/* HACKATHON: a small rise for variety */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign title="Hackathon: 2nd Place">
                   World War Dragon. A multiplayer game with a shared world, built in one week.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={1}>
+              <GridCell col={3} row={2}>
                 <a href="/projects" className="pixel-bubble font-pixel-sans block text-center text-sm lg:text-base">
                   View project →
                 </a>
               </GridCell>
-              <GridCell col={2} row={2} colSpan={2} className="items-end">
+              <GridCell col={2} row={3} colSpan={2} className="items-end">
                 <Say>Second place. I've made peace with it. Mostly.</Say>
               </GridCell>
             </SideScrollGrid>
@@ -278,41 +278,41 @@ export default function AboutPage() {
             ]}
           >
             {/* FREELANCE */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign world="Chapter 3" title="Freelance">
                   2024–2025. Websites and web apps for small businesses, from first call to deploy.
                 </Sign>
               </GridCell>
-              <GridCell col={2} row={3} colSpan={2}>
+              <GridCell col={2} row={4} colSpan={2}>
                 <Say>Developer, designer, and support line. Same guy.</Say>
               </GridCell>
-              <GridCell col={1} row={4} colSpan={3}><Platform height="threeQuarter" /></GridCell>
+              <GridCell col={1} row={5} colSpan={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
 
             {/* IN TIME TEC */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign title="In Time Tec">
                   Software Engineer, 2025–2026. Production apps for Idaho state agencies, two contracts at once.
                 </Sign>
               </GridCell>
-              <GridCell col={2} row={3} colSpan={2}>
+              <GridCell col={2} row={4} colSpan={2}>
                 <Say>Two contracts. One of me.</Say>
               </GridCell>
-              <GridCell col={1} row={4} colSpan={3}><Platform height="threeQuarter" /></GridCell>
+              <GridCell col={1} row={5} colSpan={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
 
             {/* LOOT: a short staircase */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1}><Pickup amount="+200" label="WCAG fixes in 3 days" /></GridCell>
-              <GridCell col={2} row={1}><Pickup amount="+500" label="tasks tracked" /></GridCell>
-              <GridCell col={3} row={1}><Pickup label="stalled project, unstalled" /></GridCell>
-              <GridCell col={3} row={1}><Pickup label="plugin rebuilt (MVC)" /></GridCell>
+            <SideScrollGrid>
+              <GridCell col={1} row={2}><Pickup amount="+200" label="WCAG fixes in 3 days" /></GridCell>
+              <GridCell col={2} row={2}><Pickup amount="+500" label="tasks tracked" /></GridCell>
+              <GridCell col={3} row={2}><Pickup label="stalled project, unstalled" /></GridCell>
+              <GridCell col={3} row={2}><Pickup label="plugin rebuilt (MVC)" /></GridCell>
               <GridCell col={2} row={2} colSpan={2} className="items-end">
                 <Say>Asked back by name for Phase 2. I'll take it.</Say>
               </GridCell>
-              <GridCell col={1} row={4} colSpan={3}><Platform height="threeQuarter" /></GridCell>
+              <GridCell col={1} row={5} colSpan={3}><Platform height="threeQuarter" /></GridCell>
             </SideScrollGrid>
           </World>
 
@@ -332,50 +332,50 @@ export default function AboutPage() {
             ]}
           >
             {/* CONTRACT ENDS */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={3}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={3}>
                 <Sign world="Chapter 4" title="Game Over">
                   February 2026. Laid off.
                 </Sign>
               </GridCell>
-              <GridCell col={2} row={2} colSpan={2}>
+              <GridCell col={2} row={3} colSpan={2}>
                 <Sign world="" title="Continue?">
                   <p className="font-pixel-sans">▶ YES&nbsp;&nbsp;&nbsp;NO</p>
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={3}>
+              <GridCell col={3} row={4}>
                 <Say>Obviously.</Say>
               </GridCell>
             </SideScrollGrid>
 
             {/* PARTYUP */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign title="PartyUp">
                   Matchmaking for multiplayer gamers. Uses the Anthropic API to generate per-game profiles.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={1}>
+              <GridCell col={3} row={2}>
                 <a href="https://partyup.kylepep.dev" className="pixel-bubble font-pixel-sans block text-center text-sm lg:text-base">
                   Play it →
                 </a>
               </GridCell>
-              <GridCell col={3} row={2}><Pickup label="TYPESCRIPT" /></GridCell>
-              <GridCell col={2} row={3}>
+              <GridCell col={3} row={3}><Pickup label="TYPESCRIPT" /></GridCell>
+              <GridCell col={2} row={4}>
                 <Say>Built my own party. Seemed fitting.</Say>
               </GridCell>
             </SideScrollGrid>
 
             {/* STAYING LOUD */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign title="Staying Loud Marketing">
                   Contract full-stack developer, June 2026 to now. Leading a client site rebuild.
                 </Sign>
               </GridCell>
-              <GridCell col={3} row={1}><Pickup label="DOCKER" /></GridCell>
-              <GridCell col={3} row={2}><Pickup label="AWS" /></GridCell>
-              <GridCell col={2} row={3} colSpan={2}>
+              <GridCell col={3} row={2}><Pickup label="DOCKER" /></GridCell>
+              <GridCell col={3} row={3}><Pickup label="AWS" /></GridCell>
+              <GridCell col={2} row={4} colSpan={2}>
                 <Say>Back on the road.</Say>
               </GridCell>
             </SideScrollGrid>
@@ -405,32 +405,32 @@ export default function AboutPage() {
             ]}
           >
             {/* FROST */}
-            <SideScrollGrid cols={3} rows={4}>
+            <SideScrollGrid>
               <GridCell col={2} row={3} colSpan={2}>
                 <Say>Miles to go. Fine by me.</Say>
               </GridCell>
             </SideScrollGrid>
 
             {/* OFF THE CLOCK */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={2}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={2}>
                 <Sign title="Off the Clock">
                   HEMA, fitness, game design, and Dragon Ball. Anything with a skill curve.
                 </Sign>
               </GridCell>
-              <GridCell col={2} row={3} colSpan={2}>
+              <GridCell col={2} row={4} colSpan={2}>
                 <Say>HEMA is sword fighting. Yes, with real swords.</Say>
               </GridCell>
             </SideScrollGrid>
 
             {/* PLAYER 2 WANTED */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={1} colSpan={3}>
+            <SideScrollGrid>
+              <GridCell col={1} row={2} colSpan={3}>
                 <Sign title="Player 2 Wanted">
                   Looking for a team that needs a full-stack engineer.
                 </Sign>
               </GridCell>
-              <GridCell col={2} row={2} colSpan={2}>
+              <GridCell col={2} row={3} colSpan={2}>
                 <nav className="pixel-bubble font-pixel-sans flex flex-wrap justify-center gap-4 text-sm lg:text-base">
                   <a href="/resume.pdf">Résumé</a>
                   <a href="https://github.com/KylePep">GitHub</a>
@@ -438,17 +438,17 @@ export default function AboutPage() {
                   <a href="mailto:kylepcodes@gmail.com">Email</a>
                 </nav>
               </GridCell>
-              <GridCell col={1} row={3}>
+              <GridCell col={1} row={4}>
                 <Say>Thanks for walking with me.</Say>
               </GridCell>
             </SideScrollGrid>
 
             {/* breathing room under the stars */}
-            <SideScrollGrid cols={3} rows={4} />
+            <SideScrollGrid />
 
             {/* THE END */}
-            <SideScrollGrid cols={3} rows={4}>
-              <GridCell col={1} row={2} colSpan={3}>
+            <SideScrollGrid>
+              <GridCell col={1} row={3} colSpan={3}>
                 <Sign title="The future is still so much bigger than the past.">
                   <span className="opacity-70">Tim Berners-Lee</span>
                 </Sign>
