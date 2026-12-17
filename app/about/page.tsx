@@ -227,7 +227,7 @@ export default function AboutPage() {
           {/* ================= DAWN: who is this? ================= */}
           <World
             background={[
-              { src: "/adventure/1_dawn/dawn_5.png", speed: 0 },
+              { src: "/adventure/1_dawn/dawn_5.png", speed: 0, size: "100cqw auto", align: "top" },
               { src: "/adventure/1_dawn/dawn_4.png", speed: 0.1 },
               { src: "/adventure/1_dawn/dawn_3.png", speed: 0.12 },
               { src: "/adventure/1_dawn/dawn_2.png", speed: 0.15, height: "100%" },
@@ -287,7 +287,7 @@ export default function AboutPage() {
           {/* ================= SUNRISE: what can he do? ================= */}
           <World
             background={[
-              { src: "/adventure/2_sunrise/sunrise_6.png", speed: 0 },
+              { src: "/adventure/2_sunrise/sunrise_6.png", speed: 0, size: "100cqw auto", align: "top" },
               { src: "/adventure/2_sunrise/sunrise_5.png", speed: 0.1 },
               { src: "/adventure/2_sunrise/sunrise_4.png", speed: 0.2 },
               { src: "/adventure/2_sunrise/sunrise_3.png", speed: 0.4 },
@@ -465,7 +465,7 @@ export default function AboutPage() {
           {/* ================= NIGHT: what's he like to work with? ================= */}
           <World
             background={[
-              { src: "/adventure/5_night/Starry_night_8.png", speed: 0 },
+              { src: "/adventure/5_night/Starry_night_8.png", speed: 0, size: "100cqw auto", align: "top" },
               { src: "/adventure/5_night/Starry_night_7.png", speed: 0.1 },
               { src: "/adventure/5_night/Starry_night_6.png", speed: 0.12 },
               { src: "/adventure/5_night/Starry_night_5.png", speed: 0.15, height: "100%" },
