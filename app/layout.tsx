@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/siteHeader";
 import ScreenShake from "@/components/ScreenShake";
 import Navbar from "@/components/Navbar";
+import "@hackernoon/pixel-icon-library/fonts/iconfont.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

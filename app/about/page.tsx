@@ -86,15 +86,46 @@ function Ground({ height }: { height: keyof typeof platformHeights }) {
   );
 }
 
-/** Small floating tag: a tech name, or a number with a label ("200+" "WCAG fixes in 3 days"). */
-function Pickup({ amount, label }: { amount?: string; label: string }) {
+/** Small floating tag: a tech name, or a number with a label ("200+" "WCAG fixes in 3 days").
+ *  With an `image`, it shows the image and flips over to the text when clicked or tapped. */
+function Pickup({ amount, label, image }: { amount?: string; label: string; image?: string }) {
+  const text = (
+    <>
+      {amount && <span className="font-pixel-mono">{amount}</span>}
+      <span className="font-pixel-sans text-sm uppercase lg:text-base">{label}</span>
+    </>
+  );
+
+  if (!image) {
+    return (
+      <div className="pixel-bubble flex items-center justify-center gap-2 text-center text-xs lg:text-xl">
+        {text}
+      </div>
+    );
+  }
+
   return (
-    <div className="pixel-bubble flex align-center gap-2 font-pixel-sans text-center text-xs lg:text-xl">
-      {amount && <span className="font-pixel-mono">{amount} </span>}
-      <span className="font-pixel-sans text-sm uppercase lg:text-base">
-        {label}
-      </span>
-    </div>
+    <label className="block cursor-pointer [perspective:600px]">
+      {/* Hidden checkbox holds the flipped state: works with mouse, touch and keyboard */}
+      <input type="checkbox" className="peer sr-only" aria-label={`Flip ${label}`} />
+
+      <div
+        className="grid transition-transform duration-500 [transform-style:preserve-3d]
+          peer-checked:[transform:rotateY(180deg)]
+          peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white
+          motion-reduce:transition-none"
+      >
+        {/* Front: the image */}
+        <div className="pixel-bubble flex items-center justify-center [grid-area:1/1] [backface-visibility:hidden]">
+          <img src={image} alt="" draggable={false} className="h-10 w-auto lg:h-16 [image-rendering:pixelated]" />
+        </div>
+
+        {/* Back: the text */}
+        <div className="pixel-bubble flex items-center justify-center gap-2 text-center text-xs lg:text-xl [grid-area:1/1] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          {text}
+        </div>
+      </div>
+    </label>
   );
 }
 
@@ -108,9 +139,9 @@ function SignLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /** A sign in its standard slot: cols 2–4, starting at row 2. */
-function Board({ rows = 1, children, colspan = 3 }: { rows?: 1 | 2; children: ReactNode; colspan?: 3 | 4; }) {
+function Board({ rows = 1, children, colspan = 3, colStart = 2 }: { rows?: 1 | 2; children: ReactNode; colspan?: 3 | 4; colStart?: number }) {
   return (
-    <GridCell col={2} row={2} colSpan={colspan} rowSpan={rows}>
+    <GridCell col={colStart} row={2} colSpan={colspan} rowSpan={rows}>
       {children}
     </GridCell>
   );
@@ -308,7 +339,7 @@ export default function AboutPage() {
             </SideScrollGrid>
 
             <SideScrollGrid>
-              <Tags colStart={1} first={<Pickup label=".NET" />} second={<Pickup label="NODE" />} />
+              <Tags colStart={1} first={<Pickup label=".NET" image="/icons/backend/dotnet.svg" />} second={<Pickup label="NODE" image="/icons/backend/nodejs_express.svg" />} />
             </SideScrollGrid>
 
             {/* FULL-STACK DELIVERY */}
@@ -321,7 +352,7 @@ export default function AboutPage() {
             </SideScrollGrid>
 
             <SideScrollGrid>
-              <Tags colStart={1} first={<Pickup label="REACT" />} second={<Pickup label="TYPESCRIPT" />} />
+              <Tags colStart={1} first={<Pickup label="REACT" image="/icons/frontend/react.png" />} second={<Pickup label="TYPESCRIPT" image="/icons/languages/typescript.png" />} />
             </SideScrollGrid>
 
             {/* ACCESSIBILITY */}
@@ -334,16 +365,17 @@ export default function AboutPage() {
             </SideScrollGrid>
 
             <SideScrollGrid>
-              <Tags colStart={1} first={<Pickup label="WCAG 2.1" />} second={<Pickup label="ANTHROPIC API" />} />
+              <Tags colStart={1} first={<Pickup label="WCAG 2.1" image="https://www.w3.org/WAI/WCAG21/wcag2.1AA-v" />} />
             </SideScrollGrid>
 
             {/* AI */}
             <SideScrollGrid>
-              <Board rows={2}>
+              <Board colStart={1} rows={2}>
                 <Sign world="Skill" title="LLM Integration">
                   PartyUp uses the Anthropic API to generate a profile schema for each game.
                 </Sign>
               </Board>
+              <Tags colStart={4} first={<Pickup label="ANTHROPIC API" image="/icons/misc/anthropic.png" />} />
             </SideScrollGrid>
 
           </World>
@@ -514,10 +546,14 @@ export default function AboutPage() {
               <Board rows={2}>
                 <Sign title="Looking to Switch to Multiplayer">
                   <p>Open to frontend and full-stack roles. Anything else if you give me two weeks to ramp up.</p>
-                  <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                  <nav className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <i className="hn hn-programming"></i>
                     <a href="/resume.pdf" className="underline underline-offset-4">Résumé</a>
+                    <i className="hn hn-github"></i>
                     <a href="https://github.com/KylePep" className="underline underline-offset-4">GitHub</a>
+                    <i className="hn hn-linkedin"></i>
                     <a href="https://www.linkedin.com/in/kyle-peppersack" className="underline underline-offset-4">LinkedIn</a>
+                    <i className="hn hn-envelope"></i>
                     <a href="mailto:kylepcodes@gmail.com" className="underline underline-offset-4">Email</a>
                   </nav>
                 </Sign>
@@ -535,6 +571,15 @@ export default function AboutPage() {
                   <span className="opacity-70">Tim Berners-Lee</span>
                 </Sign>
               </Board>
+
+              <GridCell col={4} row={4}>
+                <p className="mt-4 text-xs opacity-50">
+                  Icons from{" "}
+                  <a href="https://pixeliconlibrary.com" className="underline">Pixel Icon Library</a>{" "}
+                  by HackerNoon
+                </p>
+              </GridCell>
+
             </SideScrollGrid>
           </World>
         </div>
