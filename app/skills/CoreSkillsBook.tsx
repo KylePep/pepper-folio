@@ -69,7 +69,7 @@ function CoreSkillPage({
 }) {
   return (
     <>
-      <h3 className="mb-2 flex items-center gap-2 text-xs uppercase tracking-wide opacity-70">
+      <h3 className="mb-2 flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-wide opacity-70">
         {label}
         {chosen ? (
           <span className="normal-case tracking-normal text-yellow-400">✓ {SKILLS[chosen].label}</span>
@@ -107,9 +107,9 @@ function SkillChip({ id, state, onPlace, onClear }: { id: SkillId; state: ChipSt
       draggable={usable}
       onDragStart={(e) => e.dataTransfer.setData(SKILL_DRAG_KEY, id)}
       onClick={() => (state === "chosen" ? onClear() : usable && onPlace())}
-      className={`select-none rounded border px-3 py-1 text-sm text-center transition-all ${CHIP_TONE[state]}`}
+      className={`select-none rounded border px-3 py-1 text-xs md:text-sm text-center transition-all ${CHIP_TONE[state]}`}
     >
-      <img src={SKILLS[id].icon} alt="" className="w-16 h-16" />
+      <img src={SKILLS[id].icon} alt="" className="w-8 h-8 md:w-16 md:h-16" />
       {SKILLS[id].label}
     </div>
   );
