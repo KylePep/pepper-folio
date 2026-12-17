@@ -16,7 +16,7 @@ export default function Landing() {
 
       <section className="flex flex-col h-full w-full justify-center items-center">
 
-        <div className="icon-wrap relative w-1/3" onPointerMove={trackSpotlight}>
+        <div className="icon-wrap relative w-4/5 md:w-1/3" onPointerMove={trackSpotlight}>
           <img src="/sword-icon.png" alt="" className="icon sword w-full bg-cover [image-rendering:pixelated]" />
           <img src="/name-icon.png" alt="" className="icon name absolute w-full top-0 [image-rendering:pixelated]" />
         </div>
