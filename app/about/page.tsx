@@ -240,7 +240,7 @@ export default function AboutPage() {
           >
             {/* INTRO */}
             <SideScrollGrid>
-              <Board>
+              <Board colspan={4}>
                 <Sign world="About" title="Kyle Peppersack">
                   Full-stack software engineer with a love for a frontend powered by the backend.
                 </Sign>
