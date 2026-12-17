@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pixelify_Sans, Press_Start_2P } from "next/font/google";
+import { Geist, Geist_Mono, VT323, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/siteHeader";
 import ScreenShake from "@/components/ScreenShake";
@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const pixelSans = Pixelify_Sans({
+const pixelSans = VT323({
   variable: "--font-pixel-sans",
-  subsets: ["latin"],
+  weight: ['400']
 });
 
 const pixelMono = Press_Start_2P({

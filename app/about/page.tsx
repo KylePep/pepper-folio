@@ -34,8 +34,8 @@ function Sign({ world, title, children }: { world?: string; title: string; child
   return (
     <div className="pixel-bubble flex flex-col gap-2 w-full m-4 z-100">
       {world && <p className="font-pixel-sans text-sm uppercase opacity-70">{world}</p>}
-      {title && <span className="text-base lg:text-3xl font-pixel-mono">{title}</span>}
-      {children && <div className="font-pixel-sans text-sm lg:text-base">{children}</div>}
+      {title && <span className="text-base lg:text-2xl font-pixel-mono">{title}</span>}
+      {children && <div className="font-pixel-sans uppercase lg:text-lg">{children}</div>}
     </div>
   );
 }
@@ -45,7 +45,7 @@ function Say({ children }: { children: ReactNode }) {
   return (
     <div className="say-anchor flex size-full items-center justify-center">
       <div className="text-black pixel-speech-bubble reveal-content z-200">
-        <p className="font-pixel-sans text-sm lg:text-base">{children}</p>
+        <p className="font-pixel-sans text-sm uppercase lg:text-base">{children}</p>
       </div>
     </div>
   );
@@ -89,9 +89,11 @@ function Ground({ height }: { height: keyof typeof platformHeights }) {
 /** Small floating tag: a tech name, or a number with a label ("200+" "WCAG fixes in 3 days"). */
 function Pickup({ amount, label }: { amount?: string; label: string }) {
   return (
-    <div className="pixel-bubble font-pixel-sans text-center text-xs lg:text-xl">
+    <div className="pixel-bubble flex align-center gap-2 font-pixel-sans text-center text-xs lg:text-xl">
       {amount && <span className="font-pixel-mono">{amount} </span>}
-      {label}
+      <span className="font-pixel-sans text-sm uppercase lg:text-base">
+        {label}
+      </span>
     </div>
   );
 }
@@ -451,6 +453,16 @@ export default function AboutPage() {
                 </Sign>
               </Board>
               <Line>A valiant effort!</Line>
+            </SideScrollGrid>
+
+            {/* Filter Forge */}
+            <SideScrollGrid>
+              <Board rows={2}>
+                <Sign world="Client Project" title="Filter Forge">
+                  <p>A custom WordPress plugin, I couldn't find a plugin that satisfied my client's needs so I built one. Works better than any of the ones I've tested in my opinion.</p>
+                  {/* <SignLink href="/projects">See it →</SignLink> */}
+                </Sign>
+              </Board>
             </SideScrollGrid>
           </World>
 
