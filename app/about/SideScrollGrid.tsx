@@ -9,8 +9,8 @@ type SideScrollGridProps = {
 };
 
 export default function SideScrollGrid({
-  cols = 3,
-  rows = 3,
+  cols = 5,
+  rows = 5,
   showGrid = false,
   className = "",
   children,

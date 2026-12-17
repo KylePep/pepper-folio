@@ -354,6 +354,30 @@ h3 {
   }
 }
 
+@supports (animation-timeline: view()) {
+
+  /* Stays in the grid and scrolls with the level; its position drives the timing */
+  .say-anchor {
+    view-timeline: --say inline;
+  }
+
+  /* The bubble rides above the character's head */
+  .say-anchor>.reveal-content {
+    position: fixed;
+    top: var(--char-head, 50%);
+    left: calc(var(--char-x, 30vw) - 28px);
+    /* puts the tail (left: 24px) over the head */
+    translate: 0 calc(-100% - 0.75rem);
+    /* above the head, clear of the tail */
+    width: max-content;
+    max-width: min(60vw, 22rem);
+
+    animation: bubble linear both;
+    animation-timeline: --say;
+    animation-range: cover;
+  }
+}
+
 .no-scrollbar {
   overflow: auto;
   /* Ensures the element remains scrollable */

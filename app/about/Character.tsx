@@ -48,12 +48,18 @@ export default function Character({
     let walking = false;
     let lastMoveAt = 0;
 
+    const root = document.documentElement;
+    root.style.setProperty("--char-x", x);
+    let lastHead = NaN;
+
     const step = (now: number) => {
       const dt = Math.min(now - last, 50);
       last = now;
 
       const rect = el.getBoundingClientRect();
       const { left, right } = rect;
+      const headOffset = sprite.getBoundingClientRect().top - rect.top; // the visible head, including the scale-250
+
       // Where top:0 actually sits on screen. A transformed ancestor (ScreenShake)
       // makes `fixed` relative to that ancestor, which now starts below the header.
       const originTop = rect.top - appliedY;
@@ -83,6 +89,13 @@ export default function Character({
 
       appliedY = feet - height - originTop;
       el.style.transform = `translate3d(0, ${appliedY}px, 0)`;
+
+      // Tell speech bubbles where the head is (same coordinate space as this element)
+      const head = Math.round(appliedY + headOffset);
+      if (head !== lastHead) {
+        root.style.setProperty("--char-head", `${head}px`);
+        lastHead = head;
+      }
 
       // ---------- facing + state, from smoothed scroll speed ----------
       const scroll = room?.scrollLeft ?? 0;
