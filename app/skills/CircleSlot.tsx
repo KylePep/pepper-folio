@@ -43,10 +43,14 @@ export default function CircleSlot({ layer, skill, disabled, focused, onDropSkil
         onDropSkill(e.dataTransfer.getData(SKILL_DRAG_KEY) as SkillId);
       }}
       onClick={() => (skill ? onClear() : !disabled && onSelect())}
-      className={`absolute left-1/2 top-1/2 flex size-(--slot-size) origin-top-left rotate-45 items-center justify-center rounded-full border-4 transition-colors ${tone}`}
+      className={`absolute left-1/2 top-1/2 flex size-(--slot-size) origin-top-left rotate-45 items-center justify-center rounded-full border-4 transition-colors overflow-hidden ${tone}`}
     >
       <span className="-rotate-45 select-none px-1 text-center text-[9px] font-semibold leading-tight md:text-[10px]">
-        {skill ? SKILLS[skill].label : layerLabel(layer)}
+        {skill ? (
+          <img src={SKILLS[skill].icon} alt={SKILLS[skill].label} className="w-full h-full rounded-full" />
+        ) : (
+          layerLabel(layer)
+        )}
       </span>
     </div>
   );
