@@ -5,71 +5,88 @@ import CoreSkillsBook from "./CoreSkillsBook";
 import FlairBook from "./FlairBook";
 import SummoningCircle from "./SummoningCircle";
 import { useSkillCircle } from "./useSkillCircle";
+import TitleScreen from "@/components/TitleScreen";
 
 export default function SkillsPage() {
   const circle = useSkillCircle();
   const [displayBook, setDisplayBook] = useState("core");
 
-
   const handleToggleBook = () => {
     setDisplayBook((prev) => (prev === "core" ? "flair" : "core"));
-  }
+  };
 
   return (
-    <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 -z-10">
-      <div className="relative z-10 grid grid-cols-1 grid-rows-2 h-5/6 w-full md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
-        {/* ── summoning circle ── */}
-        <section className="relative flex flex-col items-center justify-center gap-2 py-6 md:py-0">
-          <SummoningCircle
-            slots={circle.slots}
-            openLayers={circle.openLayers}
-            focusedLayer={circle.focusedLayer}
-            active={circle.active}
-            activePosition={circle.activePosition}
-            summonedCount={circle.summonedCount}
-            onPlace={circle.place}
-            onClearSlot={circle.clearSlot}
-            onFocusLayer={circle.focusLayer}
-            onCycle={circle.cycle}
-          />
-
-          {/* in normal flow (not absolute) so it never collides with orbiting chips; invisible keeps layout stable */}
-          <button
-            onClick={circle.reset}
-            className={`mt-6 text-sm font-pixel-mono opacity-70 hover:opacity-100 ${circle.hasAnySlot ? "" : "invisible"}`}
-          >
-            Clear circle
-          </button>
-          <button
-            onClick={handleToggleBook}
-            aria-label={displayBook === "core" ? "Show flair book" : "Show core skills book"}
-            className="absolute right-0 bottom-0 m-4 flex md:hidden text-2xl opacity-80 hover:opacity-100 active:scale-90 transition"
-          >
-            <i className={`hn ${displayBook === "core" ? "hn-book-heart-solid" : "hn-book-bookmark-solid"}`} />
-          </button>
-        </section>
-
-        <div className="flex flex-col items-end">
-          {/* ── core skill palette ── */}
-          <section className={`${displayBook === "core" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
-            <CoreSkillsBook
+    <TitleScreen
+      id="skills"
+      title="The Summoning Circle"
+      subtitle="Skills & Abilities"
+      accent="#65d3ff"
+      helpButtonClassName="top-4 left-4"
+      description={
+        <>
+          <p>Open the Core Skills book and place skills into the rings of the circle.</p>
+          <p>Fill the circle to summon my full kit and see the flair that comes with it.</p>
+        </>
+      }
+      controls={[
+        { keys: ["Click"], action: "Place a skill" },
+        { keys: ["Click"], action: "Focus a ring" },
+      ]}
+      startLabel="Begin the Ritual"
+    >
+      <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 -z-10">
+        <div className="relative z-10 grid grid-cols-1 grid-rows-2 h-5/6 w-full md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
+          {/* ── summoning circle ── */}
+          <section className="relative flex flex-col items-center justify-center gap-2 py-6 md:py-0">
+            <SummoningCircle
               slots={circle.slots}
               openLayers={circle.openLayers}
               focusedLayer={circle.focusedLayer}
+              active={circle.active}
+              activePosition={circle.activePosition}
+              summonedCount={circle.summonedCount}
               onPlace={circle.place}
-              onClear={circle.clearSlot}
+              onClearSlot={circle.clearSlot}
               onFocusLayer={circle.focusLayer}
+              onCycle={circle.cycle}
             />
+
+            {/* in normal flow (not absolute) so it never collides with orbiting chips; invisible keeps layout stable */}
+            <button
+              onClick={circle.reset}
+              className={`mt-6 text-sm font-pixel-mono opacity-70 hover:opacity-100 ${circle.hasAnySlot ? "" : "invisible"}`}
+            >
+              Clear circle
+            </button>
+            <button
+              onClick={handleToggleBook}
+              aria-label={displayBook === "core" ? "Show flair book" : "Show core skills book"}
+              className="absolute right-0 bottom-0 m-4 flex md:hidden text-2xl opacity-80 hover:opacity-100 active:scale-90 transition"
+            >
+              <i className={`hn ${displayBook === "core" ? "hn-book-heart-solid" : "hn-book-bookmark-solid"}`} />
+            </button>
           </section>
 
-          {/* ── flair reservoir ── */}
-          <section className={`${displayBook === "flair" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
-            <FlairBook active={circle.active} />
-          </section>
+          <div className="flex flex-col items-end">
+            {/* ── core skill palette ── */}
+            <section className={`${displayBook === "core" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
+              <CoreSkillsBook
+                slots={circle.slots}
+                openLayers={circle.openLayers}
+                focusedLayer={circle.focusedLayer}
+                onPlace={circle.place}
+                onClear={circle.clearSlot}
+                onFocusLayer={circle.focusLayer}
+              />
+            </section>
 
-
+            {/* ── flair reservoir ── */}
+            <section className={`${displayBook === "flair" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
+              <FlairBook active={circle.active} />
+            </section>
+          </div>
         </div>
       </div>
-    </div>
+    </TitleScreen>
   );
 }
