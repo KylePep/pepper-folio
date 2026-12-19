@@ -534,8 +534,6 @@ h3 {
   }
 }
 
-/* Add to globals.css (replaces the earlier drag snippet) */
-
 /* Hold the idle float still while the cart is being handled... */
 .cart-drag[data-cart-state="drag"] .cart-float,
 .cart-drag[data-cart-state="return"] .cart-float {
@@ -549,13 +547,22 @@ h3 {
   animation: none;
 }
 
-/* Console lights up when a dragged cart is over it */
-[data-console-slot] {
-  transition: filter 150ms ease;
+/* Console power symbol: the PNG multiplied by the tint color, cut to the PNG's shape.
+   Same element for all three, so they can't drift apart at any zoom level. */
+.console-power {
+  background:
+    url("/sword-symbol.png") center / contain no-repeat,
+    var(--power-color, #0f172a);
+  /* off = near-black */
+  background-blend-mode: multiply;
+  mask: url("/sword-symbol.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  transition: background-color 200ms ease;
 }
 
-[data-console-slot][data-cart-over] {
-  filter: brightness(1.2) drop-shadow(0 0 10px #ffec27);
+/* A cart dragged over (or being pushed into) the console powers it up in that cart's color */
+[data-console-slot][data-cart-over] .console-power {
+  background-color: var(--cart-over-accent);
 }
 
 .infinite-scroll {

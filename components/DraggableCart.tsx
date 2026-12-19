@@ -35,10 +35,6 @@ const DROP_PADDING = 40; // px of slack around the console's box for the drop
 const HOVER_RATIO = 0.6; // how far above its seat (in cart heights) it lines up before pushing in
 const MAX_TILT = 12; // degrees of swing while it's moving
 
-// How far the seated cart sticks up out of the console.
-// Must match the console placement's "-mt-8 lg:-mt-12" in NavCart.
-const consoleLift = () => (window.matchMedia("(min-width: 1024px)").matches ? 48 : 32);
-
 // Navbar renders two NavConsoles (desktop + mobile); return the one that's visible
 function findConsole(): HTMLElement | null {
   const els = document.querySelectorAll<HTMLElement>("[data-console-slot]");
@@ -168,11 +164,16 @@ export default function DraggableCart({ link }: { link: NavLink }) {
     return m !== "idle" && m !== "done";
   };
 
+  // Tells the console a cart is over it (or going in), and which color to light up
   const setHover = (on: boolean) => {
     const c = sim.current.console;
     if (!c) return;
-    if (on) c.dataset.cartOver = "";
-    else delete c.dataset.cartOver;
+    if (on) {
+      c.style.setProperty("--cart-over-accent", link.accentColor);
+      c.dataset.cartOver = "";
+    } else {
+      delete c.dataset.cartOver;
+    }
   };
 
   // Is the cart's center over the console (with some slack)?
@@ -190,16 +191,20 @@ export default function DraggableCart({ link }: { link: NavLink }) {
     );
   };
 
-  // Offset from home to where NavConsole draws an inserted cart: centered in the
-  // console's content box, with its top `consoleLift()` px above the top border.
+  // Offset from home to where NavConsole draws an inserted cart. The cart sits in the
+  // [data-console-seat] span (flex items-end), so its bottom-left matches the span's.
   const seatOffset = (consoleEl: HTMLElement, slot: HTMLElement) => {
     const o = slot.getBoundingClientRect();
+    const seat = consoleEl.querySelector<HTMLElement>("[data-console-seat]");
+    if (seat) {
+      const r = seat.getBoundingClientRect();
+      return { x: r.left - o.left, y: r.bottom - o.bottom, height: o.height };
+    }
+    // No seat marker: center it on the console's top edge
     const r = consoleEl.getBoundingClientRect();
-    const contentTop = r.top + consoleEl.clientTop;
-    const contentCenterX = r.left + consoleEl.clientLeft + consoleEl.clientWidth / 2;
     return {
-      x: contentCenterX - (o.left + o.width / 2),
-      y: contentTop - consoleLift() - o.top,
+      x: r.left + r.width / 2 - (o.left + o.width / 2),
+      y: r.top + consoleEl.clientTop - o.top - o.height / 2,
       height: o.height,
     };
   };
@@ -275,7 +280,7 @@ export default function DraggableCart({ link }: { link: NavLink }) {
     if (!slot) return;
     const seat = seatOffset(consoleEl, slot);
     s.console = consoleEl;
-    setHover(false);
+    setHover(true); // stay powered on while it goes in, so it hands off lit to the next page
     setMode("slot");
     s.seatY = seat.y;
     s.tx = seat.x;
@@ -369,8 +374,7 @@ export default function DraggableCart({ link }: { link: NavLink }) {
       {/* Home slot: same size as the cart; shows a dashed outline while the cart is out */}
       <div
         ref={slotRef}
-        className={`flex h-12 lg:h-24 w-24 lg:w-48 rounded-t-xl border-2 border-dashed transition-colors duration-300 ${away ? "border-slate-900/50" : "border-transparent"
-          }`}
+        className={`flex h-12 lg:h-24 w-24 lg:w-48`}
       >
         {/* Server render + first client paint: cart sits inline until it's measured */}
         {!base && cart}
