@@ -534,6 +534,30 @@ h3 {
   }
 }
 
+/* Add to globals.css (replaces the earlier drag snippet) */
+
+/* Hold the idle float still while the cart is being handled... */
+.cart-drag[data-cart-state="drag"] .cart-float,
+.cart-drag[data-cart-state="return"] .cart-float {
+  animation-play-state: paused;
+}
+
+/* ...and switch it off on the way into the console, so the cart lands exactly in its seat */
+.cart-drag[data-cart-state="slot"] .cart-float,
+.cart-drag[data-cart-state="insert"] .cart-float,
+.cart-drag[data-cart-state="done"] .cart-float {
+  animation: none;
+}
+
+/* Console lights up when a dragged cart is over it */
+[data-console-slot] {
+  transition: filter 150ms ease;
+}
+
+[data-console-slot][data-cart-over] {
+  filter: brightness(1.2) drop-shadow(0 0 10px #ffec27);
+}
+
 .infinite-scroll {
   animation: infinite-scroll 30s linear infinite;
 }
