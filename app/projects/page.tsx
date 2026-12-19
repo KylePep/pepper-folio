@@ -3,7 +3,7 @@ import WorldMap from "./world-map";
 
 export default function ProjectPage() {
   return (
-    <div className="relative h-full min-h-[600px] w-full overflow-hidden">
+    <div className="relative h-full min-h-[600px] w-full overflow-hidden bg-[#a9c8cc]">
       <WorldMap />
       {/* Vignette */}
       <div
