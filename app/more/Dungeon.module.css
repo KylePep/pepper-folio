@@ -1,0 +1,472 @@
+/* ------------------------------------------------------------------
+   Layout. The world is always 540 px tall; its width follows the screen
+   (narrow on phones, up to 16:9 on desktop). DungeonRoom.tsx sizes .wrap
+   and .stage and scales with `zoom` (transform: scale would blur pixel art).
+------------------------------------------------------------------- */
+.fit {
+  width: 100%;
+  height: 100%;
+  min-height: 60svh;
+  /* safety net if the parent has no set height */
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #07060a;
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  --gold: #ffbe4d;
+  --ink: #f3e6c8;
+}
+
+.stage {
+  /* room size — every surface is sized from these */
+  --W: 900px;
+  --H: 480px;
+  --D: 1000px;
+  --P: 600px;
+  /* perspective = camera distance. Keep in sync with P in DungeonRoom.tsx */
+  --back-off: 240px;
+  /* how far the eye sits outside the room's open front edge */
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  /* replaced by script */
+  height: 540px;
+  overflow: hidden;
+  perspective: var(--P);
+  perspective-origin: 50% 44%;
+  touch-action: pan-y;
+  /* vertical page scroll still works; horizontal drags turn the camera */
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  container-type: inline-size;
+}
+
+/* Camera: rotate around the eye, sway sideways a little (parallax), push the room away */
+.room {
+  --yaw: 0deg;
+  --pitch: 0deg;
+  --sway: 0px;
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--P)) rotateX(var(--pitch)) rotateY(var(--yaw)) translateX(var(--sway)) translateZ(calc(var(--D) / -2 - var(--back-off)));
+}
+
+/* ------------------------------------------------------------------
+   Surfaces are built from narrow tiles (see TILES in DungeonRoom.tsx).
+   Chrome can stop drawing parts of one big 3D plane at some sizes and angles,
+   leaving black gaps; narrow tiles avoid that. Nothing is nested inside a tile:
+   torches, objects and the window frame are separate "decals" placed in 3D.
+   --a = where the tile starts along its surface, --len = its length,
+   --off = its centre relative to the surface centre.
+------------------------------------------------------------------- */
+.face {
+  position: absolute;
+  image-rendering: pixelated;
+  background-repeat: repeat;
+}
+
+.face::before {
+  /* baked lighting */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* back wall: 904 wide so 2px tuck behind each side wall and hide the corner seam */
+.back {
+  width: calc(var(--len) + 1px);
+  /* +1px overlap hides seams between tiles */
+  height: var(--H);
+  margin: calc(var(--H) / -2) 0 0 calc(var(--len) / -2);
+  transform: translateZ(calc(var(--D) / -2)) translateX(var(--off));
+  background: var(--art-stone, #4b4457) calc(var(--a) * -1) 0 / 128px;
+}
+
+.back::before {
+  background: rgba(5, 3, 10, 0.42);
+}
+
+/* the window: a hole cut with a mask (only on tiles it crosses) */
+.holed {
+  -webkit-mask: linear-gradient(#000 0 0) var(--hx) var(--hy) / var(--hw) var(--hh) no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) var(--hx) var(--hy) / var(--hw) var(--hh) no-repeat exclude, linear-gradient(#000 0 0);
+}
+
+.side {
+  width: calc(var(--len) + 1px);
+  height: var(--H);
+  margin: calc(var(--H) / -2) 0 0 calc(var(--len) / -2);
+  background: var(--art-stone, #4b4457) calc(var(--a) * -1) 0 / 128px;
+}
+
+.left {
+  transform: rotateY(90deg) translateZ(calc(var(--W) / -2)) translateX(var(--off));
+}
+
+.right {
+  transform: rotateY(-90deg) translateZ(calc(var(--W) / -2)) translateX(var(--off));
+}
+
+.left::before {
+  background: linear-gradient(to right, rgba(5, 3, 10, 0.05), rgba(5, 3, 10, 0.55)) calc(var(--a) * -1) 0 / var(--D) 100%;
+}
+
+.right::before {
+  background: linear-gradient(to right, rgba(5, 3, 10, 0.55), rgba(5, 3, 10, 0.05)) calc(var(--a) * -1) 0 / var(--D) 100%;
+}
+
+.flat {
+  width: var(--W);
+  height: calc(var(--len) + 1px);
+  margin: calc(var(--len) / -2) 0 0 calc(var(--W) / -2);
+}
+
+.floor {
+  transform: rotateX(90deg) translateZ(calc(var(--H) / -2)) translateY(var(--off));
+  background: var(--art-wood, #4a3020) 0 calc(var(--a) * -1) / 128px;
+}
+
+.floor::before {
+  background: linear-gradient(to bottom, rgba(5, 3, 10, 0.7), rgba(5, 3, 10, 0.1)) 0 calc(var(--a) * -1) / 100% var(--D);
+}
+
+.ceil {
+  transform: rotateX(-90deg) translateZ(calc(var(--H) / -2)) translateY(var(--off));
+  background: var(--art-beam, #1d1620) 0 calc(var(--a) * -1) / 128px;
+}
+
+.ceil::before {
+  background: linear-gradient(to bottom, rgba(5, 3, 10, 0.35), rgba(5, 3, 10, 0.85)) 0 calc(var(--a) * -1) / 100% var(--D);
+}
+
+/* Decal: anything placed on a surface. Script supplies --w, --h and --t (its 3D transform). */
+.decal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform: var(--t);
+}
+
+/* the view out of the window: hangs `depth` px behind the back wall */
+.sky {
+  background: var(--art-sky, #1b1746) center / cover;
+  image-rendering: pixelated;
+}
+
+.frame {
+  background: var(--art-window) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* moonlight spilling in under the window */
+.moon {
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(150, 160, 255, 0.16), transparent);
+}
+
+.shadow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+
+/* ------------------------------------------------------------------
+   Torches
+------------------------------------------------------------------- */
+.glow {
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 160, 60, 0.34), rgba(255, 120, 40, 0.12) 55%, transparent);
+  animation: breathe 2.6s steps(6) infinite alternate;
+}
+
+.torch {
+  background: var(--art-torch) 0 0 / 96px 96px;
+  image-rendering: pixelated;
+  animation: flick 0.36s steps(2) infinite;
+}
+
+@keyframes flick {
+  to {
+    background-position: -96px 0;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.85;
+  }
+}
+
+/* nothing animates while the room is off screen, the tab is hidden, or a panel is open */
+.stage[data-paused] .torch,
+.stage[data-paused] .glow {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------
+   Clickable objects — real <button>s
+------------------------------------------------------------------- */
+.item {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--tex) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  transition: filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:hover,
+.item:focus-visible {
+  filter: brightness(1.3) drop-shadow(0 0 10px var(--gold));
+}
+
+.item:focus-visible {
+  outline: 4px dashed var(--gold);
+  outline-offset: 8px;
+}
+
+
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% -10px;
+  white-space: nowrap;
+  font: 700 18px/1 ui-monospace, monospace;
+  color: #1a1008;
+  background: var(--gold);
+  padding: 6px 10px;
+  box-shadow: 0 4px 0 #8a5a14;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.item:hover .tag,
+.item:focus-visible .tag {
+  opacity: 1;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 44%, transparent 45%, rgba(0, 0, 0, 0.75));
+}
+
+/* Lite mode: drops the see-through layers that weak GPUs struggle to blend */
+.stage[data-lite] .glow,
+.stage[data-lite] .vignette,
+.stage[data-lite] .moon {
+  display: none;
+}
+
+.stage[data-lite] .torch {
+  animation: none;
+}
+
+.stage[data-lite] .item:hover,
+.stage[data-lite] .item:focus-visible {
+  filter: brightness(1.3);
+}
+
+/* ------------------------------------------------------------------
+   Status bar — also the no-3D way to reach every hobby
+------------------------------------------------------------------- */
+.hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: linear-gradient(#5d5668, #3a3442);
+  border-top: 4px solid #8a8296;
+  box-shadow: inset 0 -4px 0 #231f29;
+}
+
+.hudTitle {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.hud button {
+  font: 700 15px/1 ui-monospace, monospace;
+  color: var(--ink);
+  background: #231f29;
+  border: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 2px 2px 0 #6e6680, inset -2px -2px 0 #110e15;
+}
+
+.hud button:hover,
+.hud button:focus-visible {
+  color: #1a1008;
+  background: var(--gold);
+  outline: none;
+}
+
+.hud .fx[aria-pressed='true'] {
+  color: #1a1008;
+  background: #b9b0c8;
+}
+
+.hint {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #c9bfd8;
+  white-space: nowrap;
+}
+
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .mouse {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}
+
+/* narrow stage (phones): buttons share the bar, extras go */
+@container (max-width: 760px) {
+  .hint {
+    display: none;
+  }
+}
+
+@container (max-width: 560px) {
+  .hudTitle {
+    display: none;
+  }
+
+  .hud {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .hud button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud .fx {
+    flex: 0 0 auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Panels — Popover API: open/close, Esc, light-dismiss, focus return in HTML
+------------------------------------------------------------------- */
+.panel {
+  width: min(560px, 92vw);
+  max-height: 85svh;
+  overflow: auto;
+  margin: auto;
+  padding: 22px 24px 20px;
+  border: 0;
+  color: var(--ink, #f3e6c8);
+  background: #1b1522;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  box-shadow: 0 0 0 4px #0c0910, 0 0 0 8px #8a8296, 0 0 0 12px #0c0910, 0 18px 60px rgba(0, 0, 0, 0.8);
+  opacity: 1;
+  scale: 1;
+  transition: opacity 0.2s, scale 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+.panel:not(:popover-open) {
+  opacity: 0;
+  scale: 0.96;
+}
+
+@starting-style {
+  .panel:popover-open {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.panel::backdrop {
+  background: rgba(4, 3, 8, 0.55);
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--gold, #ffbe4d);
+}
+
+.panel p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.close {
+  float: right;
+  font: 700 14px ui-monospace, monospace;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 0 0 8px 12px;
+  color: #1a1008;
+  background: var(--gold, #ffbe4d);
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8a5a14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .stage *,
+  .panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}

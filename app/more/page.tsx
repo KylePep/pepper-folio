@@ -1,4 +1,5 @@
 import TitleScreen from "@/components/TitleScreen";
+import DungeonRoom from "./DungeonRoom";
 
 export default function MorePage() {
   return (
@@ -10,20 +11,20 @@ export default function MorePage() {
       helpButtonClassName="top-4 left-4"
       description={
         <>
-          <p>Open the Core Skills book and place skills into the rings of the circle.</p>
-          <p>Fill the circle to summon my full kit and see the flair that comes with it.</p>
+          <p>Step into the dungeon where I keep everything that isn&apos;t work.</p>
+          <p>Look around, and open whatever glows to read about it.</p>
         </>
       }
       controls={[
-        { keys: ["Click"], action: "Place a skill" },
-        { keys: ["Click"], action: "Focus a ring" },
+        { keys: ["Mouse"], action: "Look around" },
+        { keys: ["Drag"], action: "Look around (touch)" },
+        { keys: ["Click"], action: "Open an object" },
+        { keys: ["Tab"], action: "Move between objects" },
+        { keys: ["Esc"], action: "Close a panel" },
       ]}
-      startLabel="Begin the Ritual"
+      startLabel="Enter the Dungeon"
     >
-      <div className="h-full w-full bg-purple-800 px-64 py-32">
-        <h2 className="text-3xl mb-4">Expansion Pack</h2>
-        <p>Extra stuff</p>
-      </div>
+      <DungeonRoom />
     </TitleScreen>
   )
 }
