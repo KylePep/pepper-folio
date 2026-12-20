@@ -632,22 +632,54 @@ h3 {
   }
 }
 
-/* SpellBook spread turn: reuses page-fwd / page-back. */
+/* SpellBook turn: a blank leaf hinged at the spine swings across the spread. */
+@keyframes leaf-fwd {
+  from {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-back {
+  from {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotateY(180deg);
+    opacity: 0;
+  }
+}
+
 .book-turn-fwd {
   transform-origin: left center;
-  animation: page-fwd 380ms ease-out;
+  animation: leaf-fwd 400ms ease-in-out forwards;
 }
 
 .book-turn-back {
-  transform-origin: left center;
-  animation: page-back 380ms ease-out;
+  transform-origin: right center;
+  animation: leaf-back 400ms ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
   .book-turn-fwd,
   .book-turn-back {
-    animation: none;
+    display: none;
   }
 }
 

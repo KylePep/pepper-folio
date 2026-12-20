@@ -3,7 +3,7 @@
  * optional bookmark tabs above, optional paging footer below.
  * ──────────────────────────────────────────────────────────────────── */
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 export type BookTab = { key: string; label: string; done?: boolean; muted?: boolean };
 
@@ -19,10 +19,10 @@ export type SpellBookProps = {
   children?: ReactNode; // overlays drawn over the spread (the flair card)
 };
 
-/** Remembers which way the last turn went, so the animation turns the right way. */
-function useTurnDirection(index: number): 1 | -1 {
+/** Which way the last turn went; null until the first turn, so nothing animates on mount. */
+function useTurnDirection(index: number): 1 | -1 | null {
   const [shown, setShown] = useState(index);
-  const [dir, setDir] = useState<1 | -1>(1);
+  const [dir, setDir] = useState<1 | -1 | null>(null);
   if (index !== shown) {
     setDir(index > shown ? 1 : -1);
     setShown(index);
@@ -42,17 +42,26 @@ export default function SpellBook({
   children,
 }: SpellBookProps) {
   const dir = useTurnDirection(turnIndex);
+  const uid = useId();
+  const hasTabs = !!tabs && tabs.length > 0;
+  const tabId = (i: number) => `${uid}-tab-${i}`;
+  const spreadId = `${uid}-spread`;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      {tabs && tabs.length > 0 && (
+    <div
+      className="flex min-h-0 flex-1 flex-col"
+      {...(hasTabs ? {} : { role: "region", "aria-label": title })}
+    >
+      {tabs && hasTabs && (
         <div role="tablist" aria-label={title} className="flex gap-[3px] px-2.5">
           {tabs.map((t, i) => {
             const selected = i === activeTab;
             return (
               <button
                 key={t.key}
+                id={tabId(i)}
                 role="tab"
+                aria-controls={spreadId}
                 aria-selected={selected}
                 onClick={() => onTabChange?.(i)}
                 className={`flex h-6 min-w-0 shrink items-center gap-1 truncate border-2 border-b-0 border-[#2a1a10] px-1.5 font-pixel-mono text-[7px] uppercase leading-none md:px-2.5 md:text-[8px] ${
@@ -72,16 +81,24 @@ export default function SpellBook({
       <div className="relative flex min-h-0 flex-1 flex-col border-[3px] border-[#2a1a10] bg-[#1b1626] p-1.5 shadow-[0_4px_0_#2a1a10]">
         <div className="relative min-h-0 flex-1 [perspective:1400px]">
           <div
-            key={turnIndex}
-            className={`relative flex h-full overflow-hidden bg-[#f4ecd8] font-pixel-sans text-[#3f3222] ${
-              dir > 0 ? "book-turn-fwd" : "book-turn-back"
-            }`}
+            id={spreadId}
+            {...(hasTabs ? { role: "tabpanel", "aria-labelledby": tabId(activeTab) } : {})}
+            className="relative flex h-full overflow-hidden bg-[#f4ecd8] font-pixel-sans text-[#3f3222]"
           >
             <div className="min-w-0 flex-1 overflow-hidden p-2 md:p-3">{left}</div>
             <div className="min-w-0 flex-1 overflow-hidden p-2 md:p-3">{right}</div>
             {/* spine shading */}
             <div className="pointer-events-none absolute inset-y-0 left-1/2 -ml-[3px] w-1.5 bg-gradient-to-r from-transparent via-black/20 to-transparent" />
           </div>
+          {dir !== null && (
+            <div
+              key={turnIndex}
+              aria-hidden
+              className={`pointer-events-none absolute inset-y-0 w-1/2 bg-[#e9dcb8] shadow-[inset_0_0_12px_rgba(63,50,34,0.35)] ${
+                dir > 0 ? "book-turn-fwd left-1/2" : "book-turn-back right-1/2"
+              }`}
+            />
+          )}
           {children}
         </div>
 

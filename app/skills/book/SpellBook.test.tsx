@@ -59,3 +59,22 @@ test("renders children as an overlay", () => {
   );
   expect(screen.getByText("card")).toBeTruthy();
 });
+
+test("no turn animation on first mount", () => {
+  const { container } = render(<SpellBook title="t" turnIndex={3} left="a" right="b" />);
+  expect(container.querySelector(".book-turn-fwd")).toBeNull();
+  expect(container.querySelector(".book-turn-back")).toBeNull();
+});
+
+test("tabs control a labelled tabpanel", () => {
+  render(<SpellBook title="Core" tabs={tabs} activeTab={1} turnIndex={0} left="L" right="R" />);
+  const panel = screen.getByRole("tabpanel");
+  const active = screen.getByRole("tab", { name: "Beta" });
+  expect(panel.getAttribute("aria-labelledby")).toBe(active.id);
+  expect(active.getAttribute("aria-controls")).toBe(panel.id);
+});
+
+test("without tabs the shell is a labelled region", () => {
+  render(<SpellBook title="Flair" turnIndex={0} left="L" right="R" />);
+  expect(screen.getByRole("region", { name: "Flair" })).toBeTruthy();
+});
