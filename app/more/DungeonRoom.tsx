@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import s from "./dungeon.module.css";
-import { HOBBIES, type Hobby } from "./hobbies";
+import { type Hobby } from "./hobbies";
 import type { Dungeon } from "./scene";
+import { useUnlockedHobbies } from "./useUnlockedHobbies";
+import { useCollectibles } from "@/components/collectibles/CollectiblesContext";
 
 const MIN_ASPECT = 0.5; // narrowest view (tall phones)
 const MAX_ASPECT = 16 / 9; // widest view; wider screens letterbox
@@ -24,8 +26,11 @@ export default function DungeonRoom() {
   const aimRef = useRef<(h: Hobby) => void>(() => { });
   const [failed, setFailed] = useState(false);
   const [hint, setHint] = useState(true);
+  const { loaded } = useCollectibles();
+  const hobbies = useUnlockedHobbies();
 
   useEffect(() => {
+    if (!loaded) return;
     const fit = fitRef.current!;
     const wrap = wrapRef.current!;
     const canvas = canvasRef.current!;
@@ -39,7 +44,7 @@ export default function DungeonRoom() {
       .then(({ createDungeon }) => {
         if (disposed) return;
         try {
-          dungeon = createDungeon(canvas);
+          dungeon = createDungeon(canvas, hobbies);
         } catch {
           setFailed(true); // no WebGL: the status bar still opens every panel
           return;
@@ -116,7 +121,7 @@ export default function DungeonRoom() {
         hoverId = id;
         d.setHover(id);
         canvas.style.cursor = id ? "pointer" : "";
-        const h = HOBBIES.find((q) => q.id === id);
+        const h = hobbies.find((q) => q.id === id);
         tag.textContent = h?.label ?? "";
         tag.hidden = !h;
         if (id) placeTag(id);
@@ -179,9 +184,10 @@ export default function DungeonRoom() {
       addEventListener("pointermove", onMove);
       addEventListener("pointerup", onUp);
       addEventListener("pointercancel", onUp);
+      const onLeave = () => setHover(null);
       canvas.addEventListener("pointerdown", onDown);
       canvas.addEventListener("click", onClick);
-      canvas.addEventListener("pointerleave", () => setHover(null));
+      canvas.addEventListener("pointerleave", onLeave);
 
       /* pause torch flicker when nobody can see it */
       let onScreen = true,
@@ -198,7 +204,7 @@ export default function DungeonRoom() {
       document.addEventListener("visibilitychange", syncPause);
       syncPause();
 
-      const toggles = HOBBIES.map((h) => {
+      const toggles = hobbies.map((h) => {
         const el = document.getElementById(popId(h))!;
         const fn = (e: Event) => {
           panelOpen = locked = (e as ToggleEvent).newState === "open";
@@ -221,6 +227,9 @@ export default function DungeonRoom() {
         removeEventListener("pointerup", onUp);
         removeEventListener("pointercancel", onUp);
         toggles.forEach((off) => off());
+        canvas.removeEventListener("pointerdown", onDown);
+        canvas.removeEventListener("click", onClick);
+        canvas.removeEventListener("pointerleave", onLeave);
       });
     }
 
@@ -229,13 +238,16 @@ export default function DungeonRoom() {
       cleanups.forEach((f) => f());
       dungeon?.dispose();
       dungeonRef.current = null;
+      aimRef.current = () => { };
+      tag.hidden = true;
     };
-  }, []);
+  }, [loaded, hobbies]);
 
   return (
     <div ref={fitRef} className={s.fit}>
       <div ref={wrapRef} className={s.wrap}>
         <canvas
+          key={hobbies.map((h) => h.id).join()}
           ref={canvasRef}
           className={s.canvas}
           role="img"
@@ -261,7 +273,7 @@ export default function DungeonRoom() {
 
         {/* Hidden until focused: the keyboard / screen-reader way to every hobby */}
         <nav className={s.skip} aria-label="Hobbies">
-          {HOBBIES.map((h) => (
+          {hobbies.map((h) => (
             <button
               key={h.id}
               popoverTarget={popId(h)}
@@ -272,7 +284,7 @@ export default function DungeonRoom() {
           ))}
         </nav>
 
-        {HOBBIES.map((h) => (
+        {hobbies.map((h) => (
           <section
             key={h.id}
             id={popId(h)}

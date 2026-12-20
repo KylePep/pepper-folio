@@ -4,6 +4,7 @@ import HorizontalRoom from "./HorizontalRoom";
 import SideScrollGrid, { GridCell } from "./SideScrollGrid";
 import World, { WorldGate } from "./World";
 import TitleScreen from "@/components/TitleScreen";
+import Collectible from "@/components/collectibles/Collectible";
 
 /*
   Layout convention (5 cols × 5 rows):
@@ -240,7 +241,7 @@ function Gate({ children, time, chapter, platHeight = "none" }: { children?: Rea
         <GridCell col={1} row={1} rowSpan={2} className="flex-col justify-center gap-4 text-center text-white">
           <TimeIcon time={time} className="size-10 lg:size-16" />
           <p className="font-pixel-mono text-base lg:text-xl">{chapter}</p>
-          <div>
+          <div className="relative">
             {children}
           </div>
         </GridCell>
@@ -335,6 +336,9 @@ export default function AboutPage() {
               <p>Work hard, study well, and eat and sleep plenty.</p>
               <p>That is the Turtle Hermit way.</p>
               <p className="mt-2 opacity-70">Master Roshi</p>
+              <div className="absolute -bottom-24 left-1/2 -translate-x-1/2">
+                <Collectible id="fourStarDragonBall" />
+              </div>
             </Gate>
 
             {/* ================= SUNRISE: what can he do? ================= */}
@@ -558,6 +562,9 @@ export default function AboutPage() {
                     Longsword fencing - HEMA, Dragon Ball and leather craft.
                   </Sign>
                 </Board>
+                <GridCell col={3} row={4}>
+                  <Collectible id="longSword" size={128} />
+                </GridCell>
                 <Line>It's so fun to suck at something new.</Line>
               </SideScrollGrid>
 

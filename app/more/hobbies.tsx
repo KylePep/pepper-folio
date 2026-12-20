@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { CollectibleId } from "@/lib/collectiblesData";
 
 /* ------------------------------------------------------------------
    ART — point a key at a PNG in /public to replace its placeholder.
@@ -216,6 +217,8 @@ export type Hobby = Placement & {
   frames?: number;
   fps?: number;
   content: ReactNode;
+  /** Hidden until the visitor collects this item. Leave it out to always show. */
+  unlockedBy?: CollectibleId;
 };
 
 export const HOBBIES: Hobby[] = [
@@ -247,6 +250,7 @@ export const HOBBIES: Hobby[] = [
   },
   {
     id: "dragon-ball",
+    unlockedBy: "fourStarDragonBall",
     label: "Dragon Ball",
     art: "scroll",
     surface: "right",
@@ -269,6 +273,7 @@ export const HOBBIES: Hobby[] = [
   },
   {
     id: "hema",
+    unlockedBy: "longSword",
     label: "HEMA · longsword",
     art: "rack",
     surface: "left",
@@ -291,6 +296,7 @@ export const HOBBIES: Hobby[] = [
   },
   {
     id: "leather",
+    unlockedBy: "leather",
     label: "Leather craft",
     art: "bench",
     surface: "desk",
@@ -313,6 +319,7 @@ export const HOBBIES: Hobby[] = [
   },
   {
     id: "satchel",
+    unlockedBy: "dogBiscuit",
     label: "Satchel",
     art: "dog",
     surface: "floor",
