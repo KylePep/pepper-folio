@@ -5,6 +5,16 @@
   --foreground: #171717;
 }
 
+@theme {
+  --animate-blink: blink 1s steps(1, end) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -532,6 +542,37 @@ h3 {
   50% {
     transform: translateY(-10px);
   }
+}
+
+/* Hold the idle float still while the cart is being handled... */
+.cart-drag[data-cart-state="drag"] .cart-float,
+.cart-drag[data-cart-state="return"] .cart-float {
+  animation-play-state: paused;
+}
+
+/* ...and switch it off on the way into the console, so the cart lands exactly in its seat */
+.cart-drag[data-cart-state="slot"] .cart-float,
+.cart-drag[data-cart-state="insert"] .cart-float,
+.cart-drag[data-cart-state="done"] .cart-float {
+  animation: none;
+}
+
+/* Console power symbol: the PNG multiplied by the tint color, cut to the PNG's shape.
+   Same element for all three, so they can't drift apart at any zoom level. */
+.console-power {
+  background:
+    url("/sword-symbol.png") center / contain no-repeat,
+    var(--power-color, #0f172a);
+  /* off = near-black */
+  background-blend-mode: multiply;
+  mask: url("/sword-symbol.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  transition: background-color 200ms ease;
+}
+
+/* A cart dragged over (or being pushed into) the console powers it up in that cart's color */
+[data-console-slot][data-cart-over] .console-power {
+  background-color: var(--cart-over-accent);
 }
 
 .infinite-scroll {

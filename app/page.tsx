@@ -1,6 +1,6 @@
 "use client"
 
-import NavCart from "@/components/NavCart";
+import DraggableCart from "@/components/DraggableCart";
 import PixelParticles from "@/components/PixelParticles";
 
 export default function Landing() {
@@ -25,11 +25,9 @@ export default function Landing() {
           Kyle&apos;s web dev portfolio - I swear
         </h2>
 
-        <div className="flex justify-center items-center h-1/2 w-full font-pixel-mono">
-          <NavCart
-            key={"/about"}
+        <div className="flex justify-center items-center h-1/2 w-full">
+          <DraggableCart
             link={{ href: "/about", label: "About", subLabel: "Adventure", bgImage: "/forestBackground.png", accentColor: "#ff9d00" }}
-            placement="floating"
           />
         </div>
       </section>
