@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { flairOffsets, getRowSlots } from "./layout";
+import { flairOffsets, getRowSlots } from "./rowLayout";
 
 describe("getRowSlots", () => {
   test("active slot is centred and neighbours pack outward with gaps", () => {
