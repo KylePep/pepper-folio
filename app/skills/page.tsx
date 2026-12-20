@@ -8,11 +8,13 @@ import FlairOrbit from "./FlairOrbit";
 import SummoningCircle from "./SummoningCircle";
 import { useSkillCircle } from "./useSkillCircle";
 import TitleScreen from "@/components/TitleScreen";
-import Collectible from "@/components/collectibles/Collectible";
+import CrystalDetailsModal from "./crystals/CrystalDetailsModal";
 
 export default function SkillsPage() {
   const circle = useSkillCircle();
   const [displayBook, setDisplayBook] = useState("core");
+  // Pause button: freezes the flair orbit and shows the active crystal's details
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const coreBookRef = useRef<HTMLElement>(null);
 
@@ -44,6 +46,7 @@ export default function SkillsPage() {
         { keys: ["Click"], action: "Focus a ring" },
         { keys: ["Swipe", "← →"], action: "Move between crystals" },
         { keys: ["Tap"], action: "Flip a crystal" },
+        { keys: ["Pause"], action: "Stop the flair and see details" },
       ]}
       startLabel="Begin the Ritual"
     >
@@ -70,22 +73,44 @@ export default function SkillsPage() {
                   onSelect={circle.select}
                   onStep={circle.step}
                 />
-                {circle.active && <FlairOrbit key={circle.active.id} project={circle.active} />}
+                {circle.active && (
+                  <FlairOrbit key={circle.active.id} project={circle.active} paused={detailsOpen} />
+                )}
               </div>
             )}
 
+            {/* Mirrors the title screen's "?" (top-4 left-4 of the page). The section starts
+                pt-14 below the page top on phones, hence -top-10 there. z-10 keeps it under
+                the flair tags, whose overlay passes taps through. */}
             {circle.hasAnySlot && (
               <button
                 type="button"
                 onClick={handleReset}
                 aria-label="Clear the circle"
-                className="absolute right-0 top-0 z-30 m-4 flex size-11 items-center justify-center text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
+                className="absolute right-4 -top-10 z-10 grid size-9 place-items-center text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment md:top-4"
               >
                 <i className="hn hn-times-circle-solid" aria-hidden />
               </button>
             )}
 
-            <Collectible id="leather" className="absolute bottom-0 left-0" />
+            {circle.active && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setDetailsOpen(true)}
+                  aria-label={`Pause and show ${circle.active.title} details`}
+                  aria-haspopup="dialog"
+                  className="absolute left-0 bottom-0 z-30 m-4 flex text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
+                >
+                  <i className="hn hn-pause-solid" aria-hidden />
+                </button>
+                <CrystalDetailsModal
+                  project={circle.active}
+                  open={detailsOpen}
+                  onClose={() => setDetailsOpen(false)}
+                />
+              </>
+            )}
             <button
               onClick={handleToggleBook}
               aria-label={displayBook === "core" ? "Show flair book" : "Show core skills book"}
