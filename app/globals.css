@@ -721,3 +721,61 @@ h3 {
     animation: none;
   }
 }
+
+/* Dimmed summoning circle behind the crystals */
+.crystal-backdrop {
+  filter: saturate(0.35) brightness(0.55);
+  transition: filter 300ms ease;
+}
+
+/* Flair tags orbiting the active crystal on an oval */
+.flair-orbit {
+  offset-path: ellipse(min(46cqw, 200px) calc(min(46cqw, 200px) * 0.62) at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: var(--start, 0%);
+  animation: flair-orbit linear infinite;
+}
+
+@keyframes flair-orbit {
+  from {
+    offset-distance: var(--start, 0%);
+  }
+  to {
+    offset-distance: calc(var(--start, 0%) + 100%);
+  }
+}
+
+.flair-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  font-family: var(--font-pixel-sans);
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: var(--color-parchment);
+  background: var(--color-plum);
+  border: 2px solid var(--color-parchment);
+  /* stepped pixel corners */
+  clip-path: polygon(
+    0 2px, 2px 2px, 2px 0,
+    calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%,
+    2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px)
+  );
+}
+
+.flair-shard {
+  flex: none;
+  width: 0.6rem;
+  height: 0.8rem;
+  background: var(--shard);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flair-orbit {
+    animation: none;
+  }
+}

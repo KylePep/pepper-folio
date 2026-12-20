@@ -3,6 +3,8 @@
 import { useState } from "react";
 import CoreSkillsBook from "./CoreSkillsBook";
 import FlairBook from "./FlairBook";
+import CrystalRow from "./crystals/CrystalRow";
+import FlairOrbit from "./FlairOrbit";
 import SummoningCircle from "./SummoningCircle";
 import { useSkillCircle } from "./useSkillCircle";
 import TitleScreen from "@/components/TitleScreen";
@@ -38,28 +40,33 @@ export default function SkillsPage() {
       <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 ">
         <div className="relative z-10 grid grid-cols-1 grid-rows-2 h-5/6 w-full md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
           {/* ── summoning circle ── */}
-          <section className="relative flex flex-col items-center justify-center gap-2 py-6 md:py-0">
+          <section style={{ containerType: "inline-size" }} className="relative flex flex-col items-center justify-center gap-2 py-6 md:py-0">
             <SummoningCircle
               slots={circle.slots}
               openLayers={circle.openLayers}
               focusedLayer={circle.focusedLayer}
-              active={circle.active}
-              activePosition={circle.activePosition}
-              summonedCount={circle.summonedCount}
+              summoned={circle.summoned.length > 0}
+              hasAnySlot={circle.hasAnySlot}
               onPlace={circle.place}
               onClearSlot={circle.clearSlot}
               onFocusLayer={circle.focusLayer}
-              onCycle={circle.cycle}
+              onReset={circle.reset}
             />
 
+            {/* crystals and flairs, centred over the circle; only the crystals take taps */}
+            {circle.summoned.length > 0 && (
+              <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                <CrystalRow
+                  projects={circle.summoned}
+                  activeIndex={circle.activeIndex}
+                  onSelect={circle.select}
+                  onStep={circle.step}
+                />
+                {circle.active && <FlairOrbit key={circle.active.id} project={circle.active} />}
+              </div>
+            )}
+
             <Collectible id="leather" className="absolute bottom-0 left-0" />
-            {/* in normal flow (not absolute) so it never collides with orbiting chips; invisible keeps layout stable */}
-            <button
-              onClick={circle.reset}
-              className={`mt-6 text-sm font-pixel-mono opacity-70 hover:opacity-100 ${circle.hasAnySlot ? "" : "invisible"}`}
-            >
-              Clear circle
-            </button>
             <button
               onClick={handleToggleBook}
               aria-label={displayBook === "core" ? "Show flair book" : "Show core skills book"}
