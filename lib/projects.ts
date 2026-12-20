@@ -505,7 +505,7 @@ export const projects: Project[] = [
   },
   {
     id: "puppy-love-suites",
-    title: "PuppyLoveSuites",
+    title: "PuppyLove Suites",
     kind: "client",
     accent: "#F08FC0",
     description: "Client website for a pet-boarding business, built with SEO in mind.",
