@@ -693,3 +693,31 @@ h3 {
     transition: none;
   }
 }
+
+/* Summoned crystal row */
+.crystal-slide {
+  transition: transform 0.4s ease;
+}
+
+.crystal-summon {
+  animation: crystal-summon 450ms ease-out;
+}
+
+@keyframes crystal-summon {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-slide {
+    transition: none;
+  }
+
+  .crystal-summon {
+    animation: none;
+  }
+}
