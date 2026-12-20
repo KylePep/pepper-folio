@@ -29,7 +29,7 @@ export function CollectibleToast({ toast, count, total, onDone }: CollectibleToa
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4"
+      className="pointer-events-none fixed inset-x-0 top-16 z-50 flex justify-center px-4"
     >
       {toast && (
         <ToastCard key={toast.key} id={toast.id} count={count} total={total} onDone={onDone} />
