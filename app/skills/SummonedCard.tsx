@@ -11,7 +11,7 @@ type Props = {
 
 export default function SummonedCard({ project, position, count, onCycle }: Props) {
   return (
-    <div className="relative flex flex-col gap-2 min-w-48 p-8">
+    <div className="relative flex flex-col gap-2 min-w-48 p-8 text-parchment">
       <div className="absolute top-0 left-0 -z-10 cart-float w-full h-full pixel-bubble" />
       <h3 className="text-xs font-bold md:text-sm">
         <Link href={projectMapHref(project.id)} className="hover:underline">
@@ -24,7 +24,7 @@ export default function SummonedCard({ project, position, count, onCycle }: Prop
         {/* The map is the source of truth: open this project's full view there. */}
         <Link
           href={projectMapHref(project.id)}
-          className="rounded bg-stone-800 px-2 py-1 font-pixel-mono text-amber-50 hover:bg-stone-700"
+          className="rounded bg-parchment px-2 py-1 font-pixel-mono text-ink hover:bg-parchment/80"
         >
           View on map →
         </Link>

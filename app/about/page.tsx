@@ -35,9 +35,10 @@ import Collectible from "@/components/collectibles/Collectible";
 function Sign({ world, title, children }: { world?: string; title: string; children?: ReactNode }) {
   return (
     <div className="pixel-bubble flex flex-col gap-2 w-full m-4 z-100">
-      {world && <p className="font-pixel-sans text-sm uppercase opacity-70">{world}</p>}
+      {world && <p className="font-pixel-sans text-base uppercase leading-none tracking-widest opacity-70">{world}</p>}
       {title && <span className="text-base lg:text-2xl font-pixel-mono">{title}</span>}
-      {children && <div className="font-pixel-sans uppercase lg:text-lg">{children}</div>}
+      {/* Sentence case and a larger size: VT323 runs small, and all caps is slow to read in sentences */}
+      {children && <div className="font-pixel-sans text-xl leading-none lg:text-2xl">{children}</div>}
     </div>
   );
 }
@@ -46,8 +47,8 @@ function Sign({ world, title, children }: { world?: string; title: string; child
 function Say({ children }: { children: ReactNode }) {
   return (
     <div className="say-anchor flex size-full items-center justify-center">
-      <div className="text-black pixel-speech-bubble reveal-content z-200">
-        <p className="font-pixel-sans text-sm uppercase lg:text-base">{children}</p>
+      <div className="pixel-speech-bubble reveal-content z-200">
+        <p className="font-pixel-sans text-xl leading-none lg:text-2xl">{children}</p>
       </div>
     </div>
   );
@@ -94,7 +95,7 @@ function Pickup({ amount, label, image }: { amount?: string; label: string; imag
   const text = (
     <>
       {amount && <span className="font-pixel-mono">{amount}</span>}
-      <span className="font-pixel-sans text-sm uppercase lg:text-base">{label}</span>
+      <span className="font-pixel-sans text-lg uppercase leading-tight lg:text-xl">{label}</span>
     </>
   );
 
@@ -422,7 +423,7 @@ export default function AboutPage() {
             >
               {/* DFM */}
               <SideScrollGrid>
-                <Board rows={2}>
+                <Board rows={2} colspan={4}>
                   <Sign world="In Time Tec · Idaho DFM" title="Plugin Rebuild">
                     Took over a plugin that didn't meet requirements, refactored it to MVC, and wrote most of its production code.
                   </Sign>
@@ -433,7 +434,7 @@ export default function AboutPage() {
 
               {/* ITC */}
               <SideScrollGrid>
-                <Board rows={2}>
+                <Board rows={2} colspan={4}>
                   <Sign world="In Time Tec · Idaho Tax Commission" title="Theme Upgrade">
                     Picked up a stalled project with no PM, set up a prod-like dev environment, and shipped the v3 to v4 upgrade.
                   </Sign>
@@ -600,7 +601,7 @@ export default function AboutPage() {
                 </Board>
 
                 <GridCell col={4} row={4}>
-                  <p className="mt-4 text-xs opacity-50">
+                  <p className="mt-4 text-sm opacity-70">
                     Icons from{" "}
                     <a href="https://pixeliconlibrary.com" className="underline">Pixel Icon Library</a>{" "}
                     by HackerNoon

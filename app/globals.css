@@ -6,6 +6,12 @@
 }
 
 @theme {
+  /* Pixel bubble palette, shared with the map (lib/mapTheme.ts).
+     Parchment on plum ~15:1, ink on parchment ~10.5:1: softer than pure white on black. */
+  --color-parchment: #f4ecd8;
+  --color-plum: #1b1626;
+  --color-ink: #3f3222;
+
   --animate-blink: blink 1s steps(1, end) infinite;
 
   @keyframes blink {
@@ -203,8 +209,8 @@ h3 {
 
 .pixel-bubble {
   --pixel-size: 4px;
-  --bg-color: #000000;
-  --border-color: #ffffff;
+  --bg-color: var(--color-plum);
+  --border-color: var(--color-parchment);
 
   /* position: relative; */
   padding: 16px 20px;
@@ -236,8 +242,8 @@ h3 {
 
 .pixel-speech-bubble {
   --pixel-size: 4px;
-  --bg-color: #ffffff;
-  --border-color: #000000;
+  --bg-color: var(--color-parchment);
+  --border-color: var(--color-ink);
 
   position: relative;
   display: inline-block;
