@@ -1,0 +1,130 @@
+import Link from "next/link";
+import { crystalPalette } from "@/lib/color";
+import type { Project } from "@/lib/projects";
+import { projectMapHref } from "@/app/projects/world-map/config";
+import CrystalGem from "./CrystalGem";
+
+type Props = {
+  project: Project;
+  active: boolean;
+  flipped: boolean;
+  position: number;
+  count: number;
+  onFlip: () => void;
+  onActivate: () => void;
+};
+
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
+
+export default function Crystal({
+  project,
+  active,
+  flipped,
+  position,
+  count,
+  onFlip,
+  onActivate,
+}: Props) {
+  const palette = crystalPalette(project.accent);
+  const { title, description } = project;
+  const long = description.length > 90;
+
+  return (
+    <div
+      role="group"
+      aria-label={`${title}, ${position + 1} of ${count}`}
+      className="relative aspect-[100/115.47] w-full"
+      style={{ touchAction: "pan-y" }}
+    >
+      <div
+        className={`crystal-flip absolute inset-0 ${flipped ? "is-flipped" : ""}`}
+      >
+        {/* Front */}
+        <div
+          className="crystal-face absolute inset-0"
+          inert={flipped}
+          aria-hidden={flipped}
+        >
+          <CrystalGem palette={palette} side="front" />
+          {active ? (
+            <button
+              type="button"
+              aria-label={`${title}: show description`}
+              onClick={onFlip}
+              className={`absolute inset-x-[22%] top-[24%] bottom-[13%] flex items-center justify-center ${FOCUS}`}
+              style={{ color: palette.faceText }}
+            >
+              <span className="absolute inset-x-0 top-0 bottom-[15%] flex items-center justify-center">
+                <span
+                  className="font-pixel-mono text-center text-[10px] leading-[1.35]"
+                  style={{ color: palette.faceText }}
+                >
+                  {title}
+                </span>
+              </span>
+              <i
+                className="hn hn-refresh-solid absolute bottom-0 text-sm"
+                aria-hidden
+              />
+            </button>
+          ) : (
+            <div className="absolute inset-x-[22%] top-[24%] bottom-[20%] flex items-center justify-center">
+              <span
+                className="font-pixel-mono text-center text-[10px] leading-[1.35]"
+                style={{ color: palette.faceText }}
+              >
+                {title}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Back */}
+        <div
+          className="crystal-face crystal-back absolute inset-0"
+          inert={!flipped}
+          aria-hidden={!flipped}
+        >
+          <CrystalGem palette={palette} side="back" />
+          <Link
+            href={projectMapHref(project.id)}
+            aria-label={`View ${title} on the map`}
+            className={`absolute top-[6%] left-1/2 flex h-9 w-9 -translate-x-1/2 items-center justify-center ${FOCUS}`}
+            style={{ color: palette.backText }}
+          >
+            <i className="hn hn-location-pin-solid text-sm" aria-hidden />
+          </Link>
+          <button
+            type="button"
+            aria-label={`Show ${title} name`}
+            onClick={onFlip}
+            className={`absolute inset-x-[9%] top-[22%] bottom-[13%] flex items-center justify-center ${FOCUS}`}
+            style={{ color: palette.backText }}
+          >
+            <span
+              className={`font-pixel-sans absolute inset-x-0 top-0 bottom-[22%] flex items-center justify-center overflow-hidden text-center leading-none ${
+                long ? "text-[14px]" : "text-[17px]"
+              }`}
+            >
+              <span className="line-clamp-6">{description}</span>
+            </span>
+            <i
+              className="hn hn-refresh-solid absolute bottom-0 text-sm"
+              aria-hidden
+            />
+          </button>
+        </div>
+      </div>
+
+      {!active && (
+        <button
+          type="button"
+          aria-label={`Show ${title}`}
+          onClick={onActivate}
+          className={`absolute inset-0 z-10 cursor-pointer ${FOCUS}`}
+        />
+      )}
+    </div>
+  );
+}

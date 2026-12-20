@@ -669,3 +669,27 @@ h3 {
   }
 
 }
+
+/* Summoned crystal flip */
+.crystal-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.crystal-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.crystal-face {
+  backface-visibility: hidden;
+}
+
+.crystal-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-flip {
+    transition: none;
+  }
+}
