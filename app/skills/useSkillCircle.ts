@@ -9,10 +9,10 @@ import {
   type SkillId,
 } from "@/lib/projects";
 
-/** Index of the active project in `summoned`, or 0 when it is gone or unset. */
+/** Index of the active project in `summoned`, or the middle one when it is gone or unset. */
 export function pickActiveIndex(summoned: Project[], activeId: string | null): number {
   const i = summoned.findIndex((p) => p.id === activeId);
-  return i < 0 ? 0 : i;
+  return i < 0 ? Math.max(0, Math.floor((summoned.length - 1) / 2)) : i;
 }
 
 /** All the state and rules for the summoning circle, with no markup. */

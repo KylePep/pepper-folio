@@ -730,7 +730,10 @@ h3 {
 
 /* Flair tags orbiting the active crystal on an oval */
 .flair-orbit {
-  offset-path: ellipse(min(46cqw, 200px) calc(min(46cqw, 200px) * 0.62) at 50% 50%);
+  offset-path: ellipse(
+    min(46cqw, 200px)
+      max(calc(min(46cqw, 200px) * 0.62), calc(min(23.09cqw, 127px) + 28px)) at 50% 50%
+  );
   offset-rotate: 0deg;
   offset-distance: var(--start, 0%);
   animation: flair-orbit linear infinite;

@@ -16,7 +16,7 @@ export default function SkillsPage() {
 
   const coreBookRef = useRef<HTMLElement>(null);
 
-  // The ✕ unmounts itself on reset; park focus on the core book's first tab.
+  // The clear button unmounts itself on reset; park focus on the core book's first tab.
   const handleReset = () => {
     coreBookRef.current?.querySelector<HTMLElement>('[role="tab"]')?.focus();
     circle.reset();
@@ -56,11 +56,9 @@ export default function SkillsPage() {
               openLayers={circle.openLayers}
               focusedLayer={circle.focusedLayer}
               summoned={circle.summoned.length > 0}
-              hasAnySlot={circle.hasAnySlot}
               onPlace={circle.place}
               onClearSlot={circle.clearSlot}
               onFocusLayer={circle.focusLayer}
-              onReset={handleReset}
             />
 
             {/* crystals and flairs, centred over the circle; only the crystals take taps */}
@@ -74,6 +72,17 @@ export default function SkillsPage() {
                 />
                 {circle.active && <FlairOrbit key={circle.active.id} project={circle.active} />}
               </div>
+            )}
+
+            {circle.hasAnySlot && (
+              <button
+                type="button"
+                onClick={handleReset}
+                aria-label="Clear the circle"
+                className="absolute right-0 top-0 z-30 m-4 flex size-11 items-center justify-center text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
+              >
+                <i className="hn hn-times-circle-solid" aria-hidden />
+              </button>
             )}
 
             <Collectible id="leather" className="absolute bottom-0 left-0" />
