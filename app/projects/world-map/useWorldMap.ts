@@ -15,6 +15,7 @@ export function useWorldMap() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [previewing, setPreviewing] = useState<Project | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mapInstance, setMapInstance] = useState<MapLibreMap | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -35,7 +36,10 @@ export function useWorldMap() {
       });
       registerMarkerIcons(map);
       mapRef.current = map;
+      setMapInstance(map);
       map.addControl(new NavigationControl({ showCompass: false }), "bottom-right");
+
+      map.on("click", (e) => console.log([e.lngLat.lng, e.lngLat.lat]));
 
       attachProjectInteractions(map, {
         bySlug,
@@ -56,6 +60,7 @@ export function useWorldMap() {
       cancelled = true;
       map?.remove();
       mapRef.current = null;
+      setMapInstance(null);
     };
   }, []);
 
@@ -81,6 +86,7 @@ function focusPointForScreen() {
 }
 
   return {
+    map: mapInstance,
     containerRef,
     previewing,
     selected,
