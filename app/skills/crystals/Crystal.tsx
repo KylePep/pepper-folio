@@ -15,6 +15,12 @@ type Props = {
   onActivate: () => void;
 };
 
+/* Face text scales with the crystal (its own inline-size container); floors keep tiny neighbours from vanishing. */
+const TITLE_SIZE = "max(6px, 6.4cqw)";
+const DESC_SHORT_SIZE = "max(6px, 10cqw)";
+const DESC_LONG_SIZE = "max(6px, 7cqw)";
+const ICON_SIZE = "max(8px, 9cqw)";
+
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
@@ -37,7 +43,7 @@ export default function Crystal({
       role="group"
       aria-label={`${title}, ${position + 1} of ${count}`}
       className="relative aspect-[100/115.47] w-full"
-      style={{ touchAction: "pan-y" }}
+      style={{ touchAction: "pan-y", containerType: "inline-size" }}
     >
       <div
         className={`crystal-flip absolute inset-0 ${flipped ? "is-flipped" : ""}`}
@@ -59,22 +65,23 @@ export default function Crystal({
             >
               <span className="absolute inset-x-0 top-0 bottom-[15%] flex items-center justify-center">
                 <span
-                  className="font-pixel-mono text-center text-[10px] leading-[1.35]"
-                  style={{ color: palette.faceText }}
+                  className="font-pixel-mono text-center leading-[1.35]"
+                  style={{ color: palette.faceText, fontSize: TITLE_SIZE }}
                 >
                   {title}
                 </span>
               </span>
               <i
-                className="hn hn-refresh-solid absolute bottom-0 text-sm"
+                className="hn hn-refresh-solid absolute bottom-0"
+                style={{ fontSize: ICON_SIZE }}
                 aria-hidden
               />
             </button>
           ) : (
             <div className="absolute inset-x-[22%] top-[24%] bottom-[20%] flex items-center justify-center">
               <span
-                className="font-pixel-mono text-center text-[10px] leading-[1.35]"
-                style={{ color: palette.faceText }}
+                className="font-pixel-mono text-center leading-[1.35]"
+                style={{ color: palette.faceText, fontSize: TITLE_SIZE }}
               >
                 {title}
               </span>
@@ -95,7 +102,11 @@ export default function Crystal({
             className={`absolute left-1/2 flex aspect-square -translate-x-1/2 items-center justify-center ${FOCUS}`}
             style={{ color: palette.backText, top: "6%", height: "14%" }}
           >
-            <i className="hn hn-location-pin-solid text-sm" aria-hidden />
+            <i
+              className="hn hn-location-pin-solid"
+              style={{ fontSize: ICON_SIZE }}
+              aria-hidden
+            />
           </Link>
           <button
             type="button"
@@ -106,14 +117,14 @@ export default function Crystal({
             style={{ color: palette.backText, top: "22%" }}
           >
             <span
-              className={`font-pixel-sans absolute inset-x-0 top-0 bottom-[22%] flex items-center justify-center overflow-hidden text-center leading-none ${
-                long ? "text-[14px]" : "text-[17px]"
-              }`}
+              className="font-pixel-sans absolute inset-x-0 top-0 bottom-[22%] flex items-center justify-center overflow-hidden text-center leading-none"
+              style={{ fontSize: long ? DESC_LONG_SIZE : DESC_SHORT_SIZE }}
             >
               <span id={descId} className="line-clamp-6">{description}</span>
             </span>
             <i
-              className="hn hn-refresh-solid absolute bottom-0 text-sm"
+              className="hn hn-refresh-solid absolute bottom-0"
+              style={{ fontSize: ICON_SIZE }}
               aria-hidden
             />
           </button>

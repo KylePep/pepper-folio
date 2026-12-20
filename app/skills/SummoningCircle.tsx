@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { CORE_LAYERS, type CircleSlots, type CoreLayer, type SkillId } from "@/lib/projects";
 import { CIRCLE_SIZE, GLOW_BORDER, IDLE_BORDER, circleVars } from "./Circle";
 import CircleSlot from "./CircleSlot";
@@ -12,6 +13,18 @@ type Props = {
   onClearSlot: (layer: CoreLayer) => void;
   onFocusLayer: (layer: CoreLayer) => void;
   onReset: () => void;
+};
+
+/*
+ * The top-right slot's centre sits at (slot-r / √2) right and up from the circle
+ * centre, with radius slot-size / 2. The ✕ box's bottom-left corner goes diagonally
+ * outward from that slot's edge (+ a 4px gap), so the whole 44px box is outside it.
+ */
+const CLEAR_OFFSET =
+  "calc((var(--slot-r) + var(--slot-size) / 2) * 0.7071 + 4px)";
+const CLEAR_BUTTON_POS: CSSProperties = {
+  left: `calc(50% + ${CLEAR_OFFSET})`,
+  bottom: `calc(50% + ${CLEAR_OFFSET})`,
 };
 
 export default function SummoningCircle({
@@ -74,7 +87,8 @@ export default function SummoningCircle({
           type="button"
           onClick={onReset}
           aria-label="Clear the circle"
-          className="absolute -top-3 -right-3 z-20 flex size-11 items-center justify-center border-2 border-parchment bg-plum font-pixel-mono text-sm text-parchment hover:brightness-125 active:scale-90"
+          className="absolute z-20 flex size-11 items-center justify-center border-2 border-parchment bg-plum font-pixel-mono text-sm text-parchment hover:brightness-125 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
+          style={CLEAR_BUTTON_POS}
         >
           ✕
         </button>

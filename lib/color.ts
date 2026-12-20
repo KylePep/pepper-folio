@@ -8,6 +8,8 @@ export type CrystalPalette = {
   backText: string;
   edge: string;
   bevels: [string, string, string, string, string, string];
+  /** Same shades as `bevels`, applied to `backFace` so the back stays dark. */
+  backBevels: [string, string, string, string, string, string];
 };
 
 function parseHex(hex: string): [number, number, number] {
@@ -76,5 +78,8 @@ export function crystalPalette(accent: string): CrystalPalette {
     backText: textOn(backFace),
     edge: mixHex(accent, "#ffffff", 0.55),
     bevels: BEVEL_SHADES.map((s) => shade(accent, s)) as CrystalPalette["bevels"],
+    backBevels: BEVEL_SHADES.map((s) =>
+      shade(backFace, s),
+    ) as CrystalPalette["backBevels"],
   };
 }

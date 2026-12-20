@@ -39,7 +39,7 @@ export default function CrystalGem({
           <polygon
             key={i}
             points={poly([p, OUTER[j], INNER[j], INNER[i]])}
-            fill={palette.bevels[i]}
+            fill={(back ? palette.backBevels : palette.bevels)[i]}
           />
         );
       })}
