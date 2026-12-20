@@ -1,0 +1,83 @@
+<style>
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; }
+  .phone { width: 300px; border-radius: 18px; padding: 14px 0 18px; box-shadow: 0 0 0 3px #555;
+           background: repeating-linear-gradient(0deg, #5a3a22 0 22px, #4a2f1b 22px 24px); overflow: hidden; }
+  .phone h4 { margin: 0 0 6px; color: #f4ecd8; font: 600 13px/1.2 monospace; text-align: center; text-shadow: 1px 1px 0 #000; }
+  .scene { position: relative; width: 300px; height: 300px; --circle: 256px; }
+
+  /* ---- backdrop: the summoning circle ---- */
+  .circle { position: absolute; left: 50%; top: 50%; width: var(--circle); height: var(--circle); transform: translate(-50%, -50%); }
+  .sq { position: absolute; left: 50%; top: 50%; width: 70%; height: 70%; border: 2px solid #facc15; box-shadow: 0 0 30px rgba(250,204,21,.35); }
+  .sq.a { transform: translate(-50%, -50%); } .sq.b { transform: translate(-50%, -50%) rotate(45deg); }
+  .ring { position: absolute; inset: 6%; border-radius: 50%; border: 4px solid #facc15; box-shadow: 0 0 30px rgba(250,204,21,.35); }
+  .slot { position: absolute; width: 30%; height: 30%; border-radius: 50%; border: 4px solid #facc15; background: #eab308;
+          display: flex; align-items: center; justify-content: center; font: 700 14px monospace; color: #fff; }
+  .slot.t { left: 35%; top: -15%; background: #3178c6; } .slot.r { left: 85%; top: 35%; background: #61dafb; color:#123; }
+  .slot.b { left: 35%; top: 85%; background: #512bd4; } .slot.l { left: -15%; top: 35%; background: #336791; }
+
+  .t-gray  .circle { filter: grayscale(1) brightness(.75); }
+  .t-muted .circle { filter: saturate(.35) brightness(.55); }
+  .t-blur  .circle { filter: saturate(.35) brightness(.55) blur(1.5px); }
+
+  /* ---- foreground: crystals + flairs ---- */
+  .row { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 4px; }
+  .gem { flex: none; clip-path: polygon(50% 0, 88% 22%, 88% 78%, 50% 100%, 12% 78%, 12% 22%);
+         background: linear-gradient(135deg, rgba(255,255,255,.55) 0 18%, transparent 18% 50%, rgba(0,0,0,.25) 50% 100%), var(--c);
+         display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 0 10px var(--c)); }
+  .active { width: 104px; height: 140px; } .s1 { width: 46px; height: 62px; opacity: .9; } .s2 { width: 30px; height: 40px; opacity: .7; }
+  .name { font: 700 11px/1.1 monospace; color: #fff; text-align: center; padding: 0 14px; text-shadow: 2px 2px 0 #000; }
+  .flair { position: absolute; font: 10px monospace; color: #f4ecd8; background: #1b1626; padding: 2px 6px; border: 2px solid #f4ecd8; white-space: nowrap; }
+  .pips { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); display: flex; gap: 6px; }
+  .pips i { width: 8px; height: 8px; background: #f4ecd8; opacity: .35; } .pips i.on { opacity: 1; }
+  .note { color: #f4ecd8; font: 12px/1.3 sans-serif; margin: 6px 12px 0; text-align: center; text-shadow: 1px 1px 0 #000; }
+</style>
+
+<h2>How should the circle step back once projects are summoned?</h2>
+<p class="subtitle">Same scene three ways: 5 summoned crystals and their flairs in front, the summoning circle and chosen skills behind. Only the backdrop treatment changes.</p>
+
+<div class="phones">
+  <div class="phone t-gray">
+    <h4>A · Grayscale</h4>
+    <div class="scene">
+      <div class="circle"><div class="sq a"></div><div class="sq b"></div><div class="ring"></div>
+        <div class="slot t">TS</div><div class="slot r">Re</div><div class="slot b">.N</div><div class="slot l">PG</div></div>
+      <div class="row"><div class="gem s2" style="--c:#7b5ea7"></div><div class="gem s1" style="--c:#116979"></div>
+        <div class="gem active" style="--c:#DE7119"><span class="name">Party Up</span></div>
+        <div class="gem s1" style="--c:#18B0B0"></div><div class="gem s2" style="--c:#ff8c00"></div></div>
+      <span class="flair" style="left:30px;top:40px">Docker</span><span class="flair" style="right:24px;top:62px">AWS</span>
+      <span class="flair" style="left:20px;bottom:56px">Auth0</span><span class="flair" style="right:30px;bottom:34px">Agile</span>
+      <div class="pips"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <p class="note">Color only lives in the foreground. Strongest separation, but the skill icons lose their brand colors.</p>
+  </div>
+
+  <div class="phone t-muted">
+    <h4>B · Desaturated + darker</h4>
+    <div class="scene">
+      <div class="circle"><div class="sq a"></div><div class="sq b"></div><div class="ring"></div>
+        <div class="slot t">TS</div><div class="slot r">Re</div><div class="slot b">.N</div><div class="slot l">PG</div></div>
+      <div class="row"><div class="gem s2" style="--c:#7b5ea7"></div><div class="gem s1" style="--c:#116979"></div>
+        <div class="gem active" style="--c:#DE7119"><span class="name">Party Up</span></div>
+        <div class="gem s1" style="--c:#18B0B0"></div><div class="gem s2" style="--c:#ff8c00"></div></div>
+      <span class="flair" style="left:30px;top:40px">Docker</span><span class="flair" style="right:24px;top:62px">AWS</span>
+      <span class="flair" style="left:20px;bottom:56px">Auth0</span><span class="flair" style="right:30px;bottom:34px">Agile</span>
+      <div class="pips"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <p class="note">Skills keep a hint of their color, so the stack still reads, while clearly sitting behind.</p>
+  </div>
+
+  <div class="phone t-blur">
+    <h4>C · Desaturated + darker + slight blur</h4>
+    <div class="scene">
+      <div class="circle"><div class="sq a"></div><div class="sq b"></div><div class="ring"></div>
+        <div class="slot t">TS</div><div class="slot r">Re</div><div class="slot b">.N</div><div class="slot l">PG</div></div>
+      <div class="row"><div class="gem s2" style="--c:#7b5ea7"></div><div class="gem s1" style="--c:#116979"></div>
+        <div class="gem active" style="--c:#DE7119"><span class="name">Party Up</span></div>
+        <div class="gem s1" style="--c:#18B0B0"></div><div class="gem s2" style="--c:#ff8c00"></div></div>
+      <span class="flair" style="left:30px;top:40px">Docker</span><span class="flair" style="right:24px;top:62px">AWS</span>
+      <span class="flair" style="left:20px;bottom:56px">Auth0</span><span class="flair" style="right:30px;bottom:34px">Agile</span>
+      <div class="pips"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <p class="note">Depth-of-field feel. Pixel art usually fights blur, so this may look smeared rather than retro.</p>
+  </div>
+</div>

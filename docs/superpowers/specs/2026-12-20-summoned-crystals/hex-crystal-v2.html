@@ -1,0 +1,96 @@
+<style>
+  @font-face { font-family: "iconfont"; src: url("/files/iconfont.woff2") format("woff2"); }
+  @import url("https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap");
+  .hn { font-family: "iconfont"; font-style: normal; line-height: 1; }
+  .hn-refresh::before { content: "\f308"; }
+  .hn-pin::before { content: "\f2db"; }
+
+  .sets { display: flex; flex-direction: column; gap: 22px; }
+  .set h3 { margin: 0 0 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; padding: 16px; border-radius: 12px;
+         background: repeating-linear-gradient(0deg, #5a3a22 0 22px, #4a2f1b 22px 24px); }
+  .crystal { position: relative; width: 150px; height: 173px; }   /* pointy-top regular hexagon: h = w × 1.1547 */
+  .crystal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .face { position: absolute; left: 22%; right: 22%;
+ top: 24%; bottom: 20%; display: flex; flex-direction: column;
+          align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--ink); }
+  .title { font: 10px/1.35 "Press Start 2P", monospace; }
+  .desc  { font: 16px/1 "VT323", monospace; }
+  .icons { position: absolute; left: 0; right: 0; bottom: 13%; display: flex; justify-content: center; gap: 14px; color: var(--ink); font-size: 14px; }
+  .meta { font: 11px monospace; color: #f4ecd8; text-align: center; margin-top: 4px; opacity: .85; }
+.back .face { left: 9%; right: 9%; top: 22%; bottom: 24%; }
+  .back .desc { font-size: 17px; }
+</style>
+
+<h2>Hexagon crystals, v2: front and back</h2>
+<p class="subtitle">Front: normal accent face, text colour picked by code. Back: a much darker face, edge lines at partial transparency, and the description allowed to run wide across the bevels. Text colour on the back is picked the same way.</p>
+
+<div class="sets">
+  <div class="set"><h3>Front</h3><div class="row" id="front"></div></div>
+  <div class="set"><h3>Back</h3><div class="row" id="back"></div></div>
+</div>
+
+<script>
+  const PROJECTS = [
+    { name: "PartyUp", accent: "#DE7119", desc: "Matchmaking for multiplayer gamers." },
+    { name: "Keepr", accent: "#18B0B0", desc: "Pinterest-style keeps and vaults." },
+    { name: "Saiyan Clicker", accent: "#116979", desc: "An idle clicker with a power-level climb." },
+    { name: "Puppy Love", accent: "#DEE3E2", desc: "Booking site for a dog boarding business." },
+    { name: "Vue Home", accent: "#ff8c00", desc: "My first portfolio homepage in Vue." },
+    { name: "Tower", accent: "#7b5ea7", desc: "Event ticketing with live capacity." },
+  ];
+
+  /* ---- colour helpers ---- */
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const toHex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  const mix = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
+  const lum = (h) => { const c = hex(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+                       return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const PARCHMENT = "#f4ecd8", INK = "#1b1626";
+  const textFor = (bg) => (contrast(bg, PARCHMENT) >= contrast(bg, INK) ? PARCHMENT : INK);
+
+  /* ---- geometry: pointy-top hexagon in a 100 × 115.47 box ---- */
+  const H = 115.47, cx = 50, cy = H / 2;
+  const hexPts = (r) => [90, 30, -30, -90, -150, 150].map((d) => [cx + r * Math.cos((d * Math.PI) / 180), cy - r * Math.sin((d * Math.PI) / 180)]);
+  const outer = hexPts(57.7), inner = hexPts(40);
+  const poly = (pts) => pts.map((p) => p.map((v) => v.toFixed(2)).join(",")).join(" ");
+
+  function svg(accent, faceMode) {
+    const face = faceMode === "back" ? mix(accent, "#000000", 0.72) : accent;
+    const lineOpacity = faceMode === "back" ? 0.35 : 1;
+    const edge = mix(accent, "#ffffff", 0.55);
+    // bevel shades: light from the top-left
+    const shades = [0.35, 0.15, -0.25, -0.45, -0.3, 0.05].map((t) => (t >= 0 ? mix(face, "#ffffff", t) : mix(face, "#000000", -t)));
+    const bevels = outer.map((p, i) => {
+      const j = (i + 1) % 6;
+      return `<polygon points="${poly([p, outer[j], inner[j], inner[i]])}" fill="${shades[i]}"/>`;
+    }).join("");
+    const spokes = outer.map((p, i) => `<line x1="${p[0]}" y1="${p[1]}" x2="${inner[i][0]}" y2="${inner[i][1]}"/>`).join("");
+    return { face, svg:
+      `<svg viewBox="0 0 100 ${H}" style="filter: drop-shadow(0 0 8px ${accent})">
+         ${bevels}
+         <polygon points="${poly(inner)}" fill="${face}"/>
+         <g stroke="${edge}" stroke-opacity="${lineOpacity}" stroke-width="1.6" fill="none" stroke-linejoin="miter">
+           <polygon points="${poly(outer)}"/><polygon points="${poly(inner)}"/>${spokes}
+         </g>
+       </svg>` };
+  }
+
+  function render(target, faceMode, side) {
+    document.getElementById(target).innerHTML = PROJECTS.map((p) => {
+      const { face, svg: s } = svg(p.accent, faceMode);
+      const ink = textFor(face);
+      const ratio = contrast(face, ink).toFixed(1);
+      const body = side === "back"
+        ? `<div class="face"><div class="desc">${p.desc}</div></div>
+           <div class="icons"><i class="hn hn-pin" title="View on map"></i><i class="hn hn-refresh" title="Flip back"></i></div>`
+        : `<div class="face"><div class="title">${p.name}</div></div>
+           <div class="icons"><i class="hn hn-refresh" title="Flip"></i></div>`;
+      return `<div><div class="crystal ${side}" style="--ink:${ink}">${s}${body}</div>
+              <div class="meta">${p.accent} · text ${ink === PARCHMENT ? "light" : "dark"} · ${ratio}:1</div></div>`;
+    }).join("");
+  }
+  render("front", "normal", "front");
+  render("back", "back", "back");
+</script>

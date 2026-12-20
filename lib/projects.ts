@@ -1,3 +1,5 @@
+import { COLORS } from "@/lib/mapTheme";
+
 /* ============================================================================
  * SKILL REGISTRY
  * ----------------------------------------------------------------------------
@@ -140,8 +142,8 @@ export type Project = {
   stack: ProjectStack;
   liveUrl?: string;
   githubUrl?: string;
-  /** Optional accent for cards / summoning-circle glow (carried from old site). */
-  accent?: string;
+  /** Drives the summoned crystal's colour; keep it saturated and unique per project. */
+  accent: string;
 };
 
 export const projects: Project[] = [
@@ -150,6 +152,7 @@ export const projects: Project[] = [
     id: "combat-sport-supply-rebuild",
     title: "Combat Sport Supply Rebuild",
     kind: "client",
+    accent: "#B83232",
     featured: true,
     description:
       "E-commerce rebuild for a combat-sports retailer on WordPress and WooCommerce.",
@@ -169,6 +172,7 @@ export const projects: Project[] = [
     id: "dfm-website-rebuild",
     title: "DFM Website Rebuild",
     kind: "client",
+    accent: "#2B66B5",
     featured: true,
     description:
       "Rebuild of the Idaho Division of Financial Management website on WordPress.",
@@ -189,6 +193,7 @@ export const projects: Project[] = [
     id: "itc-accessibility-remediation",
     title: "ITC Accessibility Remediation",
     kind: "client",
+    accent: "#2F9E6B",
     featured: true,
     description:
       "WCAG accessibility remediation for the Idaho State Tax Commission website.",
@@ -210,6 +215,7 @@ export const projects: Project[] = [
     id: "partyup",
     title: "PartyUp",
     kind: "personal",
+    accent: "#7E43C8",
     featured: true,
     description:
       "Full-stack SaaS matchmaking platform for multiplayer gaming built around structured character-based data models and API-driven UI.",
@@ -240,6 +246,7 @@ export const projects: Project[] = [
     id: "calorie-counter",
     title: "Calorie Counter",
     kind: "personal",
+    accent: "#7FB52E",
     featured: true, // note: map does NOT tag this Featured
     description: "Track calories, meals, and progress with persistent user data.",
     longDescription:
@@ -267,6 +274,7 @@ export const projects: Project[] = [
     id: "postit",
     title: "Postit",
     kind: "personal",
+    accent: "#18B0B0",
     description: "Full-stack web forum with posts, comments, and Google sign-in.",
     longDescription:
       "Postit is a full-stack forum built with Next.js, React, and TypeScript, backed by PostgreSQL. Users sign in with their Google account through NextAuth.js, then create posts and comment on others. It was my first project pairing React with a server-rendered framework and a relational database.",
@@ -283,12 +291,12 @@ export const projects: Project[] = [
     },
     liveUrl: "https://postit-4enw.vercel.app/",
     githubUrl: "https://github.com/KylePep/postit",
-    accent: "#18B0B0",
   },
   {
     id: "world-war-dragon",
     title: "World War Dragon",
     kind: "personal",
+    accent: "#E83F7C",
     featured: true, // note: map does NOT tag this Featured
     description:
       "Cooperative online game with shared progression and persistent state.",
@@ -319,6 +327,7 @@ export const projects: Project[] = [
     id: "tohero",
     title: "ToHero",
     kind: "personal",
+    accent: "#3FBF9F",
     description: "Browser game built with Phaser and Vue.",
     longDescription:
       // TODO: review — written from the map tags only. Add genre, core loop and what you learned.
@@ -337,6 +346,7 @@ export const projects: Project[] = [
     id: "codeworks-challenges",
     title: "CodeWorks Challenges",
     kind: "open-source",
+    accent: "#DE7119",
     featured: true, // note: map does not have this project yet
     description:
       "Open-source post-grad platform for the CodeWorks community, built by a four-person alumni team.",
@@ -358,7 +368,6 @@ export const projects: Project[] = [
     },
     githubUrl:
       "https://github.com/codeworksacademy/challenges.codeworksacademy.com",
-    accent: "#DE7119",
   },
 
   // ───────────── NEW: freelance / plugin (from map) ─────────────
@@ -366,6 +375,7 @@ export const projects: Project[] = [
     id: "4-bar-m-construction",
     title: "4 Bar M Construction",
     kind: "client",
+    accent: "#A0522D",
     description: "Freelance marketing website for a construction company.",
     longDescription:
       // TODO: review — written from the map tags only. Add client goals and results.
@@ -385,6 +395,7 @@ export const projects: Project[] = [
     id: "filter-forge",
     title: "Filter Forge",
     kind: "personal", // TODO: change to "open-source" or "client" if that fits better
+    accent: "#5B5BD6",
     description:
       "WordPress plugin for filtering WooCommerce products, with Elementor support.",
     longDescription:
@@ -404,6 +415,7 @@ export const projects: Project[] = [
     id: "keepr",
     title: "Keepr",
     kind: "personal",
+    accent: "#1E9BD7",
     description:
       "Social media app for organizing and sharing user-generated content.",
     longDescription:
@@ -423,12 +435,12 @@ export const projects: Project[] = [
       practice: ["rest"],
     },
     githubUrl: "https://github.com/KylePep/Keepr",
-    accent: "#18B0B0",
   },
   {
     id: "all-spice",
     title: "All-Spice",
     kind: "personal",
+    accent: "#C7A02A",
     description: "Recipe-sharing app for saving, discovering, and favoriting dishes.",
     longDescription:
       "All-Spice is a recipe-sharing web app where users save their own recipes, discover new dishes, and favorite the ones they love. It's built with a C# backend, a MySQL relational schema (recipes, ingredients, favorites), and a Vue frontend. The project sharpened my skills in designing user-friendly interfaces and modeling many-to-many relationships.",
@@ -443,12 +455,12 @@ export const projects: Project[] = [
       practice: ["rest"],
     },
     githubUrl: "https://github.com/KylePep/allSpice",
-    accent: "#18B0B0",
   },
   {
     id: "tower",
     title: "Tower",
     kind: "personal",
+    accent: "#9B2D5E",
     description: "Event management app for creating events and reserving tickets.",
     longDescription:
       "Tower is an event management web app where users create events, discover new ones, and reserve tickets. Building it taught me how to handle capacity limits, ticket reservations, and event cancellation states with a Vue + Express + MongoDB stack.",
@@ -463,12 +475,12 @@ export const projects: Project[] = [
       practice: ["rest"],
     },
     githubUrl: "https://github.com/KylePep/Tower",
-    accent: "#DE7119",
   },
   {
     id: "codefitness",
     title: "CodeFitness",
     kind: "team",
+    accent: "#E05A47",
     role: "Product Owner & Developer",
     description: "Gamified fitness app with custom routines and earnable points.",
     longDescription:
@@ -490,12 +502,12 @@ export const projects: Project[] = [
     },
     liveUrl: "https://codefitness-16iw.onrender.com/",
     githubUrl: "https://github.com/EwanStubblefield-Allen/CodeFitness",
-    accent: "#DE7119",
   },
   {
     id: "puppy-love-suites",
-    title: "PuppyLoveSuites",
+    title: "PuppyLove Suites",
     kind: "client",
+    accent: "#F08FC0",
     description: "Client website for a pet-boarding business, built with SEO in mind.",
     longDescription:
       "A production website built for a client that has driven real traffic to their business. Search visibility was the client's top priority, so this project was a deep dive into SEO: semantic markup, metadata, page performance, and responsive layouts.",
@@ -510,12 +522,12 @@ export const projects: Project[] = [
     },
     liveUrl: "https://puppylovesuites.com",
     githubUrl: "https://github.com/KylePep/vue-PuppyLoveSuites", // + from map
-    accent: "#DEE3E2",
   },
   {
     id: "glx-trvl",
     title: "glx-trvl",
     kind: "personal",
+    accent: "#4A2FBF",
     description: "Recreation of a futuristic galaxy-travel agency site in React.",
     longDescription:
       "A front-end reproduction of a futuristic galaxy travel agency website, built with React, TypeScript, and Tailwind. It was an exercise in translating a design into reusable, typed components and responsive layouts.",
@@ -528,12 +540,12 @@ export const projects: Project[] = [
       practice: ["responsive"],
     },
     githubUrl: "https://github.com/KylePep/glx-trvl",
-    accent: "#18B0B0",
   },
   {
     id: "saiyan-clicker",
     title: "Saiyan Clicker",
     kind: "personal",
+    accent: "#116979",
     description: "Dragon Ball–themed clicker game in raw HTML, CSS, and JavaScript.",
     longDescription:
       "A clicker game where you fight your way through enemies from Dragon Ball Z, with an upgrade shop and unlockable characters. Built with raw HTML, CSS, and JavaScript — no frameworks or libraries — it was a great exercise in DOM manipulation, game-state management, and layout fundamentals.",
@@ -550,12 +562,12 @@ export const projects: Project[] = [
     },
     liveUrl: "https://kylepep.github.io/saiyanClicker/",
     githubUrl: "https://github.com/KylePep/saiyanClicker",
-    accent: "#116979",
   },
   {
     id: "vue-homepage",
     title: "Portfolio v1 & v2",
     kind: "personal",
+    accent: "#ff8c00",
     description: "My earlier portfolio sites: a Three.js 3D version and its Vue rebuild.",
     longDescription:
       "My first portfolio used Three.js to build an interactive 3D landing page. Over the following months I rebuilt it as a cleaner, more maintainable Vue + Bootstrap site with a centralized reactive data store and filterable project tags. Comparing the two shows how my approach to structure and scalability evolved.",
@@ -573,7 +585,6 @@ export const projects: Project[] = [
     },
     liveUrl: "https://home.kylepep.dev",
     githubUrl: "https://github.com/KylePep/vue-HomePage",
-    accent: "#ff8c00",
   },
 ];
 
@@ -616,6 +627,30 @@ export function getProjectFlair(project: Project): SkillId[] {
     .filter((id) => !recipe.has(id));
   return [...new Set(flair)];
 }
+
+export type FlairEntry = { id: SkillId; layer: Exclude<StackLayer, CoreLayer> };
+
+/** Same skills and order as getProjectFlair, each with the first non-core layer it appears in. */
+export function getProjectFlairEntries(project: Project): FlairEntry[] {
+  const layerOf = new Map<SkillId, FlairEntry["layer"]>();
+  for (const layer of Object.keys(project.stack) as StackLayer[]) {
+    if (isCoreLayer(layer)) continue;
+    for (const id of project.stack[layer] ?? []) {
+      if (!layerOf.has(id)) layerOf.set(id, layer);
+    }
+  }
+  return getProjectFlair(project).map((id) => ({ id, layer: layerOf.get(id)! }));
+}
+
+export const FLAIR_LAYER_COLORS: Record<Exclude<StackLayer, CoreLayer>, string> = {
+  styling: COLORS.wilds,
+  cms: COLORS.road,
+  orm: COLORS.river,
+  auth: COLORS.start,
+  devops: COLORS.workshop,
+  integration: COLORS.market,
+  practice: COLORS.citadel,
+};
 
 export type PaletteGroup = { layer: StackLayer; label: string; skills: SkillId[] };
 

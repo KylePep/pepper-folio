@@ -669,3 +669,127 @@ h3 {
   }
 
 }
+
+/* Summoned crystal flip */
+.crystal-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.crystal-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.crystal-face {
+  backface-visibility: hidden;
+}
+
+.crystal-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-flip {
+    transition: none;
+  }
+}
+
+/* Summoned crystal row */
+.crystal-slide {
+  transition: transform 0.4s ease;
+}
+
+.crystal-summon {
+  animation: crystal-summon 450ms ease-out;
+}
+
+@keyframes crystal-summon {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-slide {
+    transition: none;
+  }
+
+  .crystal-summon {
+    animation: none;
+  }
+}
+
+/* Dimmed summoning circle behind the crystals */
+.crystal-backdrop {
+  filter: saturate(0.35) brightness(0.55);
+  transition: filter 300ms ease;
+}
+
+/* Flair tags orbiting the active crystal on an oval */
+.flair-orbit {
+  offset-path: ellipse(
+    min(46cqw, 200px)
+      max(calc(min(46cqw, 200px) * 0.62), calc(min(23.09cqw, 127px) + 28px)) at 50% 50%
+  );
+  offset-rotate: 0deg;
+  offset-distance: var(--start, 0%);
+  animation: flair-orbit linear infinite;
+}
+
+@keyframes flair-orbit {
+  from {
+    offset-distance: var(--start, 0%);
+  }
+  to {
+    offset-distance: calc(var(--start, 0%) + 100%);
+  }
+}
+
+.flair-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  font-family: var(--font-pixel-sans);
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: var(--color-parchment);
+  background: var(--color-plum);
+  border: 2px solid var(--color-parchment);
+  /* stepped pixel corners */
+  clip-path: polygon(
+    0 2px, 2px 2px, 2px 0,
+    calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%,
+    2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px)
+  );
+}
+
+.flair-pull-in {
+  animation: pull-in 700ms ease-out both;
+}
+
+/* Pause button: the orbit holds still where it is */
+.flair-paused .flair-orbit,
+.flair-paused .flair-pull-in {
+  animation-play-state: paused;
+}
+
+.flair-shard {
+  flex: none;
+  width: 0.6rem;
+  height: 0.8rem;
+  background: var(--shard);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flair-orbit,
+  .flair-pull-in {
+    animation: none;
+  }
+}
