@@ -51,6 +51,21 @@ export const WINDOW: {
 };
 
 /* ------------------------------------------------------------------
+   TORCHES — wall torches. x/y = top-left of the 48×96 sprite, in the same
+   surface coordinates as HOBBIES below. Each one lights the room around it.
+------------------------------------------------------------------- */
+export const TORCHES: {
+  surface: "back" | "left" | "right";
+  x: number;
+  y: number;
+}[] = [
+    { surface: "back", x: 150, y: 150 },
+    { surface: "back", x: 702, y: 150 },
+    { surface: "left", x: 356, y: 110 },
+    { surface: "right", x: 400, y: 110 },
+  ];
+
+/* ------------------------------------------------------------------
    HOBBIES — one entry per clickable object in the room.
 
    surface:
