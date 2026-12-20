@@ -6,6 +6,7 @@ import FlairBook from "./FlairBook";
 import SummoningCircle from "./SummoningCircle";
 import { useSkillCircle } from "./useSkillCircle";
 import TitleScreen from "@/components/TitleScreen";
+import Collectible from "@/components/collectibles/Collectible";
 
 export default function SkillsPage() {
   const circle = useSkillCircle();
@@ -51,6 +52,7 @@ export default function SkillsPage() {
               onCycle={circle.cycle}
             />
 
+            <Collectible id="leather" className="absolute bottom-0 left-0" />
             {/* in normal flow (not absolute) so it never collides with orbiting chips; invisible keeps layout stable */}
             <button
               onClick={circle.reset}

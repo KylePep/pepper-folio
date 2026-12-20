@@ -397,7 +397,7 @@ function buildDesk(
 
 export type Dungeon = ReturnType<typeof createDungeon>;
 
-export function createDungeon(canvas: HTMLCanvasElement) {
+export function createDungeon(canvas: HTMLCanvasElement, HOBBIES: Hobby[]) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: false,

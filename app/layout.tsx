@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/siteHeader";
 import ScreenShake from "@/components/ScreenShake";
 import Navbar from "@/components/Navbar";
 import "@hackernoon/pixel-icon-library/fonts/iconfont.css";
+import { CollectiblesProvider } from "@/components/collectibles/CollectiblesContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,16 +40,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${pixelSans.variable} ${pixelMono.variable} h-full antialiased`}
     >
       <body className="h-dvh flex flex-col overflow-hidden" >
-        <SiteHeader />
-        <Navbar />
+        <CollectiblesProvider>
+          <SiteHeader />
+          <Navbar />
 
-        <ScreenShake>
-          <main className="flex-1 overflow-hidden min-h-0">{children}</main>
-        </ScreenShake>
+          <ScreenShake>
+            <main className="flex-1 overflow-hidden min-h-0">{children}</main>
+          </ScreenShake>
 
-        <footer className="hidden w-full max-w-3xl mx-auto ">
-          <p>Copy right sub bro</p>
-        </footer>
+          <footer className="hidden w-full max-w-3xl mx-auto ">
+            <p>Copy right sub bro</p>
+          </footer>
+        </CollectiblesProvider>
       </body>
     </html>
   );
