@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { contrastRatio, crystalPalette } from "@/lib/color";
-import { getProjectFlair, getProjectFlairEntries, projects } from "@/lib/projects";
+import { SKILLS, getProjectFlair, getProjectFlairEntries, getProjectSkills, getProjectsUsingSkill, projects } from "@/lib/projects";
 
 function hslSaturation(hex: string): number {
   const n = parseInt(hex.replace("#", ""), 16);
@@ -34,5 +34,22 @@ describe("flair entries", () => {
     expect(e).toContainEqual({ id: "jwt", layer: "auth" });
     expect(e).toContainEqual({ id: "anthropic", layer: "integration" });
     expect(e.map((x) => x.id)).toEqual(getProjectFlair(partyup));
+  });
+});
+
+describe("skill descriptions", () => {
+  test("every skill has a one-line description", () => {
+    for (const s of Object.values(SKILLS)) {
+      expect(s.description.trim().length).toBeGreaterThan(0);
+      expect(s.description.length).toBeLessThanOrEqual(70);
+    }
+  });
+  test("getProjectsUsingSkill finds a skill in any layer", () => {
+    const react = getProjectsUsingSkill("react");
+    expect(react.length).toBeGreaterThan(0);
+    expect(react.every((p) => getProjectSkills(p).has("react"))).toBe(true);
+    expect(getProjectsUsingSkill("javascript")).toHaveLength(
+      projects.filter((p) => getProjectSkills(p).has("javascript")).length,
+    );
   });
 });
