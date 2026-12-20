@@ -34,7 +34,7 @@ export default function SkillsPage() {
       ]}
       startLabel="Begin the Ritual"
     >
-      <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 -z-10">
+      <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 ">
         <div className="relative z-10 grid grid-cols-1 grid-rows-2 h-5/6 w-full md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
           {/* ── summoning circle ── */}
           <section className="relative flex flex-col items-center justify-center gap-2 py-6 md:py-0">
