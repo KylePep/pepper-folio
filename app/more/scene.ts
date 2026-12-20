@@ -5,6 +5,7 @@ import {
   HOBBIES,
   TORCHES,
   WINDOW,
+  PROPS,
   type ArtKey,
   type Hobby,
   type Placement,
@@ -156,7 +157,10 @@ function placeSprite(spot: Placement, w: number, h: number, lift: number) {
     spot.y,
     w,
     h,
-    camera ? Math.max(lift, w / 2 + 2) : lift,
+    // (with thickness, far enough that the body can swing too)
+    camera
+      ? Math.max(lift, Math.hypot(w / 2, (spot.thickness ?? 0) / 2) + 2)
+      : lift,
   );
   return {
     pos: s.pos,
@@ -463,6 +467,18 @@ export function createDungeon(canvas: HTMLCanvasElement) {
       c: [0.08, 0.09, 0.2],
     });
   }
+  // props that glow: light from their centre, a little out into the room and low,
+  // where a fire would be
+  for (const p of PROPS) {
+    if (!p.light) continue;
+    const at = placeSprite(p, p.w, p.h, 40).pos;
+    if (!(p.surface === "floor" && p.facing === "flat")) at.y -= p.h * 0.15;
+    lights.push({
+      p: at,
+      r: p.light.radius,
+      c: p.light.color ?? [1.25, 0.66, 0.26],
+    });
+  }
 
   /* ---------- room ---------- */
   const mat = (map: THREE.Texture) =>
@@ -596,6 +612,54 @@ export function createDungeon(canvas: HTMLCanvasElement) {
     scene.add(shadow);
   };
 
+  /* ---------- building a sprite (torch, prop or object) ----------
+     The image is a plane. With `thickness`, black copies of the same image are
+     stacked behind it (one instanced draw), so its outline gets a solid body. */
+  const makeSprite = (
+    spot: Placement,
+    w: number,
+    h: number,
+    map: THREE.Texture,
+    lift: number,
+  ) => {
+    const t = Math.max(0, spot.thickness ?? 0);
+    const p = placeSprite(spot, w, h, lift);
+    const obj = new THREE.Group();
+    const geo = new THREE.PlaneGeometry(w, h);
+    const front = new THREE.Mesh(
+      geo,
+      new THREE.MeshBasicMaterial({ map, alphaTest: 0.5 }),
+    );
+    // a turning sprite keeps its body centred on where it stands
+    const zFront = p.camera ? t / 2 : 0;
+    front.position.z = zFront;
+    obj.add(front);
+    if (t > 0) {
+      const n = Math.min(48, Math.ceil(t / 1.5)); // a layer every ~1.5px reads as solid at this resolution
+      const step = t / n;
+      const body = new THREE.InstancedMesh(
+        geo,
+        new THREE.MeshBasicMaterial({ map, alphaTest: 0.5, color: 0x000000 }),
+        n,
+      );
+      const m4 = new THREE.Matrix4();
+      for (let i = 0; i < n; i++)
+        body.setMatrixAt(i, m4.makeTranslation(0, 0, zFront - (i + 1) * step));
+      obj.add(body);
+    }
+    obj.position.copy(p.pos);
+    obj.quaternion.copy(p.quat);
+    // a flat thing grows out from its surface, so its back still touches it
+    if (!p.camera && t > 0)
+      obj.position.addScaledVector(
+        new THREE.Vector3(0, 0, 1).applyQuaternion(p.quat),
+        t,
+      );
+    if (p.camera) billboards.push(obj);
+    scene.add(obj);
+    return { obj, front, p };
+  };
+
   /* ---------- torches ---------- */
   const torchMeshes = TORCHES.map((t, i) => {
     // each torch gets its own texture so they can flicker out of step
@@ -605,22 +669,46 @@ export function createDungeon(canvas: HTMLCanvasElement) {
     map.minFilter = THREE.NearestFilter;
     map.repeat.set(0.5, 1);
     map.offset.x = (i % 2) * 0.5;
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(48, 96),
-      new THREE.MeshBasicMaterial({ map, alphaTest: 0.5 }),
+    const { front, p } = makeSprite(t, 48, 96, map, 1);
+    if (p.standing && t.surface === "floor") addShadow(t.x, t.z, 48);
+    return front;
+  });
+
+  /* ---------- sprite sheets ----------
+     Animated sprites get their own copy of the texture so each can step frames. */
+  const animated: {
+    map: THREE.Texture;
+    frames: number;
+    fps: number;
+    frame: number;
+  }[] = [];
+  const spriteMap = (art: ArtKey, frames?: number, fps?: number) => {
+    if (!frames || frames <= 1) return textures[art];
+    const map = loader.load(ART[art] ?? placeholders[art], requestRender);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.magFilter = THREE.NearestFilter;
+    map.minFilter = THREE.NearestFilter;
+    map.repeat.set(1 / frames, 1);
+    animated.push({ map, frames, fps: fps ?? 6, frame: 0 });
+    return map;
+  };
+
+  /* ---------- props (scenery, not clickable) ---------- */
+  PROPS.forEach((pr, i) => {
+    // stagger lift a little so props on the same spot don't fight for depth
+    const { obj, front, p } = makeSprite(
+      pr,
+      pr.w,
+      pr.h,
+      spriteMap(pr.art, pr.frames, pr.fps),
+      (pr.surface === "floor" ? 2 : 1) + i * 0.01,
     );
-    const p = placeSprite(t, 48, 96, 1);
-    m.position.copy(p.pos);
-    m.quaternion.copy(p.quat);
-    if (p.camera) billboards.push(m);
-    if (p.standing)
-      addShadow(
-        t.surface === "floor" ? t.x : 0,
-        t.surface === "floor" ? t.z : 0,
-        48,
+    if (p.standing && pr.surface === "floor") addShadow(pr.x, pr.z, pr.w);
+    // a glowing prop is its own light source, so it isn't darkened by the room
+    if (!pr.light)
+      (front.material as THREE.MeshBasicMaterial).color.setRGB(
+        ...lightAt(obj.position, "object", lights),
       );
-    scene.add(m);
-    return m;
   });
 
   /* ---------- hobby objects ---------- */
@@ -629,38 +717,20 @@ export function createDungeon(canvas: HTMLCanvasElement) {
     mesh: THREE.Mesh;
     base: THREE.Color;
   };
-  // sprite-sheet objects: each gets its own copy of the texture so it can step frames
-  const animated: {
-    map: THREE.Texture;
-    frames: number;
-    fps: number;
-    frame: number;
-  }[] = [];
   const pickables: Pickable[] = HOBBIES.map((h) => {
-    let map = textures[h.art];
-    if (h.frames && h.frames > 1) {
-      map = loader.load(ART[h.art] ?? placeholders[h.art], requestRender);
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.magFilter = THREE.NearestFilter;
-      map.minFilter = THREE.NearestFilter;
-      map.repeat.set(1 / h.frames, 1);
-      animated.push({ map, frames: h.frames, fps: h.fps ?? 6, frame: 0 });
-    }
-    const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(h.w, h.h),
-      new THREE.MeshBasicMaterial({ map, alphaTest: 0.5 }),
-    );
     // flat floor objects sit a hair above shadows so they don't flicker into them
-    const p = placeSprite(h, h.w, h.h, h.surface === "floor" ? 2 : 1.5);
-    mesh.position.copy(p.pos);
-    mesh.quaternion.copy(p.quat);
-    if (p.camera) billboards.push(mesh);
+    const { obj, front, p } = makeSprite(
+      h,
+      h.w,
+      h.h,
+      spriteMap(h.art, h.frames, h.fps),
+      h.surface === "floor" ? 2 : 1.5,
+    );
     if (p.standing && h.surface === "floor") addShadow(h.x, h.z, h.w);
-    const base = new THREE.Color(...lightAt(mesh.position, "object", lights));
-    (mesh.material as THREE.MeshBasicMaterial).color.copy(base);
-    mesh.userData.id = h.id;
-    scene.add(mesh);
-    return { hobby: h, mesh, base };
+    const base = new THREE.Color(...lightAt(obj.position, "object", lights));
+    (front.material as THREE.MeshBasicMaterial).color.copy(base);
+    front.userData.id = h.id;
+    return { hobby: h, mesh: front, base };
   });
 
   /* ---------- camera ---------- */

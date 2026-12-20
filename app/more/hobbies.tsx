@@ -23,12 +23,14 @@ export const ART = {
   torch: null,
   window: null,
   sky: null,
-  scroll: null,
+  scroll: "/more/DragonBallSpritePoster.png",
   rack: null,
-  bench: null,
+  bench: "/more/LeatherCraft.png",
   desk: null,
   resume: null,
   dog: "/more/SleepingSatch-sheet.png",
+  fireplace: "/more/FirePlace-sheet.png",
+  rug: "/more/Rug.png",
 } satisfies Record<string, string | null>;
 
 export type ArtKey = keyof typeof ART;
@@ -107,6 +109,12 @@ export const DESK: {
                 pots, statues. On a wall it stands out a little so it can turn
                 without clipping into the stones; on the floor it stands up on
                 its bottom edge and gets a soft shadow.
+
+   thickness (optional, any of the above): gives the flat image a solid black
+     body behind it, in the shape of its outline, like a thick cardboard
+     cutout. In room pixels; try 8–24. A 'flat' thing grows out from its
+     surface (the image moves out, the black fills back to the wall); a
+     'camera' thing gets it behind the image, centred on where it stands.
 ------------------------------------------------------------------- */
 export type Facing = "flat" | "camera";
 export type Placement =
@@ -115,8 +123,15 @@ export type Placement =
     x: number;
     y: number;
     facing: Facing;
+    thickness?: number;
   }
-  | { surface: "floor"; x: number; z: number; facing: Facing };
+  | {
+    surface: "floor";
+    x: number;
+    z: number;
+    facing: Facing;
+    thickness?: number;
+  };
 
 /* ------------------------------------------------------------------
    TORCHES — each is a 48×96 sprite that lights the room around it.
@@ -132,8 +147,62 @@ export const TORCHES: Placement[] = [
 ];
 
 /* ------------------------------------------------------------------
+   PROPS — scenery you can't click: fireplaces, crates, banners, plants…
+   Placement works exactly like HOBBIES (see PLACEMENT above);
+   w/h is the size of ONE frame in room pixels (your PNG × 4 matches the room).
+
+   Optional:
+     frames / fps — animate from a sprite sheet (frames side by side, left to right)
+     light        — the prop glows and lights the room around it
+                    radius: how far the light reaches (a torch is 470)
+                    color:  [r, g, b], roughly 0–1.5 each (default: warm firelight)
+                    A lit prop is drawn at full brightness, like a flame.
+
+   To stand something on the floor against a wall, set y = 480 - h.
+------------------------------------------------------------------- */
+export type Prop = Placement & {
+  art: ArtKey;
+  w: number;
+  h: number;
+  frames?: number;
+  fps?: number;
+  light?: { radius: number; color?: [number, number, number] };
+};
+
+export const PROPS: Prop[] = [
+  {
+    art: "fireplace",
+    surface: "left", // front half of the left wall, near the camera
+    facing: "flat",
+    thickness: 56,
+    x: -300,
+    y: 480 - 440, // sits on the floor
+    w: 256,
+    h: 440,
+    frames: 2, // ← set to the number of frames in FirePlace-sheet.png
+    fps: 4,
+    light: { radius: 620, color: [1.5, 0.75, 0.28] },
+  },
+  {
+    art: "rug",
+    surface: "floor",
+    facing: "flat",
+    thickness: 2,
+    x: 0,
+    z: 0,
+    w: 720,
+    h: 420,
+  },
+];
+
+/* ------------------------------------------------------------------
    HOBBIES — one entry per clickable object in the room.
-   Placement works as above; w/h is the image's size in room pixels.
+   Placement works as above; w/h is the size of ONE frame in room pixels.
+
+   Animation (optional): GIFs don't animate in 3D, so use a sprite sheet —
+   all frames side by side in one PNG, left to right, same size each.
+     frames: how many frames are in the strip
+     fps:    frames per second (default 6)
    yaw / pitch: where the camera turns (degrees) when this one is opened.
 ------------------------------------------------------------------- */
 export type Hobby = Placement & {
@@ -144,6 +213,8 @@ export type Hobby = Placement & {
   h: number;
   yaw: number;
   pitch: number;
+  frames?: number;
+  fps?: number;
   content: ReactNode;
 };
 
@@ -180,10 +251,11 @@ export const HOBBIES: Hobby[] = [
     art: "scroll",
     surface: "right",
     facing: "flat",
+    thickness: 14,
     x: 250,
     y: 64,
-    w: 192,
-    h: 256,
+    w: 256,
+    h: 190,
     yaw: 20,
     pitch: 2,
     content: (
@@ -201,6 +273,7 @@ export const HOBBIES: Hobby[] = [
     art: "rack",
     surface: "left",
     facing: "flat",
+    thickness: 14,
     x: 50,
     y: 110,
     w: 256,
@@ -222,6 +295,7 @@ export const HOBBIES: Hobby[] = [
     art: "bench",
     surface: "desk",
     facing: "flat",
+    thickness: 8,
     x: 0,
     y: 12,
     w: 104,
@@ -242,12 +316,16 @@ export const HOBBIES: Hobby[] = [
     label: "Satchel",
     art: "dog",
     surface: "floor",
-    facing: "camera",   // stands on the floor and always faces you
-    x: -200, z: -220,      // in front of the window, between the desk and the bench
-    w: 320, h: 160,      // your PNG's size × 4 (this is for a 32×16 sprite)
-    yaw: -5, pitch: -10,
+    facing: "camera", // stands on the floor and always faces you
+    thickness: 14,
+    x: -200,
+    z: -220, // in front of the window, between the desk and the bench
+    w: 320,
+    h: 160, // your PNG's size × 4 (this is for a 32×16 sprite)
+    yaw: -5,
+    pitch: -10,
     frames: 2,
-    fps: 1,
+    fps: 0.5,
     content: <p>This is Satch. Usually asleep.</p>,
   },
 ];
