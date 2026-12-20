@@ -125,7 +125,7 @@ The pin and the flip icon must be separate controls with clear space between the
 - Every project in `lib/projects.ts` gets an `accent`, and the type makes it **required** so new projects can't ship without one.
 - Accents should be distinct (today `#18B0B0` is used four times and `#DE7119` three times).
 - Puppy Love's near-white `#DEE3E2` gets a real colour.
-- Tower's purple `#7b5ea7` is brightened slightly (its front text only reaches 4.5:1).
+- Only 10 of 19 projects have an accent today, and Tower is `#DE7119` (the purple Tower in the mockups was a placeholder). Every accent must give text of at least 4.5:1 on its front face; a mid-tone purple like `#7b5ea7` only just reaches it.
 
 ## Left to the builder
 
