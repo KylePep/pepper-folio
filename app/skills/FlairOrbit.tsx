@@ -22,8 +22,8 @@ export default function FlairOrbit({ project }: { project: Project }) {
         >
           <span
             data-testid="flair-tag"
-            className="flair-tag"
-            style={{ "--shard": FLAIR_LAYER_COLORS[layer as keyof typeof FLAIR_LAYER_COLORS], animation: `pull-in 700ms ease-out ${i * 90}ms both` } as React.CSSProperties}
+            className="flair-tag flair-pull-in"
+            style={{ "--shard": FLAIR_LAYER_COLORS[layer], animationDelay: `${i * 90}ms` } as React.CSSProperties}
           >
             <span className="flair-shard" aria-hidden />
             {SKILLS[id].label}

@@ -766,6 +766,10 @@ h3 {
   );
 }
 
+.flair-pull-in {
+  animation: pull-in 700ms ease-out both;
+}
+
 .flair-shard {
   flex: none;
   width: 0.6rem;
@@ -775,7 +779,8 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flair-orbit {
+  .flair-orbit,
+  .flair-pull-in {
     animation: none;
   }
 }

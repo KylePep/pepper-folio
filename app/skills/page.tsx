@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import CoreSkillsBook from "./CoreSkillsBook";
 import FlairBook from "./FlairBook";
 import CrystalRow from "./crystals/CrystalRow";
@@ -13,6 +13,14 @@ import Collectible from "@/components/collectibles/Collectible";
 export default function SkillsPage() {
   const circle = useSkillCircle();
   const [displayBook, setDisplayBook] = useState("core");
+
+  const coreBookRef = useRef<HTMLElement>(null);
+
+  // The ✕ unmounts itself on reset; park focus on the core book's first tab.
+  const handleReset = () => {
+    coreBookRef.current?.querySelector<HTMLElement>('[role="tab"]')?.focus();
+    circle.reset();
+  };
 
   const handleToggleBook = () => {
     setDisplayBook((prev) => (prev === "core" ? "flair" : "core"));
@@ -34,6 +42,8 @@ export default function SkillsPage() {
       controls={[
         { keys: ["Click"], action: "Place a skill" },
         { keys: ["Click"], action: "Focus a ring" },
+        { keys: ["Swipe", "← →"], action: "Move between crystals" },
+        { keys: ["Tap"], action: "Flip a crystal" },
       ]}
       startLabel="Begin the Ritual"
     >
@@ -50,7 +60,7 @@ export default function SkillsPage() {
               onPlace={circle.place}
               onClearSlot={circle.clearSlot}
               onFocusLayer={circle.focusLayer}
-              onReset={circle.reset}
+              onReset={handleReset}
             />
 
             {/* crystals and flairs, centred over the circle; only the crystals take taps */}
@@ -78,7 +88,7 @@ export default function SkillsPage() {
 
           <div className="flex flex-col items-end">
             {/* ── core skill palette ── */}
-            <section className={`${displayBook === "core" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
+            <section ref={coreBookRef} className={`${displayBook === "core" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
               <CoreSkillsBook
                 slots={circle.slots}
                 openLayers={circle.openLayers}

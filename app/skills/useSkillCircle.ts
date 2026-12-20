@@ -30,15 +30,23 @@ export function useSkillCircle() {
   // falling back to the first layer that can still be filled.
   const focusedLayer = currentLayer ?? openLayers.find((l) => !slots[l]) ?? null;
 
+  // Keep activeId in sync with what is shown, so a project that leaves the
+  // summoned set can't silently become active again when it returns.
+  function dropStaleActive(nextSlots: CircleSlots) {
+    if (!getSummonedProjects(nextSlots).some((p) => p.id === activeId)) setActiveId(null);
+  }
+
   function place(layer: CoreLayer, id: SkillId) {
     if (slots[layer] || !getValidOptions(slots, layer).has(id)) return;
     const next = { ...slots, [layer]: id };
     setSlots(next);
+    dropStaleActive(next);
     // turn the book to the next layer that still needs filling
     setCurrentLayer(getOpenLayers(next).find((l) => !next[l]) ?? null);
   }
 
   function clearSlot(layer: CoreLayer) {
+    dropStaleActive({ ...slots, [layer]: undefined });
     setSlots((prev) => ({ ...prev, [layer]: undefined }));
     setCurrentLayer(layer);
   }

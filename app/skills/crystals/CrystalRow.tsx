@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Project } from "@/lib/projects";
 import Crystal from "./Crystal";
 import { getRowSlots } from "./rowLayout";
@@ -25,12 +25,62 @@ export default function CrystalRow({ projects, activeIndex, onSelect, onStep }: 
     setFlippedId(null);
   }
 
-  const { consumeSwipe, ...swipe } = useSwipe(onStep);
+  const rowRef = useRef<HTMLDivElement>(null);
+  // Set by handlers while focus is inside the row, so the layout effect below can
+  // put focus back after the focused element unmounts or goes inert.
+  const refocus = useRef<{ kind: "active" } | { kind: "flip"; id: string } | null>(null);
+  const lastActiveId = useRef(activeId);
+
+  function focusInRow() {
+    return !!rowRef.current?.contains(document.activeElement);
+  }
+
+  function stepFocused(delta: 1 | -1) {
+    if (focusInRow()) refocus.current = { kind: "active" };
+    onStep(delta);
+  }
+
+  function selectFocused(index: number) {
+    if (focusInRow()) refocus.current = { kind: "active" };
+    onSelect(index);
+  }
+
+  function flip(id: string) {
+    if (focusInRow()) refocus.current = { kind: "flip", id };
+    setFlippedId((cur) => (cur === id ? null : id));
+  }
+
+  useLayoutEffect(() => {
+    const pending = refocus.current;
+    refocus.current = null;
+    const changed = lastActiveId.current !== activeId;
+    lastActiveId.current = activeId;
+    const row = rowRef.current;
+    if (!pending || !row) return;
+    // Only restore when focus was dropped (or is still in the row), never steal it.
+    const now = document.activeElement;
+    if (now && now !== document.body && !row.contains(now)) return;
+
+    let label: string | null = null;
+    if (pending.kind === "active" && changed) {
+      const title = projects[activeIndex]?.title;
+      if (title) label = `${title}: show description`;
+    } else if (pending.kind === "flip") {
+      const p = projects.find((x) => x.id === pending.id);
+      if (p) label = flippedId === p.id ? `Show ${p.title} name` : `${p.title}: show description`;
+    }
+    if (!label) return;
+    Array.from(row.querySelectorAll("button"))
+      .find((b) => b.getAttribute("aria-label") === label)
+      ?.focus();
+  });
+
+  const { consumeSwipe, ...swipe } = useSwipe(stepFocused);
   const slots = getRowSlots(projects.length, activeIndex);
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key === "ArrowLeft") onStep(-1);
-    else if (e.key === "ArrowRight") onStep(1);
+    if (e.key === "ArrowLeft") stepFocused(-1);
+    else if (e.key === "ArrowRight") stepFocused(1);
   }
 
   function onClickCapture(e: MouseEvent) {
@@ -42,6 +92,7 @@ export default function CrystalRow({ projects, activeIndex, onSelect, onStep }: 
 
   return (
     <div
+      ref={rowRef}
       data-testid="crystal-row"
       onKeyDown={onKeyDown}
       onClickCapture={onClickCapture}
@@ -74,8 +125,8 @@ export default function CrystalRow({ projects, activeIndex, onSelect, onStep }: 
                 flipped={flippedId === project.id && active}
                 position={slot.index}
                 count={projects.length}
-                onFlip={() => setFlippedId((id) => (id === project.id ? null : project.id))}
-                onActivate={() => onSelect(slot.index)}
+                onFlip={() => flip(project.id)}
+                onActivate={() => selectFocused(slot.index)}
               />
             </div>
           );

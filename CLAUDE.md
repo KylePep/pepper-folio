@@ -14,7 +14,8 @@ This is Next.js 16.5 / React 19.3. APIs and conventions differ from older Next.j
 - `npm run build`: production build (also type-checks)
 - `npm run lint`: ESLint (flat config, `eslint-config-next` core-web-vitals + typescript)
 
-There is no test suite.
+- `npm test`: Vitest (`vitest run`)
+- `npx vitest run <file>`: run a single test file
 
 ## Architecture
 

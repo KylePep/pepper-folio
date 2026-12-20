@@ -31,6 +31,10 @@ export function useSwipe(onSwipe: (delta: 1 | -1) => void) {
       const dy = e.clientY - s.y;
       if (Math.abs(dx) >= SWIPE_DISTANCE && Math.abs(dx) > Math.abs(dy)) {
         justSwiped.current = true;
+        // Only the synthetic click right after this pointerup should be swallowed.
+        setTimeout(() => {
+          justSwiped.current = false;
+        }, 0);
         onSwipe(dx < 0 ? 1 : -1);
       }
     },

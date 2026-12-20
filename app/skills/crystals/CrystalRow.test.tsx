@@ -95,3 +95,75 @@ test("flip resets when the active project changes", async () => {
   rerender(<CrystalRow projects={[a, b, c]} activeIndex={1} onSelect={sel} onStep={step} />);
   expect(screen.getByRole("button", { name: `${b.title}: show description` })).toBeTruthy();
 });
+
+function Row({ index }: { index: number }) {
+  return <CrystalRow projects={[a, b, c]} activeIndex={index} onSelect={() => {}} onStep={() => {}} />;
+}
+
+const rowEl = () => screen.getByTestId("crystal-row");
+
+test("focus stays in the row when the active crystal changes by keyboard", () => {
+  const { rerender } = render(<Row index={0} />);
+  const btn = screen.getByRole("button", { name: `${a.title}: show description` });
+  btn.focus();
+  fireEvent.keyDown(btn, { key: "ArrowRight" });
+  rerender(<Row index={1} />);
+  const next = screen.getByRole("button", { name: `${b.title}: show description` });
+  expect(rowEl().contains(document.activeElement)).toBe(true);
+  expect(document.activeElement).toBe(next);
+});
+
+test("focus follows when a side crystal is clicked", () => {
+  const { rerender } = render(<Row index={1} />);
+  const side = screen.getByRole("button", { name: `Show ${c.title}` });
+  side.focus();
+  fireEvent.click(side);
+  rerender(<Row index={2} />);
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: `${c.title}: show description` }),
+  );
+});
+
+test("changing the active crystal while focus is outside the row does not steal focus", () => {
+  const { rerender } = render(
+    <>
+      <button>outside</button>
+      <Row index={0} />
+    </>,
+  );
+  const outside = screen.getByRole("button", { name: "outside" });
+  outside.focus();
+  rerender(
+    <>
+      <button>outside</button>
+      <Row index={1} />
+    </>,
+  );
+  expect(document.activeElement).toBe(outside);
+});
+
+test("a keyboard flip moves focus to the other face's button and back", async () => {
+  const user = userEvent.setup();
+  render(<Row index={0} />);
+  screen.getByRole("button", { name: `${a.title}: show description` }).focus();
+  await user.keyboard("{Enter}");
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: `Show ${a.title} name` }));
+  await user.keyboard("{Enter}");
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: `${a.title}: show description` }),
+  );
+});
+
+test("a swipe flag does not outlive its click", async () => {
+  vi.useFakeTimers();
+  try {
+    const { sel } = setup();
+    const side = screen.getByRole("button", { name: `Show ${c.title}` });
+    swipe(side, { dx: -80, dy: 0 });
+    vi.runAllTimers();
+    fireEvent.click(side);
+    expect(sel).toHaveBeenCalledWith(2);
+  } finally {
+    vi.useRealTimers();
+  }
+});

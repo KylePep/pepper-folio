@@ -394,8 +394,8 @@ export const projects: Project[] = [
   {
     id: "filter-forge",
     title: "Filter Forge",
-    kind: "personal",
-    accent: "#5B5BD6", // TODO: change to "open-source" or "client" if that fits better
+    kind: "personal", // TODO: change to "open-source" or "client" if that fits better
+    accent: "#5B5BD6",
     description:
       "WordPress plugin for filtering WooCommerce products, with Elementor support.",
     longDescription:
@@ -628,11 +628,11 @@ export function getProjectFlair(project: Project): SkillId[] {
   return [...new Set(flair)];
 }
 
-export type FlairEntry = { id: SkillId; layer: StackLayer };
+export type FlairEntry = { id: SkillId; layer: Exclude<StackLayer, CoreLayer> };
 
 /** Same skills and order as getProjectFlair, each with the first non-core layer it appears in. */
 export function getProjectFlairEntries(project: Project): FlairEntry[] {
-  const layerOf = new Map<SkillId, StackLayer>();
+  const layerOf = new Map<SkillId, FlairEntry["layer"]>();
   for (const layer of Object.keys(project.stack) as StackLayer[]) {
     if (isCoreLayer(layer)) continue;
     for (const id of project.stack[layer] ?? []) {

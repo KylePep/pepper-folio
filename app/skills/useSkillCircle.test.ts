@@ -32,7 +32,23 @@ describe("useSkillCircle stepping", () => {
     act(() => result.current.select(1));
     expect(result.current.activeIndex).toBe(1);
     act(() => result.current.reset());
+    // Same set comes back: reset must have cleared the stale active id.
+    act(() => result.current.place("language", "javascript"));
     expect(result.current.activeIndex).toBe(0);
-    expect(projects.length).toBeGreaterThan(0);
+  });
+
+  test("a project that left the set does not become active again when it returns", () => {
+    const { result } = renderHook(() => useSkillCircle());
+    act(() => result.current.place("language", "javascript"));
+    const ids = result.current.summoned.map((p) => p.id);
+    expect(ids.length).toBeGreaterThan(1);
+    act(() => result.current.select(ids.length - 1));
+    const kept = ids[ids.length - 1];
+    expect(result.current.active?.id).toBe(kept);
+    // Clear the slot so the active project leaves, then bring the same slot back.
+    act(() => result.current.clearSlot("language"));
+    act(() => result.current.place("language", "javascript"));
+    expect(result.current.activeIndex).toBe(0);
+    expect(result.current.active?.id).toBe(ids[0]);
   });
 });
