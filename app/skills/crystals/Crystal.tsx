@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Link from "next/link";
 import { crystalPalette } from "@/lib/color";
 import type { Project } from "@/lib/projects";
@@ -28,6 +29,7 @@ export default function Crystal({
 }: Props) {
   const palette = crystalPalette(project.accent);
   const { title, description } = project;
+  const descId = useId();
   const long = description.length > 90;
 
   return (
@@ -90,8 +92,8 @@ export default function Crystal({
           <Link
             href={projectMapHref(project.id)}
             aria-label={`View ${title} on the map`}
-            className={`absolute top-[6%] left-1/2 flex h-9 w-9 -translate-x-1/2 items-center justify-center ${FOCUS}`}
-            style={{ color: palette.backText }}
+            className={`absolute left-1/2 flex aspect-square -translate-x-1/2 items-center justify-center ${FOCUS}`}
+            style={{ color: palette.backText, top: "6%", height: "14%" }}
           >
             <i className="hn hn-location-pin-solid text-sm" aria-hidden />
           </Link>
@@ -99,15 +101,16 @@ export default function Crystal({
             type="button"
             aria-label={`Show ${title} name`}
             onClick={onFlip}
-            className={`absolute inset-x-[9%] top-[22%] bottom-[13%] flex items-center justify-center ${FOCUS}`}
-            style={{ color: palette.backText }}
+            aria-describedby={descId}
+            className={`absolute inset-x-[9%] bottom-[13%] flex items-center justify-center ${FOCUS}`}
+            style={{ color: palette.backText, top: "22%" }}
           >
             <span
               className={`font-pixel-sans absolute inset-x-0 top-0 bottom-[22%] flex items-center justify-center overflow-hidden text-center leading-none ${
                 long ? "text-[14px]" : "text-[17px]"
               }`}
             >
-              <span className="line-clamp-6">{description}</span>
+              <span id={descId} className="line-clamp-6">{description}</span>
             </span>
             <i
               className="hn hn-refresh-solid absolute bottom-0 text-sm"
