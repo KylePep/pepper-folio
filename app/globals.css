@@ -632,6 +632,25 @@ h3 {
   }
 }
 
+/* SpellBook spread turn: reuses page-fwd / page-back. */
+.book-turn-fwd {
+  transform-origin: left center;
+  animation: page-fwd 380ms ease-out;
+}
+
+.book-turn-back {
+  transform-origin: left center;
+  animation: page-back 380ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .book-turn-fwd,
+  .book-turn-back {
+    animation: none;
+  }
+}
+
 /* Side by side with a gallery: the Quest Log matches the gallery's height and scrolls. */
 @media (min-width: 768px) {
   .qv-media-row:has(> .qv-gallery) .qv-log-scroll {
