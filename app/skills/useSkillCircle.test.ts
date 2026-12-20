@@ -63,3 +63,12 @@ describe("useSkillCircle stepping", () => {
     expect(result.current.active?.id).toBe(ids[mid]);
   });
 });
+
+describe("useSkillCircle placing", () => {
+  test("placing a skill keeps the book on that layer", () => {
+    const { result } = renderHook(() => useSkillCircle());
+    act(() => result.current.focusLayer("language"));
+    act(() => result.current.place("language", "typescript"));
+    expect(result.current.focusedLayer).toBe("language");
+  });
+});

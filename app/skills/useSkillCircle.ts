@@ -41,8 +41,8 @@ export function useSkillCircle() {
     const next = { ...slots, [layer]: id };
     setSlots(next);
     dropStaleActive(next);
-    // turn the book to the next layer that still needs filling
-    setCurrentLayer(getOpenLayers(next).find((l) => !next[l]) ?? null);
+    // stay on the layer just filled; the book no longer turns itself
+    setCurrentLayer(layer);
   }
 
   function clearSlot(layer: CoreLayer) {
