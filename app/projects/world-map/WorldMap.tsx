@@ -7,8 +7,14 @@ import { useWorldMap } from "./useWorldMap";
 import { ProjectView } from "./components/project-view/ProjectView";
 import { MapCollectible } from "./components/MapCollectible";
 
-export default function WorldMap() {
-  const { map, containerRef, previewing, selected, select, clearPreviewing, clearSelected, error } = useWorldMap();
+type Props = {
+  /** Live ?project=<slug> value: opens that project's full view whenever it changes. */
+  linkedSlug?: string | null;
+};
+
+export default function WorldMap({ linkedSlug }: Props) {
+  const { map, containerRef, previewing, selected, select, clearPreviewing, clearSelected, error } =
+    useWorldMap(linkedSlug);
 
   return (
     <div className="relative h-full w-full">

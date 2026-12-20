@@ -48,6 +48,12 @@ export type TitleScreenProps = {
   maxHeightClassName?: string;
   /** Fires when the player starts (or immediately for returning visitors). */
   onStart?: () => void;
+  /**
+   * Skip the title screen on this visit without marking it as seen, e.g. when a
+   * deep link should land straight on the content. Turning it on later closes an open title screen.
+   * `onStart` does not fire for a skipped visit.
+   */
+  skip?: boolean;
   children: ReactNode;
 };
 
@@ -96,6 +102,7 @@ export default function TitleScreen({
   helpButtonClassName = "top-4 right-4",
   maxHeightClassName = "max-h-3/4",
   onStart,
+  skip = false,
   children,
 }: TitleScreenProps) {
   const [phase, setPhase] = useState<Phase>("checking");
@@ -105,17 +112,29 @@ export default function TitleScreen({
   const onStartRef = useRef(onStart);
   onStartRef.current = onStart;
 
+  // The page can stay mounted between visits, so a later deep link still has to get past an open screen.
+  const [prevSkip, setPrevSkip] = useState(skip);
+  if (skip !== prevSkip) {
+    setPrevSkip(skip);
+    if (skip && (phase === "open" || phase === "checking")) setPhase("closed");
+  }
+
   const titleId = useId();
   const descId = useId();
   const storageKey = `title-screen:${id}`;
 
   const started = phase === "closing" || phase === "closed";
 
-  // After hydration: returning visitors skip straight to the fade-out.
+  // After hydration: returning visitors skip straight to the fade-out; skipped visits go straight in.
+  // Only the first check decides: Cache Components keeps pages mounted while hidden and re-runs
+  // their effects when they're shown again, which must not reopen a screen already dealt with.
+  const decided = useRef(false);
   useEffect(() => {
+    if (decided.current) return;
+    decided.current = true;
     const seen = getStorage(remember)?.getItem(storageKey) === "1";
-    setPhase(seen ? "closing" : "open");
-  }, [remember, storageKey]);
+    setPhase(skip ? "closed" : seen ? "closing" : "open");
+  }, [remember, storageKey, skip]);
 
   const start = useCallback(() => {
     setPhase((p) => (p === "open" ? "closing" : p));
