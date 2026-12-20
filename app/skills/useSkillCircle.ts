@@ -9,16 +9,22 @@ import {
   type SkillId,
 } from "@/lib/projects";
 
+/** Index of the active project in `summoned`, or 0 when it is gone or unset. */
+export function pickActiveIndex(summoned: Project[], activeId: string | null): number {
+  const i = summoned.findIndex((p) => p.id === activeId);
+  return i < 0 ? 0 : i;
+}
+
 /** All the state and rules for the summoning circle, with no markup. */
 export function useSkillCircle() {
   const [slots, setSlots] = useState<CircleSlots>({});
   const [currentLayer, setCurrentLayer] = useState<CoreLayer | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   const openLayers = getOpenLayers(slots);
   const summoned = getSummonedProjects(slots);
-  const activePosition = summoned.length ? activeIndex % summoned.length : 0;
-  const active: Project | undefined = summoned[activePosition];
+  const activeIndex = pickActiveIndex(summoned, activeId);
+  const active: Project | undefined = summoned[activeIndex];
 
   // The core book follows the layer the user is working on (clicked slot / tab),
   // falling back to the first layer that can still be filled.
@@ -30,24 +36,26 @@ export function useSkillCircle() {
     setSlots(next);
     // turn the book to the next layer that still needs filling
     setCurrentLayer(getOpenLayers(next).find((l) => !next[l]) ?? null);
-    setActiveIndex(0);
   }
 
   function clearSlot(layer: CoreLayer) {
     setSlots((prev) => ({ ...prev, [layer]: undefined }));
     setCurrentLayer(layer);
-    setActiveIndex(0);
   }
 
   function reset() {
     setSlots({});
     setCurrentLayer(null);
-    setActiveIndex(0);
+    setActiveId(null);
   }
 
-  function cycle(step: 1 | -1) {
-    if (!summoned.length) return;
-    setActiveIndex((i) => (i + step + summoned.length) % summoned.length);
+  function select(index: number) {
+    const target = summoned[Math.min(Math.max(index, 0), summoned.length - 1)];
+    if (target) setActiveId(target.id);
+  }
+
+  function step(delta: 1 | -1) {
+    select(activeIndex + delta);
   }
 
   return {
@@ -55,13 +63,14 @@ export function useSkillCircle() {
     openLayers,
     focusedLayer,
     focusLayer: setCurrentLayer,
-    summonedCount: summoned.length,
+    summoned,
     active,
-    activePosition,
+    activeIndex,
     hasAnySlot: Object.values(slots).some(Boolean),
     place,
     clearSlot,
     reset,
-    cycle,
+    select,
+    step,
   };
 }
