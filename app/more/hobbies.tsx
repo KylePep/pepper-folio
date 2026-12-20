@@ -175,11 +175,11 @@ export const PROPS: Prop[] = [
     art: "fireplace",
     surface: "left", // front half of the left wall, near the camera
     facing: "flat",
-    thickness: 56,
+    thickness: 64,
     x: -300,
-    y: 480 - 440, // sits on the floor
+    y: -100, // sits on the floor
     w: 256,
-    h: 440,
+    h: 580,
     frames: 2, // ← set to the number of frames in FirePlace-sheet.png
     fps: 4,
     light: { radius: 620, color: [1.5, 0.75, 0.28] },

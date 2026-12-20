@@ -28,11 +28,6 @@ export default function SummonedCard({ project, position, count, onCycle }: Prop
         >
           View on map →
         </Link>
-        {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="underline">
-            Visit ↗
-          </a>
-        )}
       </div>
 
       {count > 1 && (
