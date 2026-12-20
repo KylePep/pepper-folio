@@ -1,4 +1,6 @@
 import { SKILLS, getSkillPalette, getValidOptions, type CircleSlots, type CoreLayer, type SkillId } from "@/lib/projects";
+import type { ReactNode } from "react";
+import Collectible from "@/components/collectibles/Collectible";
 import Book, { type BookPage } from "./Book";
 import { SKILL_DRAG_KEY } from "./Circle";
 
@@ -33,6 +35,7 @@ export default function CoreSkillsBook({ slots, openLayers, focusedLayer, onPlac
           valid={getValidOptions(slots, layer)}
           onPlace={(id) => onPlace(layer, id)}
           onClear={() => onClear(layer)}
+          extra={layer === "frontend" ? <Collectible id="leather" size={40} className="self-center" /> : undefined}
         />
       ),
     };
@@ -58,6 +61,7 @@ function CoreSkillPage({
   valid,
   onPlace,
   onClear,
+  extra,
 }: {
   label: string;
   skills: readonly SkillId[];
@@ -66,6 +70,8 @@ function CoreSkillPage({
   valid: ReadonlySet<SkillId>;
   onPlace: (id: SkillId) => void;
   onClear: () => void;
+  /** Rendered after the chips, e.g. a hidden collectible. */
+  extra?: ReactNode;
 }) {
   return (
     <>
@@ -87,6 +93,7 @@ function CoreSkillPage({
             onClear={onClear}
           />
         ))}
+        {extra}
       </div>
     </>
   );

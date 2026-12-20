@@ -773,6 +773,12 @@ h3 {
   animation: pull-in 700ms ease-out both;
 }
 
+/* Pause button: the orbit holds still where it is */
+.flair-paused .flair-orbit,
+.flair-paused .flair-pull-in {
+  animation-play-state: paused;
+}
+
 .flair-shard {
   flex: none;
   width: 0.6rem;

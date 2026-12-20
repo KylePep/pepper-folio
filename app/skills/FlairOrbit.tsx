@@ -2,13 +2,16 @@ import { SKILLS, FLAIR_LAYER_COLORS, getProjectFlairEntries, type Project } from
 import { ORBIT_SECONDS } from "./Circle";
 import { flairOffsets } from "./crystals/rowLayout";
 
-/** Flair tags that fly in and orbit the summoned crystal on an oval. */
-export default function FlairOrbit({ project }: { project: Project }) {
+/** Flair tags that fly in and orbit the summoned crystal on an oval. `paused` holds them where they are. */
+export default function FlairOrbit({ project, paused = false }: { project: Project; paused?: boolean }) {
   const entries = getProjectFlairEntries(project);
   const offsets = flairOffsets(entries.length);
 
   return (
-    <div className="pointer-events-none absolute inset-0">
+    <div
+      data-testid="flair-orbit"
+      className={`pointer-events-none absolute inset-0 ${paused ? "flair-paused" : ""}`}
+    >
       {entries.map(({ id, layer }, i) => (
         <div
           key={id}
