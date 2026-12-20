@@ -29,7 +29,8 @@ const draw = (
   return c.toDataURL();
 };
 
-const painters: Record<ArtKey, () => string> = {
+// Only art without a PNG yet needs a painter here; anything else falls back to a checkerboard.
+const painters: Partial<Record<ArtKey, () => string>> = {
   stone: () =>
     draw(32, 32, (p) => {
       p(0, 0, "#231f2b", 32, 32);
@@ -202,6 +203,41 @@ const painters: Record<ArtKey, () => string> = {
       }
     }),
 
+  desk: () =>
+    draw(32, 32, (p) => {
+      // dark walnut boards running left-right
+      for (let r = 0; r < 4; r++) {
+        const y = r * 8;
+        p(0, y, ["#3a2216", "#331e13", "#40271a", "#2e1b11"][r], 32, 8);
+        p(0, y, "rgba(255,255,255,.07)", 32, 1);
+        p(0, y + 7, "#1c0f09", 32, 1);
+        for (let i = 0; i < 5; i++)
+          p(
+            (rnd() * 30) | 0,
+            y + 2 + ((rnd() * 4) | 0),
+            "rgba(0,0,0,.28)",
+            3 + ((rnd() * 4) | 0),
+            1,
+          );
+      }
+    }),
+
+  resume: () =>
+    draw(26, 33, (p) => {
+      p(0, 0, "#d9cfb8", 26, 33); // paper
+      p(1, 1, "#efe7d4", 24, 31);
+      p(25, 1, "#bfb39a", 1, 32); // page edge shadow
+      p(0, 32, "#bfb39a", 26, 1);
+      p(3, 3, "#8a6a4a", 6, 7); // photo
+      p(4, 4, "#b08a64", 4, 3);
+      p(11, 4, "#3a2a22", 11, 2); // name
+      p(11, 7, "#8a7a6a", 8, 1);
+      p(3, 12, "#b8432e", 20, 1); // accent rule
+      for (const y of [15, 17, 19, 23, 25, 27, 29])
+        p(3, y, "#9a8c7a", y % 4 === 3 ? 14 : 19, 1);
+      p(3, 21, "#3a2a22", 7, 1); // section heading
+    }),
+
   scroll: () =>
     draw(24, 32, (p) => {
       const rod = (y: number) => {
@@ -281,10 +317,16 @@ const painters: Record<ArtKey, () => string> = {
     }),
 };
 
+// magenta checkerboard: "this slot has neither a PNG nor a placeholder"
+const missing = () =>
+  draw(8, 8, (p) => {
+    for (let y = 0; y < 8; y++)
+      for (let x = 0; x < 8; x++) p(x, y, (x + y) % 2 ? "#ff00ff" : "#000000");
+  });
+
 export function makePlaceholderArt(keys: ArtKey[]) {
   seed = 7;
-  return Object.fromEntries(keys.map((k) => [k, painters[k]()])) as Record<
-    ArtKey,
-    string
-  >;
+  return Object.fromEntries(
+    keys.map((k) => [k, (painters[k] ?? missing)()]),
+  ) as Record<ArtKey, string>;
 }

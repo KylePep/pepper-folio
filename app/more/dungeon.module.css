@@ -194,6 +194,10 @@
   line-height: 1.5;
 }
 
+.panel a {
+  color: var(--gold, #ffbe4d);
+}
+
 .close {
   float: right;
   font: 700 14px ui-monospace, monospace;
