@@ -1,4 +1,4 @@
-import type { ArtKey } from "./hobbies";
+import type { ArtKey } from "./Hobbies";
 
 /* Stand-in pixel art, drawn to tiny canvases in the browser.
    Delete this file once every ART entry in hobbies.tsx points at a PNG. */
