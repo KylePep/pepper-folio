@@ -186,32 +186,46 @@ h3 {
   clip-path: var(--shape);
 }
 
-.cart-label-About {
-  corner-shape: scoop;
+/* Dark fade from the top of the label so the title reads over the art */
+.cart-image-frame {
+  position: relative;
 }
 
-.cart-label-About .label,
-.cart-label-About .sub-label {
-  color: black;
+.cart-image-frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--bw);
+  clip-path: var(--shape);
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 50%);
+  pointer-events: none;
 }
 
-.cart-label-Works {
-  background-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
-    url("/wood_texture.jpg") !important;
-  background-size: cover;
+/* Cart title: the cart's own font (titleClass in navLinks) in its accent color, outlined in black */
+.cart-title {
+  color: var(--cart-accent);
+  line-height: 0.95;
+  white-space: nowrap;
+  text-shadow:
+    1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000,
+    1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000,
+    2px 2px 0 #000;
 }
 
-.cart-label-Skills {
-  background-image:
-    linear-gradient(to bottom, rgb(59, 59, 59), black) !important;
-  border-color: #000 !important;
-  corner-shape: bevel;
-}
-
-.cart-label-More {
-  background-image: none !important;
-  border: none !important;
+/* Subtitle ribbon: the same on every cart, so the set reads as one system */
+.cart-ribbon {
+  padding: 0 6px;
+  font-family: var(--font-cart-ribbon);
+  font-weight: 600;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #111;
+  background: var(--cart-accent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--cart-accent) 50%, black),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
 }
 
 .pixel-bubble {

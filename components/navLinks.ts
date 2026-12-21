@@ -5,11 +5,15 @@ export const CONSOLE_SLOT = "/playing";
 
 /** Every cartridge in the nav, in shelf order. The landing page picks its carts from here too. */
 export const NAV_LINKS: NavLink[] = [
-  { href: "/about", label: "About", subLabel: "Adventure", bgImage: "/forestBackground.png", accentColor: "#ff9d00" },
-  { href: "/projects", label: "Works", subLabel: "Projects", bgImage: "/alien_hexagon.png", accentColor: "#9af12f" },
-  { href: CONSOLE_SLOT, label: "Playing", subLabel: "playing", bgImage: "/alien_hexagon.png", accentColor: "#c9822f" },
-  { href: "/skills", label: "Skills", subLabel: "Summon", bgImage: "/wood_texture.jpg", accentColor: "#65d3ff" },
-  { href: "/more", label: "More", subLabel: "Expansion Pack", bgImage: "/grass_block.png", accentColor: "#ff5c3c" },
+  { href: "/about", label: "About", subLabel: "Adventure", bgImage: "/carts/about.svg", accentColor: "#ff9d00",
+    titleClass: "font-(family-name:--font-cart-about) font-black text-[11px] lg:text-xl" },
+  { href: "/projects", label: "Works", subLabel: "Projects", bgImage: "/carts/works.svg", accentColor: "#9af12f",
+    titleClass: "font-(family-name:--font-cart-works) text-[11px] lg:text-xl" },
+  { href: CONSOLE_SLOT, label: "Playing", subLabel: "playing", bgImage: "/alien_hexagon.png", accentColor: "#c9822f", titleClass: "" },
+  { href: "/skills", label: "Skills", subLabel: "Summon", bgImage: "/carts/skills.svg", accentColor: "#65d3ff",
+    titleClass: "font-(family-name:--font-cart-skills) text-[15px] lg:text-[28px]" },
+  { href: "/more", label: "More", subLabel: "Expansion Pack", bgImage: "/carts/more.svg", accentColor: "#ff5c3c",
+    titleClass: "font-(family-name:--font-cart-more) text-sm lg:text-[26px]" },
 ];
 
 export const navLink = (href: string): NavLink => {

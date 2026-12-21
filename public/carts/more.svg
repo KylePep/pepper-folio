@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".85" r=".5">
+      <stop offset="0" stop-color="#ff5c3c"/>
+      <stop offset="1" stop-color="#ff5c3c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="160" height="84" fill="#2a1518"/>
+  <g stroke="#1b0c0f" stroke-width="1.2">
+    <path d="M0 46H160M0 58H160M0 70H160M0 82H160"/>
+    <path d="M20 46V58M60 46V58M100 46V58M140 46V58M40 58V70M80 58V70M120 58V70M20 70V82M60 70V82M100 70V82M140 70V82"/>
+  </g>
+  <rect x="40" y="38" width="80" height="46" fill="url(#glow)"/>
+  <path d="M64 84 V64 Q80 46 96 64 V84Z" fill="#0b0506" stroke="#3d2024" stroke-width="2"/>
+  <path d="M70 84 V66 Q80 54 90 66 V84Z" fill="#592015"/>
+  <rect x="34" y="58" width="3" height="9" fill="#3d2024"/>
+  <path d="M35.5 50 q4 4 0 8 q-4 -4 0 -8z" fill="#ffd166"/>
+  <rect x="123" y="58" width="3" height="9" fill="#3d2024"/>
+  <path d="M124.5 50 q4 4 0 8 q-4 -4 0 -8z" fill="#ffd166"/>
+</svg>
