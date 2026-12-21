@@ -55,7 +55,7 @@ export default function SkillsPage() {
       startLabel="Begin the Ritual"
     >
       <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 ">
-        <div className="relative z-10 flex flex-col h-5/6 w-full md:grid md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
+        <div className="relative z-10 flex flex-col h-5/6 w-full md:grid md:h-3/4 pt-2 md:pt-0 md:grid-cols-2 md:grid-rows-1">
           {/* ── summoning circle ── */}
           <section style={{ containerType: "inline-size" }} className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 py-2 md:py-0">
             <SummoningCircle
@@ -84,14 +84,14 @@ export default function SkillsPage() {
             )}
 
             {/* Mirrors the title screen's "?" (top-4 left-4 of the page). The section starts
-                pt-14 below the page top on phones, hence -top-10 there. z-10 keeps it under
+                pt-2 below the page top on phones, hence top-2 there. z-10 keeps it under
                 the flair tags, whose overlay passes taps through. */}
             {circle.hasAnySlot && (
               <button
                 type="button"
                 onClick={handleReset}
                 aria-label="Clear the circle"
-                className="absolute right-4 -top-10 z-10 grid size-9 place-items-center text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment md:top-4"
+                className="absolute right-4 top-2 z-10 grid size-9 place-items-center text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment md:top-4"
               >
                 <i className="hn hn-times-circle-solid" aria-hidden />
               </button>

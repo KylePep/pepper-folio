@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { type Project } from "@/lib/projects";
+import { getValidOptions, type Project } from "@/lib/projects";
 import { pickActiveIndex, useSkillCircle } from "./useSkillCircle";
 
 const mk = (id: string) => ({ id }) as Project;
@@ -65,10 +65,22 @@ describe("useSkillCircle stepping", () => {
 });
 
 describe("useSkillCircle placing", () => {
-  test("placing a skill keeps the book on that layer", () => {
+  test("placing advances to the next open layer", () => {
     const { result } = renderHook(() => useSkillCircle());
     act(() => result.current.focusLayer("language"));
     act(() => result.current.place("language", "typescript"));
+    expect(result.current.focusedLayer).toBe(result.current.openLayers[0]);
+    expect(result.current.focusedLayer).not.toBe("language");
+  });
+
+  test("placing stays put when nothing is open", () => {
+    const { result } = renderHook(() => useSkillCircle());
+    // Fill every layer greedily; the last placement leaves nothing open.
+    for (const l of ["frontend", "backend", "database", "language"] as const) {
+      const first = [...getValidOptions(result.current.slots, l)][0];
+      if (first) act(() => result.current.place(l, first));
+    }
+    expect(result.current.openLayers).toHaveLength(0);
     expect(result.current.focusedLayer).toBe("language");
   });
 });

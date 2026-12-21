@@ -128,38 +128,31 @@ test("Place then Remove keeps keyboard focus when the page does not turn", async
   const id = [...getValidOptions(rest, "language")].find((l) => getOpenLayers({ ...rest, language: l }).length === 0);
   if (!id) throw new Error("no fully-filling language in data; adjust fixture");
   const onPlace = vi.fn();
-  const onFocusLayer = vi.fn();
-  const { props, view } = setup({ slots: rest, openLayers: ["language"], onPlace, onFocusLayer });
+  const { props, view } = setup({ slots: rest, openLayers: ["language"], onPlace });
   await userEvent.click(screen.getByRole("button", { name: new RegExp("^" + SKILLS[id].label + "$") }));
   const place = screen.getByRole("button", { name: "Place in circle" });
   place.focus();
   await userEvent.keyboard("{Enter}");
   expect(onPlace).toHaveBeenCalledWith("language", id);
-  expect(onFocusLayer).not.toHaveBeenCalled();
   view.rerender(<CoreBook {...props} slots={{ ...rest, language: id }} />);
   expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove from circle" }));
 });
 
-test("Place turns to the next open layer and focuses its tab", async () => {
+test("Place calls onPlace; when the book turns, focus lands on the new active tab", async () => {
   const onPlace = vi.fn();
-  const onFocusLayer = vi.fn();
-  const { props, view } = setup({ onPlace, onFocusLayer });
+  const { props, view } = setup({ onPlace });
   await userEvent.click(screen.getByRole("button", { name: "TypeScript" }));
   await userEvent.click(screen.getByRole("button", { name: "Place in circle" }));
   expect(onPlace).toHaveBeenCalledWith("language", "typescript");
-  const slots: CircleSlots = { language: "typescript" };
-  const next = getOpenLayers(slots)[0];
-  expect(onFocusLayer).toHaveBeenCalledWith(next);
-  view.rerender(<CoreBook {...props} slots={slots} focusedLayer={next} />);
-  const tab = screen.getByRole("tab", { selected: true });
-  expect(document.activeElement).toBe(tab);
+  expect(props.onFocusLayer).not.toHaveBeenCalled();
+  view.rerender(<CoreBook {...props} slots={{ language: "typescript" }} focusedLayer="frontend" />);
+  expect(document.activeElement).toBe(screen.getByRole("tab", { selected: true }));
 });
 
-test("Remove and row clicks do not turn the page", async () => {
-  const onFocusLayer = vi.fn();
-  setup({ slots: { language: "typescript" }, onFocusLayer });
-  await userEvent.click(screen.getByRole("button", { name: "Remove from circle" }));
-  expect(onFocusLayer).not.toHaveBeenCalled();
+test("a turn not caused by the Place button leaves focus alone", () => {
+  const { props, view } = setup();
+  view.rerender(<CoreBook {...props} focusedLayer="frontend" />);
+  expect(document.activeElement).toBe(document.body);
 });
 
 test("row state is exposed in the accessible name", () => {

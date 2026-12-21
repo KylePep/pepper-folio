@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import Collectible from "@/components/collectibles/Collectible";
 import {
   SKILLS,
-  getOpenLayers,
   getProjectsUsingSkill,
   getSkillPalette,
   getValidOptions,
@@ -111,24 +110,18 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
 
   const selectedState = stateOf(selectedId);
 
-  // Place turns to the next category that still needs a skill (drag and row clicks do not).
-  const refocusTab = useRef(false);
+  // The Place button asks the circle to place (which may turn the book); if it did, focus follows to the new tab.
+  // Consumed on the next commit, so a later drag-turn never steals focus.
+  const placedFrom = useRef<number | null>(null);
   useEffect(() => {
-    if (!refocusTab.current) return;
-    refocusTab.current = false;
-    document.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
-  }, [activeIndex]);
+    const from = placedFrom.current;
+    if (from === null) return;
+    placedFrom.current = null;
+    if (from !== activeIndex) document.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+  });
   const handlePlace = () => {
+    placedFrom.current = activeIndex;
     onPlace(layer, selectedId);
-    const open = new Set(getOpenLayers({ ...slots, [layer]: selectedId }));
-    for (let step = 1; step < palette.length; step++) {
-      const next = palette[(activeIndex + step) % palette.length].layer as CoreLayer;
-      if (open.has(next)) {
-        refocusTab.current = true;
-        onFocusLayer(next);
-        return;
-      }
-    }
   };
   const used = getProjectsUsingSkill(selectedId);
   const shown = used.slice(0, USED_IN_LIMIT).map((p) => p.title);

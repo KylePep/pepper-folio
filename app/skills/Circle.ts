@@ -11,15 +11,15 @@ import type { CoreLayer } from "@/lib/projects";
 /*
  * Below md the page stacks the circle over the book, so the circle shrinks with the height left over.
  *   --book       the book's height (page.tsx): min(300px, 40dvh)
- *   --circle-room  = 83.33dvh - 102.67px - --book - 36px, where
+ *   --circle-room  = 83.33dvh - 54.67px - --book - 36px, where
  *       83.33dvh   the page content is h-5/6 of the viewport
- *       102.67px   fixed chrome above/below the circle (header + navbar + pt-14 offset)
- *       36px       the circle section's py-2 padding plus the gap above the book
+ *       54.67px    5/6 of the 57px site header (47.5px) + the 8px pt-2 above the circle section (page.tsx)
+ *       36px       the section's py-2 (16px) + the slot overhang below the circle + clearance above the book
  *   The result is floored at 8rem so short landscape screens never collapse the circle to 0.
  * sm (640-767) allows up to 18rem, phones up to 16rem; md and up use the desktop layout (20rem).
  */
 export const CIRCLE_SIZE =
-  "[--book:min(300px,40dvh)] [--circle-room:calc(83.33dvh_-_102.67px_-_var(--book)_-_36px)] [--circle:max(8rem,min(16rem,var(--circle-room)))] sm:[--circle:max(8rem,min(18rem,var(--circle-room)))] md:[--circle:20rem]";
+  "[--book:min(300px,40dvh)] [--circle-room:calc(83.33dvh_-_54.67px_-_var(--book)_-_36px)] [--circle:max(8rem,min(16rem,var(--circle-room)))] sm:[--circle:max(8rem,min(18rem,var(--circle-room)))] md:[--circle:20rem]";
 
 export const circleVars = {
   "--slot-r": "calc(var(--circle) * 0.5)", // distance of the 4 layer slots from center
