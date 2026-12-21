@@ -86,7 +86,7 @@ function Contents({ onGo }: { onGo: (page: number) => void }) {
               <button
                 onClick={() => onGo(start)}
                 aria-label={`${g.label}, page ${start}`}
-                className="flex w-full items-baseline gap-1 py-0.5 text-left text-base leading-tight hover:underline"
+                className="flex w-full items-baseline gap-1 py-px text-left md:py-0.5 text-base leading-tight hover:underline"
               >
                 <span className="truncate">{g.label}</span>
                 <span aria-hidden className="min-w-2 flex-1 translate-y-[-3px] border-b border-dotted border-[#3f3222]/60" />

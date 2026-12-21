@@ -103,21 +103,21 @@ export default function SpellBook({
         </div>
 
         {footer && (
-          <div className="flex h-6 shrink-0 items-center justify-between pt-1 text-[#f4ecd8]">
+          <div className="flex h-8 shrink-0 items-center justify-between pt-1 text-[#f4ecd8]">
             <button
               onClick={() => footer.onTurn(-1)}
               disabled={!footer.canBack}
               aria-label="Previous page"
-              className="px-2 disabled:opacity-25"
+              className="px-2 text-xl leading-none disabled:opacity-25"
             >
               <span className="hn hn-angle-left" aria-hidden />
             </button>
-            <span className="font-pixel-mono text-[7px] opacity-70">{footer.label}</span>
+            <span className="font-pixel-mono text-[10px] opacity-80">{footer.label}</span>
             <button
               onClick={() => footer.onTurn(1)}
               disabled={!footer.canForward}
               aria-label="Next page"
-              className="px-2 disabled:opacity-25"
+              className="px-2 text-xl leading-none disabled:opacity-25"
             >
               <span className="hn hn-angle-right" aria-hidden />
             </button>
