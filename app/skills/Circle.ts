@@ -8,9 +8,18 @@ import type { CoreLayer } from "@/lib/projects";
  * which is set responsively with Tailwind classes on the circle container.
  * Change the sizes in CIRCLE_SIZE and every slot and square follows.
  */
-// Phones: the circle shrinks with the height left over once the book (min(300px, 40dvh)) is placed.
+/*
+ * Below md the page stacks the circle over the book, so the circle shrinks with the height left over.
+ *   --book       the book's height (page.tsx): min(300px, 40dvh)
+ *   --circle-room  = 83.33dvh - 102.67px - --book - 36px, where
+ *       83.33dvh   the page content is h-5/6 of the viewport
+ *       102.67px   fixed chrome above/below the circle (header + navbar + pt-14 offset)
+ *       36px       the circle section's py-2 padding plus the gap above the book
+ *   The result is floored at 8rem so short landscape screens never collapse the circle to 0.
+ * sm (640-767) allows up to 18rem, phones up to 16rem; md and up use the desktop layout (20rem).
+ */
 export const CIRCLE_SIZE =
-  "[--circle:min(16rem,calc(83.33dvh_-_102.67px_-_min(300px,40dvh)_-_36px))] sm:[--circle:18rem] md:[--circle:20rem]";
+  "[--book:min(300px,40dvh)] [--circle-room:calc(83.33dvh_-_102.67px_-_var(--book)_-_36px)] [--circle:max(8rem,min(16rem,var(--circle-room)))] sm:[--circle:max(8rem,min(18rem,var(--circle-room)))] md:[--circle:20rem]";
 
 export const circleVars = {
   "--slot-r": "calc(var(--circle) * 0.5)", // distance of the 4 layer slots from center
