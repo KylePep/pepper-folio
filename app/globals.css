@@ -64,13 +64,20 @@ h3 {
 .icon.name {
   opacity: 0;
   animation-name: fade-in;
-  /* filter: drop-shadow(0 0 4px rgb(255 235 180 / 0.6)); */
-  transition: filter 0.3s ease;
 }
 
-/* Stronger glow while hovering */
-.icon-wrap:hover .icon.name {
-  /* filter: drop-shadow(0 0 4px rgb(255 235 180 / 0.8)) drop-shadow(0 0 12px rgb(255 235 180 / 0.5)); */
+/* No crossfade: hold the end frame, the name over the dark sword */
+@media (prefers-reduced-motion: reduce) {
+  .icon.sword {
+    animation: none;
+    opacity: 0.5;
+    filter: brightness(0);
+  }
+
+  .icon.name {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* Spotlight, clipped to the shape of the name */
@@ -535,6 +542,18 @@ h3 {
 
 .cart-float {
   animation: float 4800ms ease-in-out infinite;
+  animation-delay: var(--float-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-float {
+    animation: none;
+  }
+}
+
+/* A cart in motion goes over its neighbours */
+.cart-drag[data-cart-state] {
+  z-index: 30;
 }
 
 
