@@ -114,9 +114,10 @@ export default function SkillsPage() {
               </>
             )}
             <button
+              type="button"
               onClick={handleToggleBook}
               aria-label={toggleLabel}
-              className="absolute right-0 bottom-0 m-4 flex md:hidden text-2xl opacity-80 hover:opacity-100 active:scale-90 transition"
+              className="absolute right-0 bottom-0 m-4 flex md:hidden text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
             >
               <i className={`hn ${toggleIcon}`} aria-hidden />
             </button>

@@ -608,30 +608,6 @@ h3 {
   }
 }
 
-@keyframes page-fwd {
-  from {
-    transform: rotateY(-75deg);
-    opacity: 0;
-  }
-
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-@keyframes page-back {
-  from {
-    transform: rotateY(75deg);
-    opacity: 0;
-  }
-
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
 /* SpellBook turn: a blank leaf hinged at the spine swings across the spread. */
 @keyframes leaf-fwd {
   from {
