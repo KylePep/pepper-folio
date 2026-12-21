@@ -75,7 +75,8 @@ test("a blocked skill cannot be placed", async () => {
   await userEvent.click(screen.getByRole("button", { name: SKILLS[blocked].label }));
   const place = screen.getByRole("button", { name: "Place in circle" }) as HTMLButtonElement;
   expect(place.disabled).toBe(true);
-  expect(screen.getByText("Not available with the current circle")).toBeTruthy();
+  const note = screen.getByText("Not available with the current circle");
+  expect(place.getAttribute("aria-describedby")).toBe(note.id);
   await userEvent.click(place);
   expect(props.onPlace).not.toHaveBeenCalled();
 });
@@ -91,11 +92,16 @@ test("Used in caps at 4 names", async () => {
 
 test("changing tab resets the selection to the new tab's default", async () => {
   const { props, view } = setup();
-  await userEvent.click(screen.getByRole("button", { name: "TypeScript" }));
+  await userEvent.click(screen.getByRole("button", { name: SKILLS.javascript.label }));
+  expect(screen.getByRole("heading", { name: SKILLS.javascript.label })).toBeTruthy();
   view.rerender(<CoreBook {...props} focusedLayer="frontend" />);
   const frontend = getSkillPalette().find((g) => g.layer === "frontend")!.skills;
   expect(screen.getByRole("heading", { name: SKILLS[frontend[0]].label })).toBeTruthy();
-  expect(screen.queryByRole("heading", { name: "TypeScript" })).toBeNull();
+  view.rerender(<CoreBook {...props} focusedLayer="language" />);
+  const language = getSkillPalette().find((g) => g.layer === "language")!.skills;
+  expect(language[0]).not.toBe("javascript");
+  expect(screen.getByRole("heading", { name: SKILLS[language[0]].label })).toBeTruthy();
+  expect(screen.queryByRole("heading", { name: SKILLS.javascript.label })).toBeNull();
 });
 
 test("tab click focuses its layer", async () => {

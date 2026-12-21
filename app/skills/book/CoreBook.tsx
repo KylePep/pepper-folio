@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import Collectible from "@/components/collectibles/Collectible";
 import {
   SKILLS,
@@ -36,6 +36,7 @@ const ROW_TONE: Record<RowState, string> = {
 
 /** The core-skills spellbook: one spread per layer, skills on the left, the selected skill's page on the right. */
 export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onClear, onFocusLayer }: Props) {
+  const noteId = useId();
   const activeIndex = Math.max(0, palette.findIndex((g) => g.layer === focusedLayer));
   const group = palette[activeIndex];
   const layer = group.layer as CoreLayer;
@@ -106,15 +107,17 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
 
   const right = (
     <div className="flex h-full flex-col gap-1.5">
-      <h3 className="font-pixel-mono text-[9px] leading-snug md:text-[10px]">{SKILLS[selectedId].label}</h3>
-      <p className="text-base leading-tight md:text-lg">{SKILLS[selectedId].description}</p>
-      {used.length > 0 && (
-        <p className="text-base leading-tight opacity-80">
-          Used in {shown.join(", ")}
-          {more > 0 ? ` +${more} more` : ""}
-        </p>
-      )}
-      <div className="mt-auto flex flex-col gap-1">
+      <h3 className="shrink-0 font-pixel-mono text-[9px] leading-snug md:text-[10px]">{SKILLS[selectedId].label}</h3>
+      <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden">
+        <p className="text-base leading-tight md:text-lg">{SKILLS[selectedId].description}</p>
+        {used.length > 0 && (
+          <p className="line-clamp-3 text-base leading-tight opacity-80 md:line-clamp-none">
+            Used in {shown.join(", ")}
+            {more > 0 ? `, +${more} more` : ""}
+          </p>
+        )}
+      </div>
+      <div className="flex shrink-0 flex-col gap-1">
         {selectedState === "chosen" ? (
           <button
             type="button"
@@ -128,13 +131,14 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
             <button
               type="button"
               disabled={selectedState === "blocked"}
+              aria-describedby={selectedState === "blocked" ? noteId : undefined}
               onClick={() => onPlace(layer, selectedId)}
               className="bg-[#1b1626] px-2 py-1 font-pixel-mono text-[8px] uppercase text-[#f4ecd8] disabled:opacity-40"
             >
               Place in circle
             </button>
             {selectedState === "blocked" && (
-              <span className="text-sm leading-tight opacity-70">Not available with the current circle</span>
+              <span id={noteId} className="text-sm leading-tight opacity-70">Not available with the current circle</span>
             )}
           </>
         )}
