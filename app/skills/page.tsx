@@ -37,7 +37,7 @@ export default function SkillsPage() {
       title="The Summoning Circle"
       subtitle="Skills & Abilities"
       accent="#65d3ff"
-      helpButtonClassName="top-4 left-4"
+      helpButtonClassName="top-4 left-4 z-10"
       description={
         <>
           <p>Open the Core Skills book and place skills into the rings of the circle.</p>
@@ -104,7 +104,7 @@ export default function SkillsPage() {
                   onClick={() => setDetailsOpen(true)}
                   aria-label={`Pause and show ${circle.active.title} details`}
                   aria-haspopup="dialog"
-                  className="absolute left-0 bottom-0 z-30 m-4 flex text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
+                  className="absolute left-0 bottom-0 z-10 m-4 flex text-2xl opacity-80 hover:opacity-100 active:scale-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment"
                 >
                   <i className="hn hn-pause-solid" aria-hidden />
                 </button>
