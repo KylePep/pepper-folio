@@ -1,10 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  FLAIR_LAYER_COLORS,
   SKILLS,
+  flairColor,
   getFlairPalette,
   getProjectFlair,
-  type CoreLayer,
   type Project,
   type SkillId,
   type StackLayer,
@@ -17,8 +16,6 @@ const palette = getFlairPalette();
 const { pages, starts } = paginateFlair(palette);
 const TOTAL_PAGES = pages.length + 1; // + contents
 const LAST_SPREAD = spreadOfPage(TOTAL_PAGES - 1);
-
-const colorOf = (layer: StackLayer) => FLAIR_LAYER_COLORS[layer as Exclude<StackLayer, CoreLayer>];
 
 /** Flair spellbook: a contents page, then paged skill lists. Tapping a flair opens its card. */
 export default function FlairBook({ active }: { active?: Project }) {
@@ -40,6 +37,11 @@ export default function FlairBook({ active }: { active?: Project }) {
     opener.current?.focus();
     opener.current = null;
   };
+  // After a contents jump, focus the target category heading once its spread has rendered.
+  const [jump, setJump] = useState<{ layer: StackLayer } | null>(null);
+  useEffect(() => {
+    if (jump) document.querySelector<HTMLElement>(`[data-layer-heading="${jump.layer}"]`)?.focus();
+  }, [jump]);
   /** Every spread change closes the card. */
   const goTo = (update: (s: number) => number) => {
     setOpenId(null);
@@ -49,7 +51,12 @@ export default function FlairBook({ active }: { active?: Project }) {
 
   const renderPage = (page: number) => {
     if (page >= TOTAL_PAGES) return null;
-    if (page === 0) return <Contents onGo={(p) => goTo(() => spreadOfPage(p))} />;
+    if (page === 0) return <Contents
+        onGo={(p, layer) => {
+          setJump({ layer });
+          goTo(() => spreadOfPage(p));
+        }}
+      />;
     return (
       <FlairPage rows={pages[page - 1]} pulled={pulled} onOpen={openCard} />
     );
@@ -73,7 +80,7 @@ export default function FlairBook({ active }: { active?: Project }) {
   );
 }
 
-function Contents({ onGo }: { onGo: (page: number) => void }) {
+function Contents({ onGo }: { onGo: (page: number, layer: StackLayer) => void }) {
   return (
     <div>
       <h3 className="mb-1 font-pixel-mono text-[8px] uppercase">Contents</h3>
@@ -84,7 +91,8 @@ function Contents({ onGo }: { onGo: (page: number) => void }) {
           return (
             <li key={g.layer}>
               <button
-                onClick={() => onGo(start)}
+                type="button"
+                onClick={() => onGo(start, g.layer)}
                 aria-label={`${g.label}, page ${start}`}
                 className="flex w-full items-baseline gap-1 py-px text-left md:py-0.5 text-base leading-tight hover:underline"
               >
@@ -113,19 +121,20 @@ function FlairPage({
     <div className="flex flex-col gap-0.5">
       {rows.map((row) =>
         row.kind === "header" ? (
-          <h3 key={`h-${row.layer}`} className="mb-0.5 font-pixel-mono text-[8px] uppercase leading-tight">
+          <h3 key={`h-${row.layer}`} data-layer-heading={row.layer} tabIndex={-1} className="mb-0.5 font-pixel-mono text-[8px] uppercase leading-tight">
             {row.label}
           </h3>
         ) : (
           <button
             key={row.id}
+            type="button"
             data-pulled={pulled.has(row.id) ? "" : undefined}
             onClick={(e) => onOpen(row.id, e.currentTarget)}
             className={`flex items-center gap-1.5 py-0.5 text-left text-base leading-tight hover:underline ${
               pulled.has(row.id) ? "opacity-30" : ""
             }`}
           >
-            <span className="flair-shard" style={{ "--shard": colorOf(row.layer) } as React.CSSProperties} aria-hidden />
+            <span className="flair-shard" style={{ "--shard": flairColor(row.layer) } as React.CSSProperties} aria-hidden />
             <span className="min-w-0">{SKILLS[row.id].label}</span>
           </button>
         ),

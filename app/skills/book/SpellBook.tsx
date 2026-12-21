@@ -3,7 +3,7 @@
  * optional bookmark tabs above, optional paging footer below.
  * ──────────────────────────────────────────────────────────────────── */
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 
 export type BookTab = { key: string; label: string; done?: boolean; muted?: boolean };
 
@@ -46,6 +46,22 @@ export default function SpellBook({
   const hasTabs = !!tabs && tabs.length > 0;
   const tabId = (i: number) => `${uid}-tab-${i}`;
   const spreadId = `${uid}-spread`;
+  const tabEls = useRef<(HTMLButtonElement | null)[]>([]);
+
+  /** Roving tabindex: arrows wrap, Home/End jump; focus follows selection. */
+  const onTabKey = (e: React.KeyboardEvent, i: number) => {
+    const n = tabs?.length ?? 0;
+    const next =
+      e.key === "ArrowRight" ? (i + 1) % n
+      : e.key === "ArrowLeft" ? (i - 1 + n) % n
+      : e.key === "Home" ? 0
+      : e.key === "End" ? n - 1
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    onTabChange?.(next);
+    tabEls.current[next]?.focus();
+  };
 
   return (
     <div
@@ -61,8 +77,14 @@ export default function SpellBook({
                 key={t.key}
                 id={tabId(i)}
                 role="tab"
+                type="button"
+                ref={(el) => {
+                  tabEls.current[i] = el;
+                }}
                 aria-controls={spreadId}
                 aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                onKeyDown={(e) => onTabKey(e, i)}
                 onClick={() => onTabChange?.(i)}
                 className={`flex h-6 min-w-0 shrink items-center gap-1 truncate border-2 border-b-0 border-[#2a1a10] px-1.5 font-pixel-mono text-[7px] uppercase leading-none md:px-2.5 md:text-[8px] ${
                   selected
@@ -72,6 +94,8 @@ export default function SpellBook({
               >
                 {t.done && <span aria-hidden>✓</span>}
                 <span className="truncate">{t.label}</span>
+                {t.done && <span className="sr-only">, filled</span>}
+                {t.muted && <span className="sr-only">, locked</span>}
               </button>
             );
           })}
@@ -105,6 +129,7 @@ export default function SpellBook({
         {footer && (
           <div className="flex h-8 shrink-0 items-center justify-between pt-1 text-[#f4ecd8]">
             <button
+              type="button"
               onClick={() => footer.onTurn(-1)}
               disabled={!footer.canBack}
               aria-label="Previous page"
@@ -114,6 +139,7 @@ export default function SpellBook({
             </button>
             <span className="font-pixel-mono text-[10px] opacity-80">{footer.label}</span>
             <button
+              type="button"
               onClick={() => footer.onTurn(1)}
               disabled={!footer.canForward}
               aria-label="Next page"

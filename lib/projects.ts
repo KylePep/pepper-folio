@@ -608,12 +608,12 @@ export function getProjectSkills(project: Project): Set<SkillId> {
   return new Set(Object.values(project.stack).flat());
 }
 
-/** Flat, de-duplicated label list (handy for tech badges on cards). */
 /** Projects that use a skill in any layer, in `projects` order. */
 export function getProjectsUsingSkill(id: SkillId): Project[] {
   return projects.filter((p) => getProjectSkills(p).has(id));
 }
 
+/** Flat, de-duplicated label list (handy for tech badges on cards). */
 export function getProjectTechLabels(project: Project): string[] {
   return [...getProjectSkills(project)].map((id) => SKILLS[id].label);
 }
@@ -656,6 +656,11 @@ export const FLAIR_LAYER_COLORS: Record<Exclude<StackLayer, CoreLayer>, string> 
   integration: COLORS.market,
   practice: COLORS.citadel,
 };
+
+/** Shard colour for a flair skill's layer. */
+export function flairColor(layer: StackLayer): string {
+  return FLAIR_LAYER_COLORS[layer as Exclude<StackLayer, CoreLayer>];
+}
 
 export type PaletteGroup = { layer: StackLayer; label: string; skills: SkillId[] };
 

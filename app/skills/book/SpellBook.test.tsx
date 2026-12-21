@@ -78,3 +78,40 @@ test("without tabs the shell is a labelled region", () => {
   render(<SpellBook title="Flair" turnIndex={0} left="L" right="R" />);
   expect(screen.getByRole("region", { name: "Flair" })).toBeTruthy();
 });
+
+test("arrow keys, Home and End move between tabs with roving tabindex", async () => {
+  const three = [...tabs, { key: "c", label: "Gamma" }];
+  const onTabChange = vi.fn();
+  render(<SpellBook title="Core" tabs={three} activeTab={0} onTabChange={onTabChange} turnIndex={0} left="L" right="R" />);
+  const [a, b, c] = screen.getAllByRole("tab");
+  expect(a.getAttribute("tabindex")).toBe("0");
+  expect(b.getAttribute("tabindex")).toBe("-1");
+  a.focus();
+  await userEvent.keyboard("{ArrowLeft}");
+  expect(onTabChange).toHaveBeenLastCalledWith(2);
+  expect(document.activeElement).toBe(c);
+  await userEvent.keyboard("{ArrowRight}");
+  expect(onTabChange).toHaveBeenLastCalledWith(0);
+  expect(document.activeElement).toBe(a);
+  await userEvent.keyboard("{End}");
+  expect(onTabChange).toHaveBeenLastCalledWith(2);
+  await userEvent.keyboard("{Home}");
+  expect(onTabChange).toHaveBeenLastCalledWith(0);
+  await userEvent.keyboard("{ArrowRight}");
+  expect(onTabChange).toHaveBeenLastCalledWith(1);
+  expect(document.activeElement).toBe(b);
+});
+
+test("tabs expose filled and locked state to screen readers", () => {
+  render(
+    <SpellBook
+      title="Core"
+      tabs={[{ key: "a", label: "Alpha", done: true }, { key: "b", label: "Beta", muted: true }]}
+      turnIndex={0}
+      left="L"
+      right="R"
+    />,
+  );
+  expect(screen.getByRole("tab", { name: /^Alpha, filled/ })).toBeTruthy();
+  expect(screen.getByRole("tab", { name: /^Beta, locked/ })).toBeTruthy();
+});

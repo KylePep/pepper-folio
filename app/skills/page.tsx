@@ -16,11 +16,12 @@ export default function SkillsPage() {
   // Pause button: freezes the flair orbit and shows the active crystal's details
   const [detailsOpen, setDetailsOpen] = useState(false);
 
-  const coreBookRef = useRef<HTMLElement>(null);
+  const bookRef = useRef<HTMLElement>(null);
 
-  // The clear button unmounts itself on reset; park focus on the core book's first tab.
+  // The clear button unmounts itself on reset; park focus on the shown book's first tab (or first button).
   const handleReset = () => {
-    coreBookRef.current?.querySelector<HTMLElement>('[role="tab"]')?.focus();
+    const book = bookRef.current;
+    (book?.querySelector<HTMLElement>('[role="tab"]') ?? book?.querySelector<HTMLElement>("button"))?.focus();
     circle.reset();
   };
 
@@ -44,7 +45,8 @@ export default function SkillsPage() {
         </>
       }
       controls={[
-        { keys: ["Click"], action: "Place a skill" },
+        { keys: ["Click"], action: "Choose a skill" },
+        { keys: ["Place", "Drag"], action: "Put it in the circle" },
         { keys: ["Click"], action: "Focus a ring" },
         { keys: ["Swipe", "← →"], action: "Move between crystals" },
         { keys: ["Tap"], action: "Flip a crystal" },
@@ -127,7 +129,7 @@ export default function SkillsPage() {
           <div className="flex h-[min(300px,40dvh)] shrink-0 flex-col px-3 pb-3 md:h-auto md:items-center md:justify-center md:px-12 md:pb-0 lg:pr-16">
             <div className="flex min-h-0 w-full flex-1 flex-col md:max-w-160 md:flex-none">
               <section
-                ref={displayBook === "core" ? coreBookRef : undefined}
+                ref={bookRef}
                 className="flex min-h-0 flex-1 flex-col md:h-96 md:flex-none"
               >
                 {displayBook === "core" ? (

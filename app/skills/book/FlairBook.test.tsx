@@ -24,6 +24,15 @@ test("a contents entry turns to that category", async () => {
   const target = groups.find((g) => spreadOfPage(starts[g.layer] ?? 0) > 0)!;
   await userEvent.click(screen.getByRole("button", { name: `${target.label}, page ${starts[target.layer]}` }));
   expect(screen.getByRole("heading", { name: target.label })).toBeTruthy();
+  expect(document.activeElement).toBe(screen.getByRole("heading", { name: target.label }));
+});
+
+test("the flair card's description is announced", async () => {
+  render(<FlairBook />);
+  await userEvent.click(await showRow("Docker"));
+  const dialog = screen.getByRole("dialog", { name: "Docker" });
+  const desc = document.getElementById(dialog.getAttribute("aria-describedby")!);
+  expect(desc?.textContent).toBeTruthy();
 });
 
 /** Turn forward until the row labelled `label` is on screen. */

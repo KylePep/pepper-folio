@@ -1,7 +1,8 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Collectible from "@/components/collectibles/Collectible";
 import {
   SKILLS,
+  getOpenLayers,
   getProjectsUsingSkill,
   getSkillPalette,
   getValidOptions,
@@ -50,6 +51,12 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
   // Selection resets whenever the layer changes (adjusted during render, not in an effect).
   const [selection, setSelection] = useState<Selection>(null);
   if (selection && selection.layer !== layer) setSelection(null);
+  // A change to the layer's chosen skill (drag, place, remove) drops the explicit selection so the default shows.
+  const [prevChosen, setPrevChosen] = useState(chosen);
+  if (prevChosen !== chosen) {
+    setPrevChosen(chosen);
+    if (selection) setSelection(null);
+  }
   const defaultId = chosen ?? group.skills.find((id) => stateOf(id) === "usable") ?? group.skills[0];
   const selectedId =
     selection && selection.layer === layer && group.skills.includes(selection.id) ? selection.id : defaultId;
@@ -87,6 +94,8 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
                 <img src={SKILLS[id].icon} alt="" className="h-5 w-5 shrink-0 [image-rendering:pixelated]" />
                 <span className="min-w-0 flex-1 break-words">{SKILLS[id].label}</span>
                 {state === "chosen" && <span aria-hidden>✓</span>}
+                {state === "chosen" && <span className="sr-only">, in circle</span>}
+                {state === "blocked" && <span className="sr-only">, not available</span>}
               </button>
             </li>
           );
@@ -101,6 +110,26 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
   );
 
   const selectedState = stateOf(selectedId);
+
+  // Place turns to the next category that still needs a skill (drag and row clicks do not).
+  const refocusTab = useRef(false);
+  useEffect(() => {
+    if (!refocusTab.current) return;
+    refocusTab.current = false;
+    document.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+  }, [activeIndex]);
+  const handlePlace = () => {
+    onPlace(layer, selectedId);
+    const open = new Set(getOpenLayers({ ...slots, [layer]: selectedId }));
+    for (let step = 1; step < palette.length; step++) {
+      const next = palette[(activeIndex + step) % palette.length].layer as CoreLayer;
+      if (open.has(next)) {
+        refocusTab.current = true;
+        onFocusLayer(next);
+        return;
+      }
+    }
+  };
   const used = getProjectsUsingSkill(selectedId);
   const shown = used.slice(0, USED_IN_LIMIT).map((p) => p.title);
   const more = used.length - shown.length;
@@ -111,36 +140,25 @@ export default function CoreBook({ slots, openLayers, focusedLayer, onPlace, onC
       <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden">
         <p className="text-base leading-tight md:text-lg">{SKILLS[selectedId].description}</p>
         {used.length > 0 && (
-          <p className="line-clamp-3 text-base leading-tight opacity-80 md:line-clamp-none">
+          <p className="line-clamp-3 text-base leading-tight opacity-80 md:line-clamp-5">
             Used in {shown.join(", ")}
             {more > 0 ? `, +${more} more` : ""}
           </p>
         )}
       </div>
       <div className="flex shrink-0 flex-col gap-1">
-        {selectedState === "chosen" ? (
-          <button
-            type="button"
-            onClick={() => onClear(layer)}
-            className="bg-[#1b1626] px-2 py-1 font-pixel-mono text-[8px] uppercase text-[#f4ecd8]"
-          >
-            Remove from circle
-          </button>
-        ) : (
-          <>
-            <button
-              type="button"
-              disabled={selectedState === "blocked"}
-              aria-describedby={selectedState === "blocked" ? noteId : undefined}
-              onClick={() => onPlace(layer, selectedId)}
-              className="bg-[#1b1626] px-2 py-1 font-pixel-mono text-[8px] uppercase text-[#f4ecd8] disabled:opacity-40"
-            >
-              Place in circle
-            </button>
-            {selectedState === "blocked" && (
-              <span id={noteId} className="text-sm leading-tight opacity-70">Not available with the current circle</span>
-            )}
-          </>
+        {/* One button for both actions so focus survives Place <-> Remove. */}
+        <button
+          type="button"
+          disabled={selectedState === "blocked"}
+          aria-describedby={selectedState === "blocked" ? noteId : undefined}
+          onClick={() => (selectedState === "chosen" ? onClear(layer) : handlePlace())}
+          className="bg-[#1b1626] px-2 py-1 font-pixel-mono text-[8px] uppercase text-[#f4ecd8] disabled:opacity-40"
+        >
+          {selectedState === "chosen" ? "Remove from circle" : "Place in circle"}
+        </button>
+        {selectedState === "blocked" && (
+          <span id={noteId} className="text-sm leading-tight opacity-70">Not available with the current circle</span>
         )}
       </div>
     </div>
