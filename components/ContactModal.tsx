@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import Modal from "./Modal";
-
-// TODO: swap in your real URLs
-const LINKS = {
-  github: "https://github.com/KylePep",
-  linkedin: "https://www.linkedin.com/in/kyle-peppersack/",
-  email: "kylepcodes@gmail.com",
-  resume: "/resume.pdf",
-};
+import { CONTACT as LINKS } from "@/lib/contact";
 
 const linkClass =
   "flex items-center justify-between border-2 border-white/40 px-4 py-3 text-sm transition hover:border-white hover:bg-white/10 focus-visible:border-white focus-visible:outline-none";
@@ -46,7 +39,7 @@ export function ContactModal({ triggerClassName = "" }: ContactModalProps) {
             </a>
           </li>
           <li>
-            <a href={LINKS.email} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <a href={LINKS.email} className={linkClass}>
               Email <span aria-hidden>→</span>
             </a>
           </li>

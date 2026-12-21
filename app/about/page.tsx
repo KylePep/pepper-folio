@@ -5,6 +5,7 @@ import SideScrollGrid, { GridCell } from "./SideScrollGrid";
 import World, { WorldGate } from "./World";
 import TitleScreen from "@/components/TitleScreen";
 import Collectible from "@/components/collectibles/Collectible";
+import { CONTACT } from "@/lib/contact";
 
 /*
   Layout convention (5 cols × 5 rows):
@@ -22,7 +23,7 @@ import Collectible from "@/components/collectibles/Collectible";
   one empty cell between them. If a sign needs company, give the company its own grid.
 
   Each world answers one question a hiring manager has:
-    Dawn     Who is this?                  → summary, stack, the retail years
+    Dawn     Who is this?                  → summary + contact links, stack, retail, CodeWorks
     Sunrise  What can he do?               → skills
     Day      Has he done it in production? → state work with numbers, current contract
     Dusk     What does he build alone?     → side projects
@@ -31,12 +32,14 @@ import Collectible from "@/components/collectibles/Collectible";
 
 /* ---------- Small helpers so each "world" reads like level data ---------- */
 
-/** Static bubble hanging in the air: a level sign / headline. */
-function Sign({ world, title, children }: { world?: string; title: string; children?: ReactNode }) {
+/** Static bubble hanging in the air: a level sign / headline.
+ *  Heading outline: site header h1 → intro and gate chapters h2 → signs h3. */
+function Sign({ world, title, level = 3, children }: { world?: string; title: string; level?: 2 | 3; children?: ReactNode }) {
+  const Heading = level === 2 ? "h2" : "h3";
   return (
     <div className="pixel-bubble flex flex-col gap-2 w-full m-4 z-100">
       {world && <p className="font-pixel-sans text-base uppercase leading-none tracking-widest opacity-70">{world}</p>}
-      {title && <span className="text-base lg:text-2xl font-pixel-mono">{title}</span>}
+      {title && <Heading className="text-base lg:text-2xl font-pixel-mono">{title}</Heading>}
       {/* Sentence case and a larger size: VT323 runs small, and all caps is slow to read in sentences */}
       {children && <div className="font-pixel-sans text-xl leading-none lg:text-2xl">{children}</div>}
     </div>
@@ -141,6 +144,39 @@ function SignLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+const contactLinks = [
+  { icon: "hn-programming", label: "Résumé", href: CONTACT.resume },
+  { icon: "hn-github", label: "GitHub", href: CONTACT.github },
+  { icon: "hn-linkedin", label: "LinkedIn", href: CONTACT.linkedin },
+  { icon: "hn-envelope", label: "Email", href: CONTACT.email },
+];
+
+/** One contact link for the intro's top row: just the icon on mobile, icon over its label on desktop. */
+function ContactIcon({ icon, label, href }: (typeof contactLinks)[number]) {
+  return (
+    <a href={href} aria-label={label} title={label} className="pixel-bubble flex flex-col items-center gap-1 text-center">
+      <i className={`hn ${icon} text-2xl lg:text-4xl`} aria-hidden />
+      <span className="hidden font-pixel-sans text-lg uppercase leading-none lg:block" aria-hidden>{label}</span>
+    </a>
+  );
+}
+
+/** Résumé and socials, inside a sign's body. Used on the last stop. */
+function ContactLinks() {
+  return (
+    <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {contactLinks.map(({ icon, label, href }) => (
+        <li key={label}>
+          <a href={href} className="inline-flex items-center gap-2 underline underline-offset-4">
+            <i className={`hn ${icon}`} aria-hidden />
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** A sign in its standard slot: cols 2–4, starting at row 2. */
 function Board({ rows = 1, children, colspan = 3, colStart = 2 }: { rows?: 1 | 2; children: ReactNode; colspan?: 3 | 4; colStart?: number }) {
   return (
@@ -234,18 +270,17 @@ function TimeIcon({ time, className = "" }: { time: TimeOfDay; className?: strin
   );
 }
 
-/** Black transition between worlds: time-of-day icon + chapter name. */
+/** Black transition between worlds: time-of-day icon + chapter name.
+ *  `children` (e.g. a collectible) get row 3 to themselves, so they don't depend on the text above. */
 function Gate({ children, time, chapter, platHeight = "none" }: { children?: ReactNode; time: TimeOfDay; chapter: string; platHeight?: keyof typeof platformHeights }) {
   return (
     <WorldGate>
       <SideScrollGrid cols={1} rows={4}>
         <GridCell col={1} row={1} rowSpan={2} className="flex-col justify-center gap-4 text-center text-white">
           <TimeIcon time={time} className="size-10 lg:size-16" />
-          <p className="font-pixel-mono text-base lg:text-xl">{chapter}</p>
-          <div className="relative">
-            {children}
-          </div>
+          <h2 className="font-pixel-mono text-base lg:text-xl">{chapter}</h2>
         </GridCell>
+        {children && <GridCell col={1} row={3} className="relative z-10">{children}</GridCell>}
         <GridCell col={1} row={4}><Platform height={platHeight} /></GridCell>
       </SideScrollGrid>
     </WorldGate>
@@ -266,7 +301,7 @@ export default function AboutPage() {
         description={
           <>
             <p>Travel left to right through my story, one stage at a time.</p>
-            <p>Each stop is a chapter: where I started, what I've built, and where I'm headed.</p>
+            <p>Each stop is a chapter: where I started, what I&apos;ve built, and where I&apos;m headed.</p>
           </>
         }
         controls={[
@@ -278,7 +313,6 @@ export default function AboutPage() {
       >
         <HorizontalRoom>
           <div className="flex h-full w-max">
-
             {/* ================= DAWN: who is this? ================= */}
             <World
               background={[
@@ -295,29 +329,31 @@ export default function AboutPage() {
             >
               {/* INTRO */}
               <SideScrollGrid>
-                <Board colspan={4}>
-                  <Sign world="About" title="Kyle Peppersack">
-                    Full-stack software engineer with a love for a frontend powered by the backend.
+                {/* Résumé and socials up front (row 1, cols 2–5), for readers who won't travel the whole way */}
+                {contactLinks.map((link, i) => (
+                  <GridCell key={link.label} col={i + 2} row={1}>
+                    <ContactIcon {...link} />
+                  </GridCell>
+                ))}
+                {/* The scroll hint lives inside the sign: a bubble in row 4 would touch it */}
+                <Board rows={2} colspan={4}>
+                  <Sign world="About · Meridian, ID" title="Kyle Peppersack" level={2}>
+                    <p>Full-stack engineer. I&apos;ve shipped production state-government apps, I take over stalled projects, and clients ask for me by name.</p>
+                    <p className="mt-3 opacity-70">Scroll or drag →</p>
                   </Sign>
                 </Board>
-                {/* a row below and a column over from the sign, so they don't touch */}
-                <GridCell col={4} row={4} colSpan={2}>
-                  <Sign title="">
-                    <span className="block text-center">Scroll or drag →</span>
-                  </Sign>
-                </GridCell>
                 <Ground height="half" />
               </SideScrollGrid>
 
               {/* STACK */}
               <SideScrollGrid>
-                <Board>
+                <Board colspan={4}>
                   <Sign title="What I Work With">
-                    <p>React, TypeScript, .NET, Node, PostgreSQL.</p>
-                    <p>Mostly production systems, with a lot of accessibility work.</p>
+                    <p>React, TypeScript, .NET, Node and PostgreSQL.</p>
+                    <p>PHP and WordPress in production for Idaho state agencies, with a lot of accessibility work.</p>
                   </Sign>
                 </Board>
-                <Line>I've learned crusty code bases and started from scratch.</Line>
+                <Line>I&apos;ve taken over legacy codebases and started others from scratch.</Line>
                 <Ground height="half" />
               </SideScrollGrid>
 
@@ -331,15 +367,21 @@ export default function AboutPage() {
                 <Line>I made small games on the side back then.</Line>
                 <Ground height="half" />
               </SideScrollGrid>
+
+              {/* CODEWORKS */}
+              <SideScrollGrid>
+                <Board>
+                  <Sign world="2023" title="CodeWorks">
+                    A 13-week, full-time, full-stack bootcamp.
+                  </Sign>
+                </Board>
+                <Line>After it, I worked overnights and coded on lunches and days off.</Line>
+                <Ground height="half" />
+              </SideScrollGrid>
             </World>
 
             <Gate time="sunrise" chapter="Skills" platHeight="quarter">
-              <p>Work hard, study well, and eat and sleep plenty.</p>
-              <p>That is the Turtle Hermit way.</p>
-              <p className="mt-2 opacity-70">Master Roshi</p>
-              <div className="absolute -bottom-24 left-1/2 -translate-x-1/2">
-                <Collectible id="fourStarDragonBall" />
-              </div>
+              <Collectible id="fourStarDragonBall" />
             </Gate>
 
             {/* ================= SUNRISE: what can he do? ================= */}
@@ -357,14 +399,14 @@ export default function AboutPage() {
               <SideScrollGrid>
                 <Board rows={2} colspan={4}>
                   <Sign world="Skill" title="Backend Systems">
-                    Auth, relational schemas, and third-party APIs, on new projects and large existing ones.
+                    Auth, relational schemas and third-party APIs in .NET and Node, plus production PHP for state clients. New projects and large existing ones.
                   </Sign>
                 </Board>
-                <Line>After CodeWorks I worked overnights and coded on lunches and days off.</Line>
               </SideScrollGrid>
 
               <SideScrollGrid>
                 <Tags colStart={1} first={<Pickup label=".NET" image="/icons/backend/dotnet.svg" />} second={<Pickup label="NODE" image="/icons/backend/nodejs_express.svg" />} />
+                <Tags colStart={4} first={<Pickup label="PHP" image="/icons/languages/php.svg" />} />
               </SideScrollGrid>
 
               {/* FULL-STACK DELIVERY */}
@@ -378,6 +420,7 @@ export default function AboutPage() {
 
               <SideScrollGrid>
                 <Tags colStart={1} first={<Pickup label="REACT" image="/icons/frontend/react.png" />} second={<Pickup label="TYPESCRIPT" image="/icons/languages/typescript.png" />} />
+                <Tags colStart={4} first={<Pickup label="POSTGRESQL" image="/icons/database/postgresql.svg" />} />
               </SideScrollGrid>
 
               {/* ACCESSIBILITY */}
@@ -390,25 +433,25 @@ export default function AboutPage() {
               </SideScrollGrid>
 
               <SideScrollGrid>
-                <Tags colStart={1} first={<Pickup label="WCAG 2.1" image="https://www.w3.org/WAI/WCAG21/wcag2.1AA-v" />} />
+                <Tags colStart={1} first={<Pickup label="WCAG 2.1" image="/icons/misc/wcag.svg" />} />
               </SideScrollGrid>
 
               {/* AI */}
               <SideScrollGrid>
-                <Board colStart={1} rows={2}>
+                <Board colStart={1} rows={2} colspan={4}>
                   <Sign world="Skill" title="LLM Integration">
                     PartyUp uses the Anthropic API to generate a profile schema for each game.
                   </Sign>
                 </Board>
-                <Tags colStart={4} first={<Pickup label="ANTHROPIC API" image="/icons/misc/anthropic.png" />} />
+              </SideScrollGrid>
+
+              <SideScrollGrid>
+                <Tags colStart={1} first={<Pickup label="ANTHROPIC API" image="/icons/misc/anthropic.png" />} />
               </SideScrollGrid>
 
             </World>
 
-            <Gate time="day" chapter="The Work" platHeight="half">
-              <p>It's over 9000!</p>
-              <p className="mt-2 opacity-70">Vegeta</p>
-            </Gate>
+            <Gate time="day" chapter="The Work" platHeight="half" />
 
             {/* ================= DAY: has he done it in production? ================= */}
             <World
@@ -421,21 +464,34 @@ export default function AboutPage() {
                 { src: "/adventure/3_day/day_1.png", speed: 1, height: "30%" },
               ]}
             >
-              {/* DFM */}
+              {/* FREELANCE */}
               <SideScrollGrid>
                 <Board rows={2} colspan={4}>
-                  <Sign world="In Time Tec · Idaho DFM" title="Plugin Rebuild">
-                    Took over a plugin that didn't meet requirements, refactored it to MVC, and wrote most of its production code.
+                  <Sign world="Freelance · 2024–25" title="Small-Business Sites">
+                    Built client sites and web apps in Vue, from requirements through deploy and support. I was the designer too.
                   </Sign>
                 </Board>
-                <Line>They asked for me by name for Phase 2.</Line>
+                <Ground height="threeQuarter" />
+              </SideScrollGrid>
+
+              {/* DFM */}
+              <SideScrollGrid>
+                <GridCell col={2} row={1} colSpan={3}><Pickup amount="2" label="contracts at once" /></GridCell>
+                <Board rows={2} colspan={4}>
+                  <Sign world="In Time Tec · Idaho DFM · 2025–26" title="Plugin Rebuild">
+                    Took over a plugin that didn&apos;t meet requirements, refactored it to MVC, and wrote most of its production code.
+                  </Sign>
+                </Board>
+
                 <Ground height="threeQuarter" />
               </SideScrollGrid>
 
               {/* ITC */}
               <SideScrollGrid>
+                <GridCell col={2} row={1} colSpan={3}><Pickup amount="500+" label="tasks tracked" /></GridCell>
+
                 <Board rows={2} colspan={4}>
-                  <Sign world="In Time Tec · Idaho Tax Commission" title="Theme Upgrade">
+                  <Sign world="In Time Tec · Idaho Tax Commission · 2025–26" title="Theme Upgrade">
                     Picked up a stalled project with no PM, set up a prod-like dev environment, and shipped the v3 to v4 upgrade.
                   </Sign>
                 </Board>
@@ -444,11 +500,13 @@ export default function AboutPage() {
 
               {/* NUMBERS: two grids so the three tags never touch */}
               <SideScrollGrid>
-                <Tags colStart={1}
+                <GridCell col={1} row={1} colSpan={4}><Pickup amount="200+" label="WCAG fixes in 3 days" /></GridCell>
+                <Line>They asked for me by name for Phase 2.</Line>
+                {/* <Tags colStart={1}
                   first={<Pickup amount="200+" label="WCAG fixes in 3 days" />}
                   second={<Pickup amount="500+" label="tasks tracked" />}
                 />
-                <Tags colStart={4} first={<Pickup amount="2" label="contracts at once" />} />
+                <Tags colStart={4} first={<Pickup amount="2" label="contracts at once" />} /> */}
                 <Ground height="threeQuarter" />
               </SideScrollGrid>
 
@@ -458,8 +516,8 @@ export default function AboutPage() {
 
               {/* CURRENT */}
               <SideScrollGrid>
-                <Board rows={2}>
-                  <Sign world="Staying Loud Marketing · Now" title="Site Rebuild">
+                <Board rows={2} colStart={1} colspan={4}>
+                  <Sign world="Staying Loud Marketing · 2026–Now" title="Site Rebuild">
                     Leading the technical side of a client rebuild, including a custom WordPress filtering plugin.
                   </Sign>
                 </Board>
@@ -467,10 +525,7 @@ export default function AboutPage() {
               </SideScrollGrid>
             </World>
 
-            <Gate time="dusk" chapter="Side Projects" platHeight="half">
-              <p>To test your limits and push yourself beyond them.</p>
-              <p className="mt-2 opacity-70">Vegeta</p>
-            </Gate>
+            <Gate time="dusk" chapter="Side Projects" platHeight="half" />
 
             {/* ================= DUSK: what does he build on his own? ================= */}
             <World
@@ -482,28 +537,28 @@ export default function AboutPage() {
                 { src: "/adventure/4_dusk/dusk_1.png", speed: 1.5, height: "100%" },
               ]}
             >
-              {/* LAID OFF */}
+              {/* BETWEEN CONTRACTS */}
               <SideScrollGrid>
                 <Board>
-                  <Sign world="February 2026" title="Laid Off" />
+                  <Sign world="Feb–Jun 2026" title="Between Contracts" />
                 </Board>
                 <Line>So I built something.</Line>
               </SideScrollGrid>
 
               {/* PARTYUP */}
               <SideScrollGrid>
-                <Board rows={2}>
+                <Board rows={2} colStart={1} colspan={4}>
                   <Sign world="Side Project" title="PartyUp">
                     <p>Matchmaking for multiplayer gamers. React, .NET, PostgreSQL, Docker, AWS.</p>
                     <SignLink href="https://partyup.kylepep.dev">Try it →</SignLink>
                   </Sign>
                 </Board>
-                <Line>It's live. Go find a group.</Line>
+                <Line>It&apos;s live. Go find a group.</Line>
               </SideScrollGrid>
 
               {/* WORLD WAR DRAGON */}
               <SideScrollGrid>
-                <Board rows={2}>
+                <Board rows={2} colStart={1} colspan={4}>
                   <Sign world="Hackathon · 2nd Place" title="World War Dragon">
                     <p>A clicker RPG with a shared boss fight, built solo in one week.</p>
                     <SignLink href="/projects">See it →</SignLink>
@@ -513,22 +568,19 @@ export default function AboutPage() {
               </SideScrollGrid>
 
               {/* Filter Forge */}
-              <SideScrollGrid>
-                <Board rows={2}>
+              <SideScrollGrid >
+                <Board rows={2} colStart={1} colspan={4}>
                   <Sign world="Client Project" title="Filter Forge">
-                    <p>A custom WordPress plugin, I couldn't find a plugin that satisfied my client's needs so I built one. Works better than any of the ones I've tested in my opinion.</p>
+                    <p>Built when no existing plugin met my client&apos;s needs. Highly customizable and works directly inside Elementor.</p>
+                    <p>It respects tag and metadata hierarchies instead of dumping every option into one flat list.</p>
                     {/* <SignLink href="/projects">See it →</SignLink> */}
                   </Sign>
                 </Board>
               </SideScrollGrid>
             </World>
 
-            <Gate time="night" chapter="Miles to Go">
-              <p>The woods are lovely, dark and deep,</p>
-              <p>But I have promises to keep,</p>
-              <p>And miles to go before I sleep,</p>
-              <p>And miles to go before I sleep.</p>
-              <p className="mt-2 opacity-70">Robert Frost</p>
+            <Gate time="night" chapter="Miles to Go" >
+              <Collectible id="longSword" size={128} />
             </Gate>
 
             {/* ================= NIGHT: what's he like to work with? ================= */}
@@ -548,7 +600,7 @@ export default function AboutPage() {
             >
               {/* HOW I WORK */}
               <SideScrollGrid>
-                <Board rows={2}>
+                <Board rows={2} colspan={4}>
                   <Sign title="How I Work">
                     <p>I do my best work when I own a feature end to end.</p>
                     <p>I want my code to be easy for the next engineer to work in.</p>
@@ -560,51 +612,48 @@ export default function AboutPage() {
               <SideScrollGrid>
                 <Board rows={2}>
                   <Sign title="Outside of work">
-                    Longsword fencing - HEMA, Dragon Ball and leather craft.
+                    Longsword fencing (HEMA), leathercraft, and Dragon Ball.
                   </Sign>
                 </Board>
-                <GridCell col={3} row={4}>
-                  <Collectible id="longSword" size={128} />
-                </GridCell>
-                <Line>It's so fun to suck at something new.</Line>
+                <Line>The fun part is learning under pressure.</Line>
               </SideScrollGrid>
 
               {/* CONTACT: links live inside the sign, so nothing sits right under it */}
               <SideScrollGrid>
-                <Board rows={2}>
+                <Board rows={2} colspan={4}>
                   <Sign title="Looking to Switch to Multiplayer">
-                    <p>Open to frontend and full-stack roles. Anything else if you give me two weeks to ramp up.</p>
-                    <nav className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <i className="hn hn-programming"></i>
-                      <a href="/resume.pdf" className="underline underline-offset-4">Résumé</a>
-                      <i className="hn hn-github"></i>
-                      <a href="https://github.com/KylePep" className="underline underline-offset-4">GitHub</a>
-                      <i className="hn hn-linkedin"></i>
-                      <a href="https://www.linkedin.com/in/kyle-peppersack" className="underline underline-offset-4">LinkedIn</a>
-                      <i className="hn hn-envelope"></i>
-                      <a href="mailto:kylepcodes@gmail.com" className="underline underline-offset-4">Email</a>
-                    </nav>
+                    <p>Open to frontend and full-stack roles. I ramp up fast on unfamiliar codebases.</p>
+                    <ContactLinks />
                   </Sign>
                 </Board>
-                <Line>If you made it this far, I appreciate you taking the time.</Line>
               </SideScrollGrid>
 
               {/* breathing room under the stars */}
-              <SideScrollGrid />
+              <SideScrollGrid>
+                <Line>If you made it this far, I appreciate you taking the time.</Line>
+              </SideScrollGrid>
 
               {/* THE END */}
               <SideScrollGrid>
                 <Board rows={2} colspan={4}>
-                  <Sign title="The future is still so much bigger than the past.">
-                    <span className="opacity-70">Tim Berners-Lee</span>
+                  {/* A quote, not a section: blockquote instead of a heading */}
+                  <Sign title="">
+                    <figure>
+                      <blockquote className="font-pixel-mono text-base lg:text-2xl">The future is still so much bigger than the past.</blockquote>
+                      <figcaption className="mt-2 opacity-70">Tim Berners-Lee</figcaption>
+                    </figure>
                   </Sign>
                 </Board>
 
-                <GridCell col={4} row={4}>
-                  <p className="mt-4 text-sm opacity-70">
+                <GridCell col={3} colSpan={2} row={4} className="flex gap-4">
+                  <p className="text-sm opacity-70">
                     Icons from{" "}
                     <a href="https://pixeliconlibrary.com" className="underline">Pixel Icon Library</a>{" "}
                     by HackerNoon
+                  </p>
+                  <p className="text-sm opacity-70">
+                    Parallax backgrounds by{" "}
+                    <a href="https://ansimuz.itch.io" className="underline">Luis Zuno (@ansimuz)</a>
                   </p>
                 </GridCell>
 
