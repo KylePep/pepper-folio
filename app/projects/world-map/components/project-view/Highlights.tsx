@@ -1,6 +1,6 @@
-import type { Achievement } from "../../projectDetails";
+import type { Highlight } from "../../projectDetails";
 
-export function Achievements({ items }: { items: Achievement[] }) {
+export function Highlights({ items }: { items: Highlight[] }) {
   return (
     <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {items.map((a, i) => (

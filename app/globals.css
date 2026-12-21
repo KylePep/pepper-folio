@@ -659,7 +659,7 @@ h3 {
   }
 }
 
-/* Side by side with a gallery: the Quest Log matches the gallery's height and scrolls. */
+/* Side by side with a gallery: the Overview matches the gallery's height and scrolls. */
 @media (min-width: 768px) {
   .qv-media-row:has(> .qv-gallery) .qv-log-scroll {
     position: absolute;
