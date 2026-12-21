@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  CORE_LAYERS,
   getOpenLayers,
   getSummonedProjects,
   getValidOptions,
@@ -41,8 +42,11 @@ export function useSkillCircle() {
     const next = { ...slots, [layer]: id };
     setSlots(next);
     dropStaleActive(next);
-    // turn the book to the next layer that still needs filling
-    setCurrentLayer(getOpenLayers(next).find((l) => !next[l]) ?? null);
+    // turn to the next layer that still needs a skill (wrapping); stay put when none is open
+    const open = new Set(getOpenLayers(next));
+    const i = CORE_LAYERS.indexOf(layer);
+    const following = CORE_LAYERS.map((_, k) => CORE_LAYERS[(i + 1 + k) % CORE_LAYERS.length]).find((l) => open.has(l));
+    setCurrentLayer(following ?? layer);
   }
 
   function clearSlot(layer: CoreLayer) {

@@ -1,0 +1,117 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+  .wood { background: repeating-linear-gradient(0deg, #5a3a22 0 22px, #4a2f1b 22px 24px); border: 3px solid #111; position: relative; overflow: hidden; font-family: 'VT323', monospace; color: #f4ecd8; }
+  .cap { font: 12px monospace; color: #f4ecd8; margin: 6px 0 2px; opacity: .85; }
+  .hdr { height: 40px; background: #111; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-family: 'Press Start 2P'; font-size: 9px; }
+  .ring { border-radius: 50%; border: 3px solid #8a7a4a; opacity: .7; display: grid; place-items: center; font-family: 'Press Start 2P'; font-size: 8px; color: #c9b98a; }
+  .q { position: absolute; width: 30px; height: 30px; border: 2px solid #ffffff80; background: #0009; display: grid; place-items: center; font-family: 'Press Start 2P'; font-size: 9px; color: #65d3ff; }
+  .tabs { display: flex; gap: 3px; padding: 0 10px; height: 24px; align-items: flex-end; }
+  .tab { font-family: 'Press Start 2P'; font-size: 7px; padding: 6px 7px 5px; background: #6b3b5a; color: #f4ecd8c0; border: 2px solid #2a1a10; border-bottom: none; }
+  .tab.on { background: #e9dcb8; color: #3f3222; padding-bottom: 8px; }
+  .cover { background: #6b2f4a; border: 3px solid #2a1a10; padding: 6px; box-shadow: 0 4px 0 #2a1a10; position: relative; }
+  .spread { display: flex; height: 100%; background: #e9dcb8; position: relative; }
+  .spread::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: linear-gradient(90deg, #0000, #0003, #0000); }
+  .page { flex: 1; padding: 10px 10px 8px; color: #3f3222; display: flex; flex-direction: column; min-width: 0; }
+  .ph { font-family: 'Press Start 2P'; font-size: 8px; margin: 4px 0 6px; color: #6b2f4a; }
+  .row { display: flex; align-items: center; gap: 8px; font-size: 19px; line-height: 1; padding: 3px 4px; border: 2px solid transparent; }
+  .row.sel { border-color: #6b2f4a; background: #6b2f4a18; }
+  .row.dim { opacity: .3; }
+  .ic { width: 26px; height: 26px; flex: none; display: grid; place-items: center; font-family: 'Press Start 2P'; font-size: 8px; color: #fff; }
+  .shard { width: 9px; height: 12px; flex: none; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .desc { font-size: 18px; line-height: 1; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; font-size: 15px; }
+  .chips span { border: 1px solid #3f322280; padding: 0 4px; }
+  .place { margin-top: auto; font-family: 'Press Start 2P'; font-size: 8px; background: #1b1626; color: #f4ecd8; padding: 8px; text-align: center; box-shadow: 0 3px 0 #0008; }
+  .foot { display: flex; justify-content: space-between; font-family: 'Press Start 2P'; font-size: 7px; color: #3f3222a0; margin-top: auto; padding-top: 6px; }
+  .pop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 70%; background: #1b1626; color: #f4ecd8; border: 3px solid #f4ecd8; padding: 10px 12px; box-shadow: 0 0 0 4px #1b1626, 0 8px 18px #000a; }
+  .pop h4 { font-family: 'Press Start 2P'; font-size: 9px; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+  .pop p { font-size: 18px; line-height: 1; margin: 0; }
+  .pop .x { position: absolute; top: 6px; right: 8px; font-family: 'Press Start 2P'; font-size: 9px; }
+  .toggle { display: flex; align-items: center; gap: 8px; font-family: 'Press Start 2P'; font-size: 8px; opacity: .9; }
+  .toggle i { font-size: 22px; font-style: normal; }
+  .note { font: 12px monospace; color: #ccc; max-width: 1100px; margin-top: 18px; line-height: 1.5; }
+</style>
+
+<h2>Magic book, v2: flair popup and the desktop toggle</h2>
+<p class="subtitle">The flair book is just lists, and tapping a flair opens a small card over the book. Desktop shows one book at a time, with a labelled toggle.</p>
+
+<div style="display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start">
+  <!-- phone flair -->
+  <div>
+    <div class="cap">Phone · Flair book, Cloud &amp; DevOps spread, Docker tapped</div>
+    <div class="wood" style="width:390px; height:700px">
+      <div class="hdr"><span>KYLE</span><span>Loot 0/4</span></div>
+      <div style="height:330px; display:grid; place-items:center; position:relative">
+        <div class="q" style="top:12px; left:14px">?</div>
+        <div class="ring" style="width:250px; height:250px">SUMMONING CIRCLE</div>
+        <div class="toggle" style="position:absolute; right:14px; bottom:4px"><i>📕</i></div>
+      </div>
+      <div style="position:absolute; left:8px; right:8px; top:398px; height:262px">
+        <div class="cover" style="height:256px"><div class="spread">
+          <div class="page">
+            <div class="ph">CLOUD &amp; DEVOPS</div>
+            <div class="row sel"><span class="shard" style="background:#4aa3df"></span>Docker</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>AWS EC2</div>
+            <div class="row dim"><span class="shard" style="background:#4aa3df"></span>Vercel</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>CI/CD</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>Netlify</div>
+            <div class="foot"><span>‹ p. 4</span><span></span></div>
+          </div>
+          <div class="page">
+            <div class="ph">&nbsp;</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>GitHub Actions</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>Nginx</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>Linux</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>Render</div>
+            <div class="row"><span class="shard" style="background:#4aa3df"></span>Railway</div>
+            <div class="foot"><span></span><span>p. 5 ›</span></div>
+          </div>
+          <div class="pop">
+            <span class="x">✕</span>
+            <h4><span class="shard" style="background:#4aa3df"></span>DOCKER</h4>
+            <p>Packages an app with everything it needs, so it runs the same anywhere.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- desktop -->
+  <div>
+    <div class="cap">Desktop 1440×900 (shown at half scale) · one book at a time, centred in its half</div>
+    <div class="wood" style="width:720px; height:450px">
+      <div class="hdr" style="height:28px; font-size:7px"><span>KYLE</span><span>Loot 0/4 · Resume · Contact</span></div>
+      <div class="q" style="top:36px; left:8px; width:18px; height:18px; font-size:7px">?</div>
+      <div style="display:flex; height:calc(100% - 28px - 60px)">
+        <div style="flex:1; display:grid; place-items:center"><div class="ring" style="width:220px; height:220px">CIRCLE</div></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 40px 0 10px">
+          <div class="tabs" style="height:20px"><div class="tab" style="font-size:6px">✓ LANG</div><div class="tab on" style="font-size:6px">FRONT</div><div class="tab" style="font-size:6px">BACK</div><div class="tab" style="font-size:6px">DATA</div></div>
+          <div class="cover" style="height:200px"><div class="spread">
+            <div class="page">
+              <div class="ph" style="font-size:6px">FRONTEND</div>
+              <div class="row sel" style="font-size:15px"><span class="ic" style="background:#149eca;width:20px;height:20px">⚛</span>React</div>
+              <div class="row" style="font-size:15px"><span class="ic" style="background:#3fb27f;width:20px;height:20px">V</span>Vue.js</div>
+              <div class="row" style="font-size:15px"><span class="ic" style="background:#000;width:20px;height:20px">N</span>Next.js</div>
+              <div class="row" style="font-size:15px"><span class="ic" style="background:#555;width:20px;height:20px">3</span>Three.js</div>
+              <div class="row" style="font-size:15px"><span class="ic" style="background:#8e44ad;width:20px;height:20px">P</span>Phaser</div>
+            </div>
+            <div class="page">
+              <div class="ph" style="font-size:6px">REACT</div>
+              <div class="desc" style="font-size:15px">Component UI library. My default for app frontends.</div>
+              <div class="chips" style="font-size:13px"><span>PartyUp</span><span>Postit</span><span>Tower</span></div>
+              <div class="place" style="font-size:6px">✦ PLACE IN CIRCLE</div>
+            </div>
+          </div></div>
+          <div class="toggle" style="margin-top:12px; align-self:flex-end; font-size:6px"><i style="font-size:16px">📕</i>OPEN FLAIR BOOK</div>
+        </div>
+      </div>
+      <div style="position:absolute; bottom:0; left:0; right:0; height:56px; background:linear-gradient(#0000,#000c); display:flex; justify-content:space-around; align-items:flex-end; padding-bottom:6px; font-family:'Press Start 2P'; font-size:7px; color:#f5c542"><span>About</span><span>Works</span><span>Skills</span><span>More</span></div>
+    </div>
+  </div>
+</div>
+
+<p class="note">
+  · Flair: once you're past the contents page, each spread is just lists, left page then right page. Tapping a flair opens the small card over the book (name, shard, one-line description). ✕, Esc or tapping outside closes it. Flairs the active project pulled into orbit stay dimmed, like Vercel here.<br>
+  · Desktop: only one book shows, about as wide as today's two put together. It sits in the right half with breathing room from the edge. The toggle sits under the book, with a label naming the <i>other</i> book ("Open flair book" / "Open core book"). On phone it stays an icon only, as now.<br>
+  · The flair names on this page are placeholders, not your real list.
+</p>

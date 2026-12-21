@@ -35,84 +35,84 @@ export const STACK_LAYERS: { id: StackLayer; label: string }[] = [
   { id: "practice", label: "Practices" },
 ];
 
-type Skill = {label: string; layer: StackLayer; icon?: string};
+type Skill = { label: string; layer: StackLayer; icon?: string; description: string };
 
 export const SKILL_DEFS = {
   // Languages
-  typescript: { label: "TypeScript", layer: "language", icon: "/icons/languages/typescript.png" },
-  javascript: { label: "JavaScript", layer: "language", icon: "/icons/languages/javascript.png" },
-  csharp: { label: "C#", layer: "language", icon: "/icons/languages/csharp.png" },
-  php: { label: "PHP", layer: "language", icon: "/icons/languages/php.svg"},
-  html: { label: "HTML", layer: "language", icon: "/icons/languages/html.png" },
+  typescript: { label: "TypeScript", layer: "language", icon: "/icons/languages/typescript.png", description: "Typed superset of JavaScript; used across most of my web work." },
+  javascript: { label: "JavaScript", layer: "language", icon: "/icons/languages/javascript.png", description: "The language of the browser; used for UI logic and Node services." },
+  csharp: { label: "C#", layer: "language", icon: "/icons/languages/csharp.png", description: "Typed, object-oriented language for .NET backends." },
+  php: { label: "PHP", layer: "language", icon: "/icons/languages/php.svg", description: "Server-side language behind WordPress and Laravel." },
+  html: { label: "HTML", layer: "language", icon: "/icons/languages/html.png", description: "Markup language that structures every web page." },
 
   // Frontend
-  react: { label: "React", layer: "frontend", icon: "/icons/frontend/react.png" },
-  vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png" },
-  nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg" },
-  threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png" },
-  phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png" },
+  react: { label: "React", layer: "frontend", icon: "/icons/frontend/react.png", description: "Component UI library; my default for app frontends." },
+  vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png", description: "Progressive framework for building component-based interfaces." },
+  nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg", description: "React framework with routing, server rendering and API routes." },
+  threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png", description: "WebGL library for 3D scenes in the browser." },
+  phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png", description: "2D game framework for building browser games." },
 
   // Styling & UI
-  css: { label: "CSS", layer: "styling" },
-  tailwind: { label: "Tailwind CSS", layer: "styling" },
-  bootstrap: { label: "Bootstrap", layer: "styling" },
+  css: { label: "CSS", layer: "styling", description: "Stylesheet language for layout, color and animation." },
+  tailwind: { label: "Tailwind CSS", layer: "styling", description: "Utility-first CSS framework for fast, consistent styling." },
+  bootstrap: { label: "Bootstrap", layer: "styling", description: "Component and grid CSS framework for quick responsive layouts." },
 
   // Backend
-  dotnet: { label: "ASP.NET Core / .NET", layer: "backend", icon: "/icons/backend/dotnet.svg" },
-  nodejs_express: { label: "Node.js / Express", layer: "backend", icon: "/icons/backend/nodejs_express.svg" },
-  laravel: { label: "Laravel", layer: "backend", icon: "/icons/backend/laravel.svg" },
+  dotnet: { label: "ASP.NET Core / .NET", layer: "backend", icon: "/icons/backend/dotnet.svg", description: "Microsoft's framework for building web APIs and apps in C#." },
+  nodejs_express: { label: "Node.js / Express", layer: "backend", icon: "/icons/backend/nodejs_express.svg", description: "JavaScript runtime with a minimal web server framework." },
+  laravel: { label: "Laravel", layer: "backend", icon: "/icons/backend/laravel.svg", description: "PHP framework with routing, ORM and auth built in." },
 
   // CMS & E-commerce
-  wordpress: { label: "WordPress", layer: "cms" },
-  woocommerce: { label: "WooCommerce", layer: "cms" },
-  elementor: { label: "Elementor", layer: "cms" },
+  wordpress: { label: "WordPress", layer: "cms", description: "Content management system for editable, plugin-driven sites." },
+  woocommerce: { label: "WooCommerce", layer: "cms", description: "WordPress plugin that adds a full online store." },
+  elementor: { label: "Elementor", layer: "cms", description: "Visual page builder for WordPress sites." },
 
   // Data
-  postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg" },
-  mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png" },
-  mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png" },
+  postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg", description: "Open-source relational database with strong SQL support." },
+  mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png", description: "Widely used open-source relational database." },
+  mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png", description: "Document database that stores flexible JSON-like records." },
 
   // ORM
-  mongoose: { label: "Mongoose", layer: "orm" },
-  efcore: { label: "EF Core", layer: "orm" },
+  mongoose: { label: "Mongoose", layer: "orm", description: "Schema and model layer for MongoDB in Node.js." },
+  efcore: { label: "EF Core", layer: "orm", description: "Microsoft's ORM for mapping C# classes to database tables." },
 
   // Auth & Security
-  jwt: { label: "JWT", layer: "auth" },
-  bcrypt: { label: "BCrypt", layer: "auth" },
-  nextauth: { label: "NextAuth.js", layer: "auth" },
-  oauth: { label: "OAuth (Google)", layer: "auth" },
-  auth0: { label: "Auth0", layer: "auth" },
+  jwt: { label: "JWT", layer: "auth", description: "Signed tokens for stateless API authentication." },
+  bcrypt: { label: "BCrypt", layer: "auth", description: "Slow, salted password hashing to protect stored credentials." },
+  nextauth: { label: "NextAuth.js", layer: "auth", description: "Authentication library for Next.js apps and sessions." },
+  oauth: { label: "OAuth (Google)", layer: "auth", description: "Sign-in delegated to Google accounts via OAuth." },
+  auth0: { label: "Auth0", layer: "auth", description: "Hosted identity service for login and user management." },
 
   // Cloud & DevOps
-  docker: { label: "Docker", layer: "devops" },
-  aws: { label: "AWS EC2", layer: "devops" },
-  azure: { label: "Microsoft Azure", layer: "devops" },
-  azuredevops: { label: "Azure DevOps", layer: "devops" },
-  cicd: { label: "CI/CD", layer: "devops" },
-  gcs: { label: "Google Cloud Storage", layer: "devops" },
-  vercel: { label: "Vercel", layer: "devops" },
-  render: { label: "Render", layer: "devops" },
-  ghpages: { label: "GitHub Pages", layer: "devops" },
-  vite: { label: "Vite", layer: "devops" },
+  docker: { label: "Docker", layer: "devops", description: "Containers that package an app with its dependencies." },
+  aws: { label: "AWS EC2", layer: "devops", description: "Virtual servers on Amazon's cloud for hosting apps." },
+  azure: { label: "Microsoft Azure", layer: "devops", description: "Microsoft's cloud platform for hosting and services." },
+  azuredevops: { label: "Azure DevOps", layer: "devops", description: "Microsoft's boards, repos and pipelines for team delivery." },
+  cicd: { label: "CI/CD", layer: "devops", description: "Automated build, test and deploy pipelines." },
+  gcs: { label: "Google Cloud Storage", layer: "devops", description: "Google's cloud object storage for files and media." },
+  vercel: { label: "Vercel", layer: "devops", description: "Hosting platform with first-class Next.js deployment." },
+  render: { label: "Render", layer: "devops", description: "Cloud host for web services, databases and static sites." },
+  ghpages: { label: "GitHub Pages", layer: "devops", description: "Free static site hosting straight from a GitHub repo." },
+  vite: { label: "Vite", layer: "devops", description: "Fast dev server and bundler for modern frontends." },
 
   // External APIs
-  anthropic: { label: "Anthropic API", layer: "integration" },
-  rawg: { label: "RAWG.io API", layer: "integration" },
-  usda: { label: "USDA FoodData API", layer: "integration" },
+  anthropic: { label: "Anthropic API", layer: "integration", description: "Claude API for language-model features inside apps." },
+  rawg: { label: "RAWG.io API", layer: "integration", description: "Video game database API for titles, art and metadata." },
+  usda: { label: "USDA FoodData API", layer: "integration", description: "US government nutrition database API for food data." },
 
   // Practices
-  rest: { label: "REST API Design", layer: "practice" },
-  mvc: { label: "MVC Architecture", layer: "practice" },
-  testing: { label: "Automated Testing", layer: "practice" },
-  accessibility: { label: "Accessibility", layer: "practice" },
-  wcag: { label: "WCAG Compliance", layer: "practice" },
-  seo: { label: "SEO", layer: "practice" },
-  responsive: { label: "Responsive Design", layer: "practice" },
-  ecommerce: { label: "E-commerce", layer: "practice" },
-  plugin: { label: "Plugin Development", layer: "practice" },
-  teamwork: { label: "Team / Shared Repo", layer: "practice" },
-  product: { label: "Product Ownership / PM", layer: "practice" },
-  hackathon: { label: "Hackathon", layer: "practice" },
+  rest: { label: "REST API Design", layer: "practice", description: "Resource-based HTTP API design with clear, predictable routes." },
+  mvc: { label: "MVC Architecture", layer: "practice", description: "Splitting code into models, views and controllers." },
+  testing: { label: "Automated Testing", layer: "practice", description: "Unit and integration tests that guard against regressions." },
+  accessibility: { label: "Accessibility", layer: "practice", description: "Building so people using assistive tech can use the site." },
+  wcag: { label: "WCAG Compliance", layer: "practice", description: "Meeting the Web Content Accessibility Guidelines standard." },
+  seo: { label: "SEO", layer: "practice", description: "Structure and metadata that help search engines find a site." },
+  responsive: { label: "Responsive Design", layer: "practice", description: "Layouts that adapt from phones to wide desktops." },
+  ecommerce: { label: "E-commerce", layer: "practice", description: "Catalogs, carts and checkout for selling online." },
+  plugin: { label: "Plugin Development", layer: "practice", description: "Extending a platform with custom installable plugins." },
+  teamwork: { label: "Team / Shared Repo", layer: "practice", description: "Collaborating in a shared repo with branches and reviews." },
+  product: { label: "Product Ownership / PM", layer: "practice", description: "Owning scope, priorities and delivery for a product." },
+  hackathon: { label: "Hackathon", layer: "practice", description: "Time-boxed team builds under tight deadlines." },
 } as const satisfies Record<string, Skill>;
 
 export type SkillId = keyof typeof SKILL_DEFS;
@@ -608,6 +608,11 @@ export function getProjectSkills(project: Project): Set<SkillId> {
   return new Set(Object.values(project.stack).flat());
 }
 
+/** Projects that use a skill in any layer, in `projects` order. */
+export function getProjectsUsingSkill(id: SkillId): Project[] {
+  return projects.filter((p) => getProjectSkills(p).has(id));
+}
+
 /** Flat, de-duplicated label list (handy for tech badges on cards). */
 export function getProjectTechLabels(project: Project): string[] {
   return [...getProjectSkills(project)].map((id) => SKILLS[id].label);
@@ -651,6 +656,11 @@ export const FLAIR_LAYER_COLORS: Record<Exclude<StackLayer, CoreLayer>, string> 
   integration: COLORS.market,
   practice: COLORS.citadel,
 };
+
+/** Shard colour for a flair skill's layer. */
+export function flairColor(layer: StackLayer): string {
+  return FLAIR_LAYER_COLORS[layer as Exclude<StackLayer, CoreLayer>];
+}
 
 export type PaletteGroup = { layer: StackLayer; label: string; skills: SkillId[] };
 
