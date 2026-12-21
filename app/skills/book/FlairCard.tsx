@@ -1,0 +1,62 @@
+import { useEffect, useId, useRef } from "react";
+import { FLAIR_LAYER_COLORS, SKILLS, type CoreLayer, type SkillId } from "@/lib/projects";
+
+/** Small plum card laid over the book's spread, describing one flair skill. */
+export default function FlairCard({ id, onClose }: { id: SkillId; onClose: () => void }) {
+  const skill = SKILLS[id];
+  const titleId = useId();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (cardRef.current && !cardRef.current.contains(e.target as Node)) onCloseRef.current();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, []);
+
+  const color = FLAIR_LAYER_COLORS[skill.layer as Exclude<typeof skill.layer, CoreLayer>];
+
+  return (
+    <div
+      ref={cardRef}
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby={titleId}
+      className="absolute left-1/2 top-1/2 z-30 w-[min(90%,16rem)] -translate-x-1/2 -translate-y-1/2 border-2 border-[#f4ecd8] bg-[#1b1626] p-2.5 font-pixel-sans text-[#f4ecd8] shadow-[0_4px_0_#2a1a10]"
+    >
+      <div className="flex items-start gap-2">
+        <span
+          className="flair-shard mt-1"
+          style={{ "--shard": color } as React.CSSProperties}
+          aria-hidden
+        />
+        <h3 id={titleId} className="min-w-0 flex-1 text-lg leading-tight">
+          {skill.label}
+        </h3>
+        <button
+          ref={closeRef}
+          onClick={onClose}
+          aria-label="Close"
+          className="px-1 leading-none text-[#f4ecd8]/80 hover:text-[#f4ecd8]"
+        >
+          ✕
+        </button>
+      </div>
+      <p className="mt-1 text-base leading-tight opacity-90">{skill.description}</p>
+    </div>
+  );
+}
