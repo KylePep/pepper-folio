@@ -1,3 +1,5 @@
+import { COLORS } from "@/lib/mapTheme";
+
 /* ============================================================================
  * SKILL REGISTRY
  * ----------------------------------------------------------------------------
@@ -33,84 +35,84 @@ export const STACK_LAYERS: { id: StackLayer; label: string }[] = [
   { id: "practice", label: "Practices" },
 ];
 
-type Skill = {label: string; layer: StackLayer; icon?: string};
+type Skill = { label: string; layer: StackLayer; icon?: string; description: string };
 
 export const SKILL_DEFS = {
   // Languages
-  typescript: { label: "TypeScript", layer: "language", icon: "/icons/languages/typescript.png" },
-  javascript: { label: "JavaScript", layer: "language", icon: "/icons/languages/javascript.png" },
-  csharp: { label: "C#", layer: "language", icon: "/icons/languages/csharp.png" },
-  php: { label: "PHP", layer: "language", icon: "/icons/languages/php.svg"},
-  html: { label: "HTML", layer: "language", icon: "/icons/languages/html.png" },
+  typescript: { label: "TypeScript", layer: "language", icon: "/icons/languages/typescript.png", description: "Typed superset of JavaScript; used across most of my web work." },
+  javascript: { label: "JavaScript", layer: "language", icon: "/icons/languages/javascript.png", description: "The language of the browser; used for UI logic and Node services." },
+  csharp: { label: "C#", layer: "language", icon: "/icons/languages/csharp.png", description: "Typed, object-oriented language for .NET backends." },
+  php: { label: "PHP", layer: "language", icon: "/icons/languages/php.svg", description: "Server-side language behind WordPress and Laravel." },
+  html: { label: "HTML", layer: "language", icon: "/icons/languages/html.png", description: "Markup language that structures every web page." },
 
   // Frontend
-  react: { label: "React", layer: "frontend", icon: "/icons/frontend/react.png" },
-  vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png" },
-  nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg" },
-  threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png" },
-  phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png" },
+  react: { label: "React", layer: "frontend", icon: "/icons/frontend/react.png", description: "Component UI library; my default for app frontends." },
+  vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png", description: "Progressive framework for building component-based interfaces." },
+  nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg", description: "React framework with routing, server rendering and API routes." },
+  threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png", description: "WebGL library for 3D scenes in the browser." },
+  phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png", description: "2D game framework for building browser games." },
 
   // Styling & UI
-  css: { label: "CSS", layer: "styling" },
-  tailwind: { label: "Tailwind CSS", layer: "styling" },
-  bootstrap: { label: "Bootstrap", layer: "styling" },
+  css: { label: "CSS", layer: "styling", description: "Stylesheet language for layout, color and animation." },
+  tailwind: { label: "Tailwind CSS", layer: "styling", description: "Utility-first CSS framework for fast, consistent styling." },
+  bootstrap: { label: "Bootstrap", layer: "styling", description: "Component and grid CSS framework for quick responsive layouts." },
 
   // Backend
-  dotnet: { label: "ASP.NET Core / .NET", layer: "backend", icon: "/icons/backend/dotnet.svg" },
-  nodejs_express: { label: "Node.js / Express", layer: "backend", icon: "/icons/backend/nodejs_express.svg" },
-  laravel: { label: "Laravel", layer: "backend", icon: "/icons/backend/laravel.svg" },
+  dotnet: { label: "ASP.NET Core / .NET", layer: "backend", icon: "/icons/backend/dotnet.svg", description: "Microsoft's framework for building web APIs and apps in C#." },
+  nodejs_express: { label: "Node.js / Express", layer: "backend", icon: "/icons/backend/nodejs_express.svg", description: "JavaScript runtime with a minimal web server framework." },
+  laravel: { label: "Laravel", layer: "backend", icon: "/icons/backend/laravel.svg", description: "PHP framework with routing, ORM and auth built in." },
 
   // CMS & E-commerce
-  wordpress: { label: "WordPress", layer: "cms" },
-  woocommerce: { label: "WooCommerce", layer: "cms" },
-  elementor: { label: "Elementor", layer: "cms" },
+  wordpress: { label: "WordPress", layer: "cms", description: "Content management system for editable, plugin-driven sites." },
+  woocommerce: { label: "WooCommerce", layer: "cms", description: "WordPress plugin that adds a full online store." },
+  elementor: { label: "Elementor", layer: "cms", description: "Visual page builder for WordPress sites." },
 
   // Data
-  postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg" },
-  mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png" },
-  mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png" },
+  postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg", description: "Open-source relational database with strong SQL support." },
+  mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png", description: "Widely used open-source relational database." },
+  mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png", description: "Document database that stores flexible JSON-like records." },
 
   // ORM
-  mongoose: { label: "Mongoose", layer: "orm" },
-  efcore: { label: "EF Core", layer: "orm" },
+  mongoose: { label: "Mongoose", layer: "orm", description: "Schema and model layer for MongoDB in Node.js." },
+  efcore: { label: "EF Core", layer: "orm", description: "Microsoft's ORM for mapping C# classes to database tables." },
 
   // Auth & Security
-  jwt: { label: "JWT", layer: "auth" },
-  bcrypt: { label: "BCrypt", layer: "auth" },
-  nextauth: { label: "NextAuth.js", layer: "auth" },
-  oauth: { label: "OAuth (Google)", layer: "auth" },
-  auth0: { label: "Auth0", layer: "auth" },
+  jwt: { label: "JWT", layer: "auth", description: "Signed tokens for stateless API authentication." },
+  bcrypt: { label: "BCrypt", layer: "auth", description: "Slow, salted password hashing to protect stored credentials." },
+  nextauth: { label: "NextAuth.js", layer: "auth", description: "Authentication library for Next.js apps and sessions." },
+  oauth: { label: "OAuth (Google)", layer: "auth", description: "Sign-in delegated to Google accounts via OAuth." },
+  auth0: { label: "Auth0", layer: "auth", description: "Hosted identity service for login and user management." },
 
   // Cloud & DevOps
-  docker: { label: "Docker", layer: "devops" },
-  aws: { label: "AWS EC2", layer: "devops" },
-  azure: { label: "Microsoft Azure", layer: "devops" },
-  azuredevops: { label: "Azure DevOps", layer: "devops" },
-  cicd: { label: "CI/CD", layer: "devops" },
-  gcs: { label: "Google Cloud Storage", layer: "devops" },
-  vercel: { label: "Vercel", layer: "devops" },
-  render: { label: "Render", layer: "devops" },
-  ghpages: { label: "GitHub Pages", layer: "devops" },
-  vite: { label: "Vite", layer: "devops" },
+  docker: { label: "Docker", layer: "devops", description: "Containers that package an app with its dependencies." },
+  aws: { label: "AWS EC2", layer: "devops", description: "Virtual servers on Amazon's cloud for hosting apps." },
+  azure: { label: "Microsoft Azure", layer: "devops", description: "Microsoft's cloud platform for hosting and services." },
+  azuredevops: { label: "Azure DevOps", layer: "devops", description: "Microsoft's boards, repos and pipelines for team delivery." },
+  cicd: { label: "CI/CD", layer: "devops", description: "Automated build, test and deploy pipelines." },
+  gcs: { label: "Google Cloud Storage", layer: "devops", description: "Google's cloud object storage for files and media." },
+  vercel: { label: "Vercel", layer: "devops", description: "Hosting platform with first-class Next.js deployment." },
+  render: { label: "Render", layer: "devops", description: "Cloud host for web services, databases and static sites." },
+  ghpages: { label: "GitHub Pages", layer: "devops", description: "Free static site hosting straight from a GitHub repo." },
+  vite: { label: "Vite", layer: "devops", description: "Fast dev server and bundler for modern frontends." },
 
   // External APIs
-  anthropic: { label: "Anthropic API", layer: "integration" },
-  rawg: { label: "RAWG.io API", layer: "integration" },
-  usda: { label: "USDA FoodData API", layer: "integration" },
+  anthropic: { label: "Anthropic API", layer: "integration", description: "Claude API for language-model features inside apps." },
+  rawg: { label: "RAWG.io API", layer: "integration", description: "Video game database API for titles, art and metadata." },
+  usda: { label: "USDA FoodData API", layer: "integration", description: "US government nutrition database API for food data." },
 
   // Practices
-  rest: { label: "REST API Design", layer: "practice" },
-  mvc: { label: "MVC Architecture", layer: "practice" },
-  testing: { label: "Automated Testing", layer: "practice" },
-  accessibility: { label: "Accessibility", layer: "practice" },
-  wcag: { label: "WCAG Compliance", layer: "practice" },
-  seo: { label: "SEO", layer: "practice" },
-  responsive: { label: "Responsive Design", layer: "practice" },
-  ecommerce: { label: "E-commerce", layer: "practice" },
-  plugin: { label: "Plugin Development", layer: "practice" },
-  teamwork: { label: "Team / Shared Repo", layer: "practice" },
-  product: { label: "Product Ownership / PM", layer: "practice" },
-  hackathon: { label: "Hackathon", layer: "practice" },
+  rest: { label: "REST API Design", layer: "practice", description: "Resource-based HTTP API design with clear, predictable routes." },
+  mvc: { label: "MVC Architecture", layer: "practice", description: "Splitting code into models, views and controllers." },
+  testing: { label: "Automated Testing", layer: "practice", description: "Unit and integration tests that guard against regressions." },
+  accessibility: { label: "Accessibility", layer: "practice", description: "Building so people using assistive tech can use the site." },
+  wcag: { label: "WCAG Compliance", layer: "practice", description: "Meeting the Web Content Accessibility Guidelines standard." },
+  seo: { label: "SEO", layer: "practice", description: "Structure and metadata that help search engines find a site." },
+  responsive: { label: "Responsive Design", layer: "practice", description: "Layouts that adapt from phones to wide desktops." },
+  ecommerce: { label: "E-commerce", layer: "practice", description: "Catalogs, carts and checkout for selling online." },
+  plugin: { label: "Plugin Development", layer: "practice", description: "Extending a platform with custom installable plugins." },
+  teamwork: { label: "Team / Shared Repo", layer: "practice", description: "Collaborating in a shared repo with branches and reviews." },
+  product: { label: "Product Ownership / PM", layer: "practice", description: "Owning scope, priorities and delivery for a product." },
+  hackathon: { label: "Hackathon", layer: "practice", description: "Time-boxed team builds under tight deadlines." },
 } as const satisfies Record<string, Skill>;
 
 export type SkillId = keyof typeof SKILL_DEFS;
@@ -140,8 +142,8 @@ export type Project = {
   stack: ProjectStack;
   liveUrl?: string;
   githubUrl?: string;
-  /** Optional accent for cards / summoning-circle glow (carried from old site). */
-  accent?: string;
+  /** Drives the summoned crystal's colour; keep it saturated and unique per project. */
+  accent: string;
 };
 
 export const projects: Project[] = [
@@ -150,14 +152,15 @@ export const projects: Project[] = [
     id: "combat-sport-supply-rebuild",
     title: "Combat Sport Supply Rebuild",
     kind: "client",
+    accent: "#B83232",
     featured: true,
     description:
       "E-commerce rebuild for a combat-sports retailer on WordPress and WooCommerce.",
     longDescription:
       // TODO: review — written from the map tags only. Add specifics (scope, catalog size, results).
       "A rebuild of Combat Sport Supply's online store on WordPress and WooCommerce. The work covered the storefront, product catalog, and checkout experience, with custom PHP and JavaScript where the stock theme and plugins fell short.",
-    heroImage: "/projects/combat-sport-supply/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/combat-sport-supply/thumbnail.webp",
+    images: ["/projects/combat-sport-supply/1.webp"], 
     stack: {
       language: ["php", "javascript"],
       cms: ["wordpress", "woocommerce"],
@@ -169,14 +172,15 @@ export const projects: Project[] = [
     id: "dfm-website-rebuild",
     title: "DFM Website Rebuild",
     kind: "client",
+    accent: "#2B66B5",
     featured: true,
     description:
       "Rebuild of the Idaho Division of Financial Management website on WordPress.",
     longDescription:
       // TODO: review — written from the map tags only. Add your role and specifics.
       "A rebuild of the Idaho Division of Financial Management's public website. It runs on WordPress with custom PHP organized in an MVC structure and is hosted on Azure. As a government site, accessibility was a core requirement throughout the build.",
-    heroImage: "/projects/dfm/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/dfm/thumbnail.webp",
+    images: ["/projects/dfm/1.webp"], 
     stack: {
       language: ["php"],
       cms: ["wordpress"],
@@ -189,13 +193,14 @@ export const projects: Project[] = [
     id: "itc-accessibility-remediation",
     title: "ITC Accessibility Remediation",
     kind: "client",
+    accent: "#2F9E6B",
     featured: true,
     description:
       "WCAG accessibility remediation for the Idaho State Tax Commission website.",
     longDescription:
       // TODO: review — written from the map tags only. Add audit scope, standard level (e.g. WCAG 2.1 AA), and outcomes.
       "Accessibility remediation for the Idaho State Tax Commission's WordPress website, bringing pages in line with WCAG guidelines. Work was tracked and delivered through Azure DevOps.",
-    heroImage: "/projects/itc/thumbnail.png",
+    heroImage: "/projects/itc/thumbnail.webp",
     images: [], // TODO: add screenshots
     stack: {
       cms: ["wordpress"],
@@ -210,18 +215,19 @@ export const projects: Project[] = [
     id: "partyup",
     title: "PartyUp",
     kind: "personal",
+    accent: "#7E43C8",
     featured: true,
     description:
       "Full-stack SaaS matchmaking platform for multiplayer gaming built around structured character-based data models and API-driven UI.",
     longDescription:
       // TODO: the map now lists Anthropic API, AWS EC2 and CI/CD — add a sentence on how each is used.
       "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend. The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching. The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records. The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
-    heroImage: "/projects/partyup/thumbnail.png",
+    heroImage: "/projects/partyup/thumbnail.webp",
     images: [
-      "/projects/partyup/1.png",
-      "/projects/partyup/2.png",
-      "/projects/partyup/3.png",
-      "/projects/partyup/4.png",
+      "/projects/partyup/1.webp",
+      "/projects/partyup/2.webp",
+      "/projects/partyup/3.webp",
+      "/projects/partyup/4.webp",
     ],
     stack: {
       language: ["typescript", "csharp"],
@@ -240,16 +246,17 @@ export const projects: Project[] = [
     id: "calorie-counter",
     title: "Calorie Counter",
     kind: "personal",
+    accent: "#7FB52E",
     featured: true, // note: map does NOT tag this Featured
     description: "Track calories, meals, and progress with persistent user data.",
     longDescription:
       "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.",
-    heroImage: "/projects/calorie-counter/thumbnail.png",
+    heroImage: "/projects/calorie-counter/thumbnail.webp",
     images: [
-      "/projects/calorie-counter/1.png",
-      "/projects/calorie-counter/2.png",
-      "/projects/calorie-counter/3.png",
-      "/projects/calorie-counter/4.png",
+      "/projects/calorie-counter/1.webp",
+      "/projects/calorie-counter/2.webp",
+      "/projects/calorie-counter/3.webp",
+      "/projects/calorie-counter/4.webp",
     ],
     stack: {
       language: ["javascript", "php"],
@@ -267,11 +274,12 @@ export const projects: Project[] = [
     id: "postit",
     title: "Postit",
     kind: "personal",
+    accent: "#18B0B0",
     description: "Full-stack web forum with posts, comments, and Google sign-in.",
     longDescription:
       "Postit is a full-stack forum built with Next.js, React, and TypeScript, backed by PostgreSQL. Users sign in with their Google account through NextAuth.js, then create posts and comment on others. It was my first project pairing React with a server-rendered framework and a relational database.",
-    heroImage: "/projects/postit/thumbnail.png", // old: /images/apps/postIt.png
-    images: ["/projects/postit/1.png", "/projects/postit/2.png"],
+    heroImage: "/projects/postit/thumbnail.webp", // old: /images/apps/postIt.png
+    images: ["/projects/postit/1.webp", "/projects/postit/2.webp"],
     stack: {
       language: ["typescript"],
       frontend: ["react", "nextjs"],
@@ -283,23 +291,23 @@ export const projects: Project[] = [
     },
     liveUrl: "https://postit-4enw.vercel.app/",
     githubUrl: "https://github.com/KylePep/postit",
-    accent: "#18B0B0",
   },
   {
     id: "world-war-dragon",
     title: "World War Dragon",
     kind: "personal",
+    accent: "#E83F7C",
     featured: true, // note: map does NOT tag this Featured
     description:
       "Cooperative online game with shared progression and persistent state.",
     longDescription:
       // TODO: map tags this "Hackathon" — consider mentioning which hackathon.
       "Built with Vue and Phaser on the frontend and an Express + MongoDB (Mongoose) API with Auth0 authentication. I designed the backend systems and data models that support a shared world state across players, and implemented pseudo-multiplayer through persistent data instead of real-time networking.",
-    heroImage: "/projects/wwdragon/thumbnail.png",
+    heroImage: "/projects/wwdragon/thumbnail.webp",
     images: [
-      "/projects/wwdragon/1.png",
-      "/projects/wwdragon/2.png",
-      "/projects/wwdragon/3.png",
+      "/projects/wwdragon/1.webp",
+      "/projects/wwdragon/2.webp",
+      "/projects/wwdragon/3.webp",
     ],
     stack: {
       language: ["javascript"],
@@ -319,12 +327,13 @@ export const projects: Project[] = [
     id: "tohero",
     title: "ToHero",
     kind: "personal",
+    accent: "#3FBF9F",
     description: "Browser game built with Phaser and Vue.",
     longDescription:
       // TODO: review — written from the map tags only. Add genre, core loop and what you learned.
       "ToHero is a browser game built with Phaser for the game itself and Vue for the surrounding UI, bundled with Vite and deployed on Vercel.",
-    heroImage: "/projects/tohero/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/tohero/thumbnail.webp",
+    images: ["/projects/tohero/1.webp",],
     stack: {
       language: ["javascript"],
       frontend: ["vue", "phaser"],
@@ -337,16 +346,17 @@ export const projects: Project[] = [
     id: "codeworks-challenges",
     title: "CodeWorks Challenges",
     kind: "open-source",
+    accent: "#DE7119",
     featured: true, // note: map does not have this project yet
     description:
       "Open-source post-grad platform for the CodeWorks community, built by a four-person alumni team.",
     longDescription:
       "Together with three other CodeWorks alumni, I co-founded and curated an open-source platform that helps the CodeWorks community keep learning after graduation. We built it in a shared repository with a Vue frontend, Express API, and MongoDB, and practiced team workflows like branching, code review, and splitting features. My largest contributions were on the backend.",
-    heroImage: "/projects/challenges/hero.jpg", // old: /images/apps/challenges1.jpg
+    heroImage: "/projects/challenges/thumbnail.webp",
     images: [
-      "/projects/challenges/1.jpg",
-      "/projects/challenges/2.jpg",
-      "/projects/challenges/3.jpg",
+      "/projects/challenges/1.webp",
+      "/projects/challenges/2.webp",
+      "/projects/challenges/3.webp",
     ],
     stack: {
       language: ["javascript"],
@@ -358,7 +368,6 @@ export const projects: Project[] = [
     },
     githubUrl:
       "https://github.com/codeworksacademy/challenges.codeworksacademy.com",
-    accent: "#DE7119",
   },
 
   // ───────────── NEW: freelance / plugin (from map) ─────────────
@@ -366,11 +375,12 @@ export const projects: Project[] = [
     id: "4-bar-m-construction",
     title: "4 Bar M Construction",
     kind: "client",
+    accent: "#A0522D",
     description: "Freelance marketing website for a construction company.",
     longDescription:
       // TODO: review — written from the map tags only. Add client goals and results.
       "A freelance website for 4 Bar M Construction, built with Vue and Vite and styled with Tailwind. The site presents the company's services and work with a fast, responsive layout.",
-    heroImage: "/projects/4barm/thumbnail.png",
+    heroImage: "/projects/4barm/thumbnail.webp",
     images: [], // TODO: add screenshots
     stack: {
       language: ["javascript"],
@@ -385,13 +395,14 @@ export const projects: Project[] = [
     id: "filter-forge",
     title: "Filter Forge",
     kind: "personal", // TODO: change to "open-source" or "client" if that fits better
+    accent: "#5B5BD6",
     description:
       "WordPress plugin for filtering WooCommerce products, with Elementor support.",
     longDescription:
       // TODO: review — written from the map tags only. Add filter types, how it hooks into Elementor, and test setup.
       "Filter Forge is a WordPress plugin written in PHP that adds product filtering to WooCommerce stores and integrates with Elementor so filters can be placed from the page builder. The plugin is covered by automated tests.",
-    heroImage: "/projects/filter-forge/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/filter-forge/thumbnail.webp",
+    images: [],
     stack: {
       language: ["php"],
       cms: ["wordpress", "woocommerce", "elementor"],
@@ -404,15 +415,16 @@ export const projects: Project[] = [
     id: "keepr",
     title: "Keepr",
     kind: "personal",
+    accent: "#1E9BD7",
     description:
       "Social media app for organizing and sharing user-generated content.",
     longDescription:
       "Keepr is a social media application built with a .NET backend in C# and a Vue.js frontend. Users create and manage their own content and curate posts from other users into personalized vaults. This project strengthened my full-stack skills, especially C#, RESTful APIs, and relational data modeling with MySQL.",
-    heroImage: "/projects/keepr/thumbnail.png",
+    heroImage: "/projects/keepr/thumbnail.webp",
     images: [
-      "/projects/keepr/1.png",
-      "/projects/keepr/2.png",
-      "/projects/keepr/3.png",
+      "/projects/keepr/1.webp",
+      "/projects/keepr/2.webp",
+      "/projects/keepr/3.webp",
     ],
     stack: {
       language: ["csharp", "javascript"],
@@ -423,17 +435,17 @@ export const projects: Project[] = [
       practice: ["rest"],
     },
     githubUrl: "https://github.com/KylePep/Keepr",
-    accent: "#18B0B0",
   },
   {
     id: "all-spice",
     title: "All-Spice",
     kind: "personal",
+    accent: "#C7A02A",
     description: "Recipe-sharing app for saving, discovering, and favoriting dishes.",
     longDescription:
       "All-Spice is a recipe-sharing web app where users save their own recipes, discover new dishes, and favorite the ones they love. It's built with a C# backend, a MySQL relational schema (recipes, ingredients, favorites), and a Vue frontend. The project sharpened my skills in designing user-friendly interfaces and modeling many-to-many relationships.",
-    heroImage: "/projects/allspice/thumbnail.png", // old: /images/apps/allSpice.png
-    images: ["/projects/allspice/1.png", "/projects/allspice/2.png"],
+    heroImage: "/projects/all-spice/thumbnail.webp", 
+    images: ["/projects/all-spice/1.webp", "/projects/all-spice/2.webp"],
     stack: {
       language: ["csharp", "javascript"],
       frontend: ["vue"],
@@ -443,17 +455,17 @@ export const projects: Project[] = [
       practice: ["rest"],
     },
     githubUrl: "https://github.com/KylePep/allSpice",
-    accent: "#18B0B0",
   },
   {
     id: "tower",
     title: "Tower",
     kind: "personal",
+    accent: "#9B2D5E",
     description: "Event management app for creating events and reserving tickets.",
     longDescription:
       "Tower is an event management web app where users create events, discover new ones, and reserve tickets. Building it taught me how to handle capacity limits, ticket reservations, and event cancellation states with a Vue + Express + MongoDB stack.",
-    heroImage: "/projects/tower/thumbnail.png", // old: /images/apps/tower.png
-    images: ["/projects/tower/1.png", "/projects/tower/2.png"],
+    heroImage: "/projects/tower/thumbnail.webp", // old: /images/apps/tower.png
+    images: ["/projects/tower/1.webp", "/projects/tower/2.webp"],
     stack: {
       language: ["javascript"],
       frontend: ["vue"],
@@ -463,21 +475,21 @@ export const projects: Project[] = [
       practice: ["rest"],
     },
     githubUrl: "https://github.com/KylePep/Tower",
-    accent: "#DE7119",
   },
   {
     id: "codefitness",
     title: "CodeFitness",
     kind: "team",
+    accent: "#E05A47",
     role: "Product Owner & Developer",
     description: "Gamified fitness app with custom routines and earnable points.",
     longDescription:
       "CodeFitness turns working out into a game. Users browse a large exercise library, build personalized routines, and earn points for completing workouts. On this group project I served as project manager and product owner — defining features, prioritizing the backlog, and keeping the team aligned — while also contributing as a developer. It taught me a lot about leading a team as well as using gamification to make a web app engaging and motivating.",
-    heroImage: "/projects/codefitness/thumbnail.png", // old: /images/apps/codeFitness.png
+    heroImage: "/projects/codefitness/thumbnail.webp",
     images: [
-      "/projects/codefitness/1.png",
-      "/projects/codefitness/2.png",
-      "/projects/codefitness/3.png",
+      "/projects/codefitness/1.webp",
+      "/projects/codefitness/2.webp",
+      "/projects/codefitness/3.webp",
     ],
     stack: {
       language: ["javascript"],
@@ -490,17 +502,17 @@ export const projects: Project[] = [
     },
     liveUrl: "https://codefitness-16iw.onrender.com/",
     githubUrl: "https://github.com/EwanStubblefield-Allen/CodeFitness",
-    accent: "#DE7119",
   },
   {
     id: "puppy-love-suites",
-    title: "PuppyLoveSuites",
+    title: "PuppyLove Suites",
     kind: "client",
+    accent: "#F08FC0",
     description: "Client website for a pet-boarding business, built with SEO in mind.",
     longDescription:
       "A production website built for a client that has driven real traffic to their business. Search visibility was the client's top priority, so this project was a deep dive into SEO: semantic markup, metadata, page performance, and responsive layouts.",
-    heroImage: "/projects/puppylove/thumbnail.png", // old: /images/apps/puppylovesuites.png
-    images: ["/projects/puppylove/1.png", "/projects/puppylove/2.png"],
+    heroImage: "/projects/puppy-love-suites/thumbnail.webp", 
+    images: ["/projects/puppy-love-suites/1.webp", "/projects/puppy-love-suites/2.webp"],
     stack: {
       language: ["javascript", "html"],
       frontend: ["vue"],
@@ -510,17 +522,17 @@ export const projects: Project[] = [
     },
     liveUrl: "https://puppylovesuites.com",
     githubUrl: "https://github.com/KylePep/vue-PuppyLoveSuites", // + from map
-    accent: "#DEE3E2",
   },
   {
     id: "glx-trvl",
     title: "glx-trvl",
     kind: "personal",
+    accent: "#4A2FBF",
     description: "Recreation of a futuristic galaxy-travel agency site in React.",
     longDescription:
       "A front-end reproduction of a futuristic galaxy travel agency website, built with React, TypeScript, and Tailwind. It was an exercise in translating a design into reusable, typed components and responsive layouts.",
-    heroImage: "/projects/glxtrvl/thumbnail.png", // old: /images/apps/glxTrvl.png
-    images: ["/projects/glxtrvl/1.png"],
+    heroImage: "/projects/glx-trvl/thumbnail.webp",
+    images: ["/projects/glx-trvl/1.webp"],
     stack: {
       language: ["typescript"],
       frontend: ["react"],
@@ -528,20 +540,20 @@ export const projects: Project[] = [
       practice: ["responsive"],
     },
     githubUrl: "https://github.com/KylePep/glx-trvl",
-    accent: "#18B0B0",
   },
   {
     id: "saiyan-clicker",
     title: "Saiyan Clicker",
     kind: "personal",
+    accent: "#116979",
     description: "Dragon Ball–themed clicker game in raw HTML, CSS, and JavaScript.",
     longDescription:
       "A clicker game where you fight your way through enemies from Dragon Ball Z, with an upgrade shop and unlockable characters. Built with raw HTML, CSS, and JavaScript — no frameworks or libraries — it was a great exercise in DOM manipulation, game-state management, and layout fundamentals.",
-    heroImage: "/projects/saiyan-clicker/thumbnail.png",
+    heroImage: "/projects/saiyan-clicker/thumbnail.webp",
     images: [
-      "/projects/saiyan-clicker/1.png",
-      "/projects/saiyan-clicker/2.png",
-      "/projects/saiyan-clicker/3.png",
+      "/projects/saiyan-clicker/1.webp",
+      "/projects/saiyan-clicker/2.webp",
+      "/projects/saiyan-clicker/3.webp",
     ],
     stack: {
       language: ["javascript", "html"],
@@ -550,20 +562,20 @@ export const projects: Project[] = [
     },
     liveUrl: "https://kylepep.github.io/saiyanClicker/",
     githubUrl: "https://github.com/KylePep/saiyanClicker",
-    accent: "#116979",
   },
   {
     id: "vue-homepage",
     title: "Portfolio v1 & v2",
     kind: "personal",
+    accent: "#ff8c00",
     description: "My earlier portfolio sites: a Three.js 3D version and its Vue rebuild.",
     longDescription:
       "My first portfolio used Three.js to build an interactive 3D landing page. Over the following months I rebuilt it as a cleaner, more maintainable Vue + Bootstrap site with a centralized reactive data store and filterable project tags. Comparing the two shows how my approach to structure and scalability evolved.",
-    heroImage: "/projects/homepage/thumbnail.png", // old: /images/apps/landing.png
+    heroImage: "/projects/portfolio/thumbnail.webp", 
     images: [
-      "/projects/homepage/1.png", // old: oldLanding.png
-      "/projects/homepage/2.png", // old: oldLanding2.png
-      "/projects/homepage/3.png", // old: landing2.png
+      "/projects/portfolio/1.webp", 
+      "/projects/portfolio/2.webp", 
+      "/projects/portfolio/3.webp", 
     ],
     stack: {
       language: ["javascript"],
@@ -573,7 +585,6 @@ export const projects: Project[] = [
     },
     liveUrl: "https://home.kylepep.dev",
     githubUrl: "https://github.com/KylePep/vue-HomePage",
-    accent: "#ff8c00",
   },
 ];
 
@@ -597,6 +608,11 @@ export function getProjectSkills(project: Project): Set<SkillId> {
   return new Set(Object.values(project.stack).flat());
 }
 
+/** Projects that use a skill in any layer, in `projects` order. */
+export function getProjectsUsingSkill(id: SkillId): Project[] {
+  return projects.filter((p) => getProjectSkills(p).has(id));
+}
+
 /** Flat, de-duplicated label list (handy for tech badges on cards). */
 export function getProjectTechLabels(project: Project): string[] {
   return [...getProjectSkills(project)].map((id) => SKILLS[id].label);
@@ -615,6 +631,35 @@ export function getProjectFlair(project: Project): SkillId[] {
     .flatMap((layer) => project.stack[layer] ?? [])
     .filter((id) => !recipe.has(id));
   return [...new Set(flair)];
+}
+
+export type FlairEntry = { id: SkillId; layer: Exclude<StackLayer, CoreLayer> };
+
+/** Same skills and order as getProjectFlair, each with the first non-core layer it appears in. */
+export function getProjectFlairEntries(project: Project): FlairEntry[] {
+  const layerOf = new Map<SkillId, FlairEntry["layer"]>();
+  for (const layer of Object.keys(project.stack) as StackLayer[]) {
+    if (isCoreLayer(layer)) continue;
+    for (const id of project.stack[layer] ?? []) {
+      if (!layerOf.has(id)) layerOf.set(id, layer);
+    }
+  }
+  return getProjectFlair(project).map((id) => ({ id, layer: layerOf.get(id)! }));
+}
+
+export const FLAIR_LAYER_COLORS: Record<Exclude<StackLayer, CoreLayer>, string> = {
+  styling: COLORS.wilds,
+  cms: COLORS.road,
+  orm: COLORS.river,
+  auth: COLORS.start,
+  devops: COLORS.workshop,
+  integration: COLORS.market,
+  practice: COLORS.citadel,
+};
+
+/** Shard colour for a flair skill's layer. */
+export function flairColor(layer: StackLayer): string {
+  return FLAIR_LAYER_COLORS[layer as Exclude<StackLayer, CoreLayer>];
 }
 
 export type PaletteGroup = { layer: StackLayer; label: string; skills: SkillId[] };

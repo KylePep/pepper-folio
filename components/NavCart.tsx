@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { NavLink, CartPlacement } from "./navTypes";
-import { MouseEvent, useState } from "react";
+import { type CSSProperties, MouseEvent, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { takeCartHandoff } from "./cartHandoff";
 
@@ -65,22 +65,16 @@ export default function NavCart({ link, placement, returning = false, seated = f
         className="cart-image-frame">
         <img src={link.bgImage} alt="" />
       </div>
-      <div className={`absolute flex justify-center top-4 lg:top-6 left-0 text-[10px] lg:text-base text-center w-24 lg:w-48  h-12 lg:h-24
+      <div className={`absolute flex justify-center top-4 lg:top-6 left-0 text-center w-24 lg:w-48  h-12 lg:h-24
         ${shaded ? "bg-linear-to-b from-transparent via-transparent via-65% to-black/50 to-70%" : ""}
         `}>
+        {/* Art-first label: the title is printed straight onto the art in the cart's own font */}
         <div
-          style={{
-            color: link.accentColor,
-            borderColor: `color-mix(in srgb, ${link.accentColor} 40%, black)`,
-            backgroundImage: `linear-gradient(35deg,
-      color-mix(in srgb, ${link.accentColor} 50%, black),
-      color-mix(in srgb, ${link.accentColor} 80%, black) 50%,
-      color-mix(in srgb, ${link.accentColor} 60%, black))`,
-          }}
-          className={`cart-label-${link.label} border-1 md:border-2 rounded-xs md:rounded-lg px-0.5 md:px-3 py-0.5 md:py-1 w-min h-min`}
+          className="flex flex-col items-center gap-1 h-min"
+          style={{ "--cart-accent": link.accentColor } as CSSProperties}
         >
-          <span className="label">{link.label}</span>
-          <span className="sub-label hidden md:block font-pixel-sans text-nowrap">{link.subLabel}</span>
+          <span className={`cart-title ${link.titleClass}`}>{link.label}</span>
+          <span className="cart-ribbon hidden lg:inline-block">{link.subLabel}</span>
         </div>
       </div>
     </Link>

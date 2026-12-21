@@ -6,6 +6,12 @@
 }
 
 @theme {
+  /* Pixel bubble palette, shared with the map (lib/mapTheme.ts).
+     Parchment on plum ~15:1, ink on parchment ~10.5:1: softer than pure white on black. */
+  --color-parchment: #f4ecd8;
+  --color-plum: #1b1626;
+  --color-ink: #3f3222;
+
   --animate-blink: blink 1s steps(1, end) infinite;
 
   @keyframes blink {
@@ -58,13 +64,20 @@ h3 {
 .icon.name {
   opacity: 0;
   animation-name: fade-in;
-  /* filter: drop-shadow(0 0 4px rgb(255 235 180 / 0.6)); */
-  transition: filter 0.3s ease;
 }
 
-/* Stronger glow while hovering */
-.icon-wrap:hover .icon.name {
-  /* filter: drop-shadow(0 0 4px rgb(255 235 180 / 0.8)) drop-shadow(0 0 12px rgb(255 235 180 / 0.5)); */
+/* No crossfade: hold the end frame, the name over the dark sword */
+@media (prefers-reduced-motion: reduce) {
+  .icon.sword {
+    animation: none;
+    opacity: 0.5;
+    filter: brightness(0);
+  }
+
+  .icon.name {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* Spotlight, clipped to the shape of the name */
@@ -173,38 +186,52 @@ h3 {
   clip-path: var(--shape);
 }
 
-.cart-label-About {
-  corner-shape: scoop;
+/* Dark fade from the top of the label so the title reads over the art */
+.cart-image-frame {
+  position: relative;
 }
 
-.cart-label-About .label,
-.cart-label-About .sub-label {
-  color: black;
+.cart-image-frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--bw);
+  clip-path: var(--shape);
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 50%);
+  pointer-events: none;
 }
 
-.cart-label-Works {
-  background-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
-    url("/wood_texture.jpg") !important;
-  background-size: cover;
+/* Cart title: the cart's own font (titleClass in navLinks) in its accent color, outlined in black */
+.cart-title {
+  color: var(--cart-accent);
+  line-height: 0.95;
+  white-space: nowrap;
+  text-shadow:
+    1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000,
+    1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000,
+    2px 2px 0 #000;
 }
 
-.cart-label-Skills {
-  background-image:
-    linear-gradient(to bottom, rgb(59, 59, 59), black) !important;
-  border-color: #000 !important;
-  corner-shape: bevel;
-}
-
-.cart-label-More {
-  background-image: none !important;
-  border: none !important;
+/* Subtitle ribbon: the same on every cart, so the set reads as one system */
+.cart-ribbon {
+  padding: 0 6px;
+  font-family: var(--font-cart-ribbon);
+  font-weight: 600;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #111;
+  background: var(--cart-accent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--cart-accent) 50%, black),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
 }
 
 .pixel-bubble {
   --pixel-size: 4px;
-  --bg-color: #000000;
-  --border-color: #ffffff;
+  --bg-color: var(--color-plum);
+  --border-color: var(--color-parchment);
 
   /* position: relative; */
   padding: 16px 20px;
@@ -236,8 +263,8 @@ h3 {
 
 .pixel-speech-bubble {
   --pixel-size: 4px;
-  --bg-color: #ffffff;
-  --border-color: #000000;
+  --bg-color: var(--color-parchment);
+  --border-color: var(--color-ink);
 
   position: relative;
   display: inline-block;
@@ -529,6 +556,18 @@ h3 {
 
 .cart-float {
   animation: float 4800ms ease-in-out infinite;
+  animation-delay: var(--float-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-float {
+    animation: none;
+  }
+}
+
+/* A cart in motion goes over its neighbours */
+.cart-drag[data-cart-state] {
+  z-index: 30;
 }
 
 
@@ -602,31 +641,58 @@ h3 {
   }
 }
 
-@keyframes page-fwd {
+/* SpellBook turn: a blank leaf hinged at the spine swings across the spread. */
+@keyframes leaf-fwd {
   from {
-    transform: rotateY(-75deg);
-    opacity: 0;
+    transform: rotateY(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
   }
 
   to {
-    transform: none;
-    opacity: 1;
+    transform: rotateY(-180deg);
+    opacity: 0;
   }
 }
 
-@keyframes page-back {
+@keyframes leaf-back {
   from {
-    transform: rotateY(75deg);
-    opacity: 0;
+    transform: rotateY(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
   }
 
   to {
-    transform: none;
-    opacity: 1;
+    transform: rotateY(180deg);
+    opacity: 0;
   }
 }
 
-/* Side by side with a gallery: the Quest Log matches the gallery's height and scrolls. */
+.book-turn-fwd {
+  transform-origin: left center;
+  animation: leaf-fwd 400ms ease-in-out forwards;
+}
+
+.book-turn-back {
+  transform-origin: right center;
+  animation: leaf-back 400ms ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .book-turn-fwd,
+  .book-turn-back {
+    display: none;
+  }
+}
+
+/* Side by side with a gallery: the Overview matches the gallery's height and scrolls. */
 @media (min-width: 768px) {
   .qv-media-row:has(> .qv-gallery) .qv-log-scroll {
     position: absolute;
@@ -662,4 +728,128 @@ h3 {
     animation-name: bubble-fade;
   }
 
+}
+
+/* Summoned crystal flip */
+.crystal-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.crystal-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.crystal-face {
+  backface-visibility: hidden;
+}
+
+.crystal-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-flip {
+    transition: none;
+  }
+}
+
+/* Summoned crystal row */
+.crystal-slide {
+  transition: transform 0.4s ease;
+}
+
+.crystal-summon {
+  animation: crystal-summon 450ms ease-out;
+}
+
+@keyframes crystal-summon {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-slide {
+    transition: none;
+  }
+
+  .crystal-summon {
+    animation: none;
+  }
+}
+
+/* Dimmed summoning circle behind the crystals */
+.crystal-backdrop {
+  filter: saturate(0.35) brightness(0.55);
+  transition: filter 300ms ease;
+}
+
+/* Flair tags orbiting the active crystal on an oval */
+.flair-orbit {
+  offset-path: ellipse(
+    min(46cqw, 200px)
+      max(calc(min(46cqw, 200px) * 0.62), calc(min(23.09cqw, 127px) + 28px)) at 50% 50%
+  );
+  offset-rotate: 0deg;
+  offset-distance: var(--start, 0%);
+  animation: flair-orbit linear infinite;
+}
+
+@keyframes flair-orbit {
+  from {
+    offset-distance: var(--start, 0%);
+  }
+  to {
+    offset-distance: calc(var(--start, 0%) + 100%);
+  }
+}
+
+.flair-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  font-family: var(--font-pixel-sans);
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: var(--color-parchment);
+  background: var(--color-plum);
+  border: 2px solid var(--color-parchment);
+  /* stepped pixel corners */
+  clip-path: polygon(
+    0 2px, 2px 2px, 2px 0,
+    calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%,
+    2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px)
+  );
+}
+
+.flair-pull-in {
+  animation: pull-in 700ms ease-out both;
+}
+
+/* Pause button: the orbit holds still where it is */
+.flair-paused .flair-orbit,
+.flair-paused .flair-pull-in {
+  animation-play-state: paused;
+}
+
+.flair-shard {
+  flex: none;
+  width: 0.6rem;
+  height: 0.8rem;
+  background: var(--shard);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flair-orbit,
+  .flair-pull-in {
+    animation: none;
+  }
 }

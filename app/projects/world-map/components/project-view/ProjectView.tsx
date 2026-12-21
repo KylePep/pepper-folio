@@ -1,8 +1,8 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { COLORS, ZONE_COLORS, ZONE_NAMES } from "../../config";
-import { achievementsFor, getProjectDetails, QUEST_TYPES, rarityOf } from "../../projectDetails";
+import { getProjectDetails, highlightsFor, PROJECT_TYPES, rarityOf } from "../../projectDetails";
 import type { Project } from "../../types";
-import { Achievements } from "./Achievements";
+import { Highlights } from "./Highlights";
 import { Gallery } from "./Gallery";
 import { ProjectLinks } from "./ProjectLinks";
 import { StackList } from "./StackList";
@@ -33,7 +33,7 @@ export function ProjectView({ project, onClose }: Props) {
   const zoneName = project.zone ? ZONE_NAMES[project.zone] : undefined;
   const images = unique([details?.heroImage ?? project.thumbnail, ...(details?.images ?? [])]);
   const paragraphs = (details?.longDescription ?? "").split(/\n\s*\n/).filter(Boolean);
-  const achievements = details ? achievementsFor(details) : [];
+  const highlights = details ? highlightsFor(details) : [];
 
   // Each section rises in one after another.
   let step = 0;
@@ -43,7 +43,7 @@ export function ProjectView({ project, onClose }: Props) {
     <aside
       ref={panelRef}
       role="dialog"
-      aria-labelledby="quest-title"
+      aria-labelledby="project-title"
       style={{ "--accent": accent, "--rarity": rarity.color } as CSSProperties}
       className="qv-panel absolute inset-x-0 bottom-0 z-20 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:pb-0 md:mt-4 md:inset-x-auto md:inset-y-0 md:left-0 md:h-4/5 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
     >
@@ -55,7 +55,7 @@ export function ProjectView({ project, onClose }: Props) {
             <div className="min-w-0">
               <p className="mb-1.5 flex flex-wrap items-start gap-x-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-stone-500">
                 <span className="text-[var(--accent)]">
-                  ◆ {details ? QUEST_TYPES[details.kind] : "Quest"}
+                  ◆ {details ? PROJECT_TYPES[details.kind] : "Project"}
                 </span>
                 {zoneName && (
                   <>
@@ -64,7 +64,7 @@ export function ProjectView({ project, onClose }: Props) {
                   </>
                 )}
               </p>
-              <h2 id="quest-title" className="text-lg font-bold leading-tight tracking-tight md:text-xl">
+              <h2 id="project-title" className="text-lg font-bold leading-tight tracking-tight md:text-xl">
                 {title}
               </h2>
             </div>
@@ -78,7 +78,7 @@ export function ProjectView({ project, onClose }: Props) {
               </div>
               <button
                 onClick={onClose}
-                aria-label="Close quest"
+                aria-label="Close project"
                 className="group flex shrink-0 items-center gap-1.5 rounded border border-transparent px-2 py-1 text-stone-500 hover:border-amber-900/20 hover:bg-stone-800/5"
               >
                 <kbd className="hidden rounded border border-stone-400/60 px-1 font-mono text-[10px] md:inline">Esc</kbd>
@@ -101,7 +101,7 @@ export function ProjectView({ project, onClose }: Props) {
             <Gallery title={title} images={images} />
 
             {details && (
-              <Section title="Quest Log" className="flex flex-col md:w-1/3 md:shrink-0">
+              <Section title="Overview" className="flex flex-col md:w-1/3 md:shrink-0">
                 {/* Stretches to the gallery's height; the inner box scrolls inside it */}
                 <div className="relative min-h-0 flex-1">
                   <div className="qv-log-scroll space-y-3">
@@ -121,19 +121,19 @@ export function ProjectView({ project, onClose }: Props) {
 
           {details ? (
             <>
-              {achievements.length > 0 && (
+              {highlights.length > 0 && (
                 <Section
-                  title="Achievements"
-                  aside={`${achievements.length} unlocked`}
+                  title="Highlights"
+                  aside={`${highlights.length} noted`}
                   style={rise()}
                 >
-                  <Achievements items={achievements} />
+                  <Highlights items={highlights} />
                 </Section>
               )}
 
               <Section
-                title="Loadout"
-                aside={`${countSkills(details.stack)} equipped`}
+                title="Technology Stack"
+                aside={`${countSkills(details.stack)} technologies`}
                 style={rise()}
               >
                 <StackList stack={details.stack} />

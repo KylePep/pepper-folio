@@ -1,34 +1,38 @@
-import { SKILLS, getProjectFlair, type Project } from "@/lib/projects";
+import { SKILLS, FLAIR_LAYER_COLORS, getProjectFlairEntries, type Project } from "@/lib/projects";
 import { ORBIT_SECONDS } from "./Circle";
+import { flairOffsets } from "./crystals/rowLayout";
 
-/** Flair chips that fly in and orbit the summoned project. */
-export default function FlairOrbit({ project }: { project: Project }) {
-  const flair = getProjectFlair(project);
+/** Flair tags that fly in and orbit the summoned crystal on an oval. `paused` holds them where they are. */
+export default function FlairOrbit({ project, paused = false }: { project: Project; paused?: boolean }) {
+  const entries = getProjectFlairEntries(project);
+  const offsets = flairOffsets(entries.length);
 
   return (
-    <div className="pointer-events-none absolute inset-0 animate-spin" style={{ animationDuration: `${ORBIT_SECONDS}s` }}>
-      {flair.map((id, i) => {
-        const angle = (360 / flair.length) * i;
-        return (
-          <div
-            key={id}
-            className="absolute left-1/2 top-1/2 z-100"
-            style={{
-              transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(calc(-1 * var(--orbit-r))) rotate(${-angle}deg)`,
-            }}
+    <div
+      data-testid="flair-orbit"
+      className={`pointer-events-none absolute inset-0 ${paused ? "flair-paused" : ""}`}
+    >
+      {entries.map(({ id, layer }, i) => (
+        <div
+          key={id}
+          className="flair-orbit absolute top-0 left-0 z-100"
+          style={
+            {
+              "--start": `${offsets[i]}%`,
+              animationDuration: `${ORBIT_SECONDS}s`,
+            } as React.CSSProperties
+          }
+        >
+          <span
+            data-testid="flair-tag"
+            className="flair-tag flair-pull-in"
+            style={{ "--shard": FLAIR_LAYER_COLORS[layer], animationDelay: `${i * 90}ms` } as React.CSSProperties}
           >
-            {/* counter-spin keeps chips upright and the fly-in direction screen-aligned */}
-            <span className="block animate-spin" style={{ animationDuration: `${ORBIT_SECONDS}s`, animationDirection: "reverse" }}>
-              <span
-                className="block whitespace-nowrap rounded-full border border-yellow-400/60 bg-black px-2 py-0.5 text-[10px] md:text-xs"
-                style={{ animation: `pull-in 700ms ease-out ${i * 90}ms both` }}
-              >
-                {SKILLS[id].label}
-              </span>
-            </span>
-          </div>
-        );
-      })}
+            <span className="flair-shard" aria-hidden />
+            {SKILLS[id].label}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

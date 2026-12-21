@@ -1,5 +1,5 @@
 // Joins map markers (by slug) to the full project records (by id),
-// plus the game-flavored labels the project view uses.
+// plus the labels the project view uses.
 // Adjust this import if your data file lives somewhere else.
 import {
   projects,
@@ -16,11 +16,11 @@ export function getProjectDetails(slug: string): ProjectDetails | undefined {
   return byId.get(slug);
 }
 
-export const QUEST_TYPES: Record<ProjectKind, string> = {
-  personal: "Solo Quest",
-  team: "Party Quest",
-  client: "Contract",
-  "open-source": "Guild Quest",
+export const PROJECT_TYPES: Record<ProjectKind, string> = {
+  personal: "Independent Venture",
+  team: "Collaborative Venture",
+  client: "Client Commission",
+  "open-source": "Open-Source Venture",
 };
 
 export type Rarity = { label: string; color: string };
@@ -31,34 +31,34 @@ export function rarityOf(featured: boolean | undefined): Rarity {
     : { label: "Rare", color: "#3f7f99" };
 }
 
-export type Achievement = { id: string; icon: string; title: string; detail: string };
+export type Highlight = { id: string; icon: string; title: string; detail: string };
 
-/** Achievements are earned from the data, so they're always true to the project. */
-export function achievementsFor(p: ProjectDetails): Achievement[] {
+/** Highlights are derived from the data, so they're always true to the project. */
+export function highlightsFor(p: ProjectDetails): Highlight[] {
   const skills = new Set<SkillId>(Object.values(p.stack).flat());
   const layers = Object.values(p.stack).filter((s) => s && s.length > 0).length;
-  const list: Achievement[] = [];
+  const list: Highlight[] = [];
 
   if (p.liveUrl)
-    list.push({ id: "shipped", icon: "⚑", title: "Shipped", detail: "Live in production" });
+    list.push({ id: "shipped", icon: "⚑", title: "Established", detail: "Live in production" });
   if (p.kind === "client")
-    list.push({ id: "contract", icon: "✦", title: "Contract Fulfilled", detail: "Built for a real client" });
+    list.push({ id: "contract", icon: "✦", title: "Client Commission", detail: "Delivered for a client" });
   if (p.kind === "team" || skills.has("teamwork"))
-    list.push({ id: "party", icon: "⚔", title: "Party Play", detail: "Built with a team" });
+    list.push({ id: "party", icon: "⚔", title: "Collaborative Build", detail: "Developed with a team" });
   if (p.kind === "open-source")
-    list.push({ id: "guild", icon: "⛬", title: "Guild Contributor", detail: "Open source" });
+    list.push({ id: "guild", icon: "⛬", title: "Public Commons", detail: "Open source" });
   if (skills.has("product"))
-    list.push({ id: "leader", icon: "♛", title: "Party Leader", detail: "Led as PM / product owner" });
+    list.push({ id: "leader", icon: "♛", title: "Product Leadership", detail: "Led as PM / product owner" });
   if (skills.has("hackathon"))
-    list.push({ id: "hackathon", icon: "⏱", title: "Speedrun", detail: "Built at a hackathon" });
+    list.push({ id: "hackathon", icon: "⏱", title: "Rapid Build", detail: "Developed at a hackathon" });
   if (skills.has("accessibility") || skills.has("wcag"))
-    list.push({ id: "a11y", icon: "◎", title: "Open to All", detail: "Accessibility-first" });
+    list.push({ id: "a11y", icon: "◎", title: "Accessible", detail: "Designed accessibility-first" });
   if (skills.has("testing"))
-    list.push({ id: "tests", icon: "✔", title: "No Regressions", detail: "Automated tests" });
+    list.push({ id: "tests", icon: "✔", title: "Verified", detail: "Covered by automated tests" });
   if (skills.has("seo"))
-    list.push({ id: "seo", icon: "⌕", title: "Found in the Wild", detail: "Built for search" });
+    list.push({ id: "seo", icon: "⌕", title: "Well Charted", detail: "Optimized for search" });
   if (layers >= 6)
-    list.push({ id: "fullstack", icon: "❖", title: "Full-Stack Arsenal", detail: `${layers} stack layers` });
+    list.push({ id: "fullstack", icon: "❖", title: "Full-Stack Scope", detail: `${layers} stack layers` });
 
   return list;
 }

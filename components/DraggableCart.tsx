@@ -7,6 +7,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
   type MouseEvent as ReactMouseEvent,
+  type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
@@ -77,7 +78,15 @@ const newSim = (): Sim => ({
   reduced: false,
 });
 
-export default function DraggableCart({ link }: { link: NavLink }) {
+type DraggableCartProps = {
+  link: NavLink;
+  /** Called each time a press turns into a real drag (not on a plain click) */
+  onGrab?: () => void;
+  /** Offsets the idle float so several carts don't bob in unison */
+  floatDelayMs?: number;
+};
+
+export default function DraggableCart({ link, onGrab, floatDelayMs = 0 }: DraggableCartProps) {
   const router = useRouter();
   const slotRef = useRef<HTMLDivElement>(null); // home position, stays in the page layout
   const cartRef = useRef<HTMLDivElement>(null); // the moving cart, portaled to <body>
@@ -88,7 +97,6 @@ export default function DraggableCart({ link }: { link: NavLink }) {
   const [base, setBase] = useState<Box | null>(null);
   const [away, setAway] = useState(false); // show the dashed "home" slot while the cart is out
   const [seated, setSeated] = useState(false); // being pushed into the console: show its shading
-  const [hasDragged, setHasDragged] = useState(false);
 
   const paint = () => {
     const s = sim.current;
@@ -318,7 +326,7 @@ export default function DraggableCart({ link }: { link: NavLink }) {
       const wasMoving = s.mode === "drag";
       setMode("drag");
       setAway(true);
-      setHasDragged(true);
+      onGrab?.();
       if (!wasMoving) run();
     }
     // The tether makes the cart lag a bit more the farther it gets from home
@@ -370,7 +378,7 @@ export default function DraggableCart({ link }: { link: NavLink }) {
   const cart = <NavCart link={link} placement="floating" seated={seated} />;
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <>
       {/* Home slot: same size as the cart; shows a dashed outline while the cart is out */}
       <div
         ref={slotRef}
@@ -397,20 +405,13 @@ export default function DraggableCart({ link }: { link: NavLink }) {
               width: base.width,
               height: base.height,
               touchAction: "none", // so touch drags don't scroll the page
-            }}
+              "--float-delay": `${floatDelayMs}ms`, // read by .cart-float
+            } as CSSProperties}
           >
             {cart}
           </div>,
           document.body
         )}
-
-      <p
-        aria-hidden="true"
-        className={`text-xs md:text-sm text-[#ffec27]/80 transition-opacity duration-500 ${hasDragged ? "opacity-0" : "opacity-100 animate-pulse"
-          }`}
-      >
-        drag the cartridge into the console ↓
-      </p>
-    </div>
+    </>
   );
 }

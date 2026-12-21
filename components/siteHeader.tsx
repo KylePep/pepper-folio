@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { COLLECTIBLES, ALL_COLLECTIBLE_IDS } from "@/lib/collectiblesData";
 import { useCollectibles } from "@/components/collectibles/CollectiblesContext";
+import { ContactModal } from "@/components/ContactModal";
 
 const navText = "font-pixel-mono text-xs md:text-base";
 
@@ -19,7 +20,7 @@ export function SiteHeader() {
         <h1 className="relative w-24 [image-rendering:pixelated]">
           <img src="/sword-icon-outline.png" alt="" className="inset-0" />
           <img src="/sword-icon.png" alt="" className="absolute top-0 left-0 inset-0 z-10 brightness-10" />
-          <img src="/name-icon.png" alt="" className="absolute top-0 left-0 inset-0 z-20 brightness-200" />
+          <img src="/name-icon.png" alt="Kyle Peppersack" className="absolute top-0 left-0 inset-0 z-20 brightness-200" />
         </h1>
       </Link>
 
@@ -50,12 +51,11 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <a href="/resume.pdf" target="_blank" rel="noopener" className={navText}>
+        {/* Desktop only. On smaller screens the resume lives in the Contact modal. */}
+        <a href="/resume.pdf" target="_blank" rel="noopener" className={`${navText} hidden lg:block`}>
           Resume
         </a>
-        <a href="" className={`p-0 m-0 ${navText}`}>
-          Contact
-        </a>
+        <ContactModal triggerClassName={`m-0 cursor-pointer p-0 ${navText}`} />
       </nav>
     </header>
   );

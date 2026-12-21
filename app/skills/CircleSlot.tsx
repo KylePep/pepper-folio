@@ -45,7 +45,7 @@ export default function CircleSlot({ layer, skill, disabled, focused, onDropSkil
       onClick={() => (skill ? onClear() : !disabled && onSelect())}
       className={`absolute left-1/2 top-1/2 flex size-(--slot-size) origin-top-left rotate-45 items-center justify-center rounded-full border-4 transition-colors overflow-hidden ${tone}`}
     >
-      <span className="-rotate-45 select-none px-1 text-center text-[9px] font-semibold leading-tight md:text-[10px]">
+      <span className="-rotate-45 select-none px-0.5 text-center text-[min(9px,calc(var(--slot-size)*0.16))] font-semibold leading-tight md:text-[10px]">
         {skill ? (
           <img src={SKILLS[skill].icon} alt={SKILLS[skill].label} className="w-full h-full rounded-full" />
         ) : (

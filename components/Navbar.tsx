@@ -3,20 +3,10 @@
 import { usePathname } from "next/navigation";
 import NavCart from "./NavCart";
 import NavConsole from "./NavConsole";
-import type { NavLink } from "./navTypes";
+import { CONSOLE_SLOT, NAV_LINKS as links } from "./navLinks";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
-const CONSOLE_SLOT = "/playing";
 const HOLD_MS = 1500; // minimum time the navbar stays up after load / route change
-
-
-const links: NavLink[] = [
-  { href: "/about", label: "About", subLabel: "Adventure", bgImage: "/forestBackground.png", accentColor: "#ff9d00" },
-  { href: "/projects", label: "Works", subLabel: "Projects", bgImage: "/alien_hexagon.png", accentColor: "#9af12f" },
-  { href: CONSOLE_SLOT, label: "Playing", subLabel: "playing", bgImage: "/alien_hexagon.png", accentColor: "#c9822f" },
-  { href: "/skills", label: "Skills", subLabel: "Summon", bgImage: "/wood_texture.jpg", accentColor: "#65d3ff" },
-  { href: "/more", label: "More", subLabel: "Expansion Pack", bgImage: "/grass_block.png", accentColor: "#ff5c3c" },
-];
 
 export default function Navbar() {
   const pathName = usePathname();

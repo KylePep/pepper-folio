@@ -7,6 +7,12 @@ export const PROJECTS_PATH = "/map/projects.geojson"; // public/map/projects.geo
 export const START_SLUG = "portfolio"; // the "You Are Here" point
 export const START_ZOOM = 3; // lower = see more of the world at load
 
+// Deep link into the map: /projects?project=<slug> opens that project's full view.
+// The map is the source of truth for projects, so other pages link here with this.
+export const PROJECT_PARAM = "project";
+export const projectMapHref = (slug: string) =>
+  `/projects?${PROJECT_PARAM}=${encodeURIComponent(slug)}`;
+
 // Free hosted fonts so labels work right away. Swap for a fantasy font later.
 export const GLYPHS =
   "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf";

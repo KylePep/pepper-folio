@@ -28,6 +28,11 @@ export const COLLECTIBLES = {
     name: "Long Sword",
     image: "/collectibles/LongSword.png",
   },
+  pbjSandwich: {
+    id: "pbjSandwich",
+    name: "PBJ & Sandwich",
+    image: "/collectibles/PBJSandwich.png",
+  },
 } as const satisfies Record<string, CollectibleItem>;
 
 // "fourStarDragonBall" | "dogBiscuit" | "leather" | "longSword"
