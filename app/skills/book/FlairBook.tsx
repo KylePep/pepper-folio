@@ -23,10 +23,8 @@ const colorOf = (layer: StackLayer) => FLAIR_LAYER_COLORS[layer as Exclude<Stack
 /** Flair spellbook: a contents page, then paged skill lists. Tapping a flair opens its card. */
 export default function FlairBook({ active }: { active?: Project }) {
   const [spread, setSpread] = useState(0);
-  // The card is tied to the spread it was opened on, so turning closes it without an effect.
-  const [open, setOpen] = useState<{ id: SkillId; spread: number } | null>(null);
+  const [openId, setOpenId] = useState<SkillId | null>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const openId = open && open.spread === spread ? open.id : null;
   const pulled = new Set<SkillId>(active ? getProjectFlair(active) : []);
 
   const leftPage = spread * 2;
@@ -35,16 +33,23 @@ export default function FlairBook({ active }: { active?: Project }) {
 
   const openCard = (id: SkillId, el: HTMLElement) => {
     opener.current = el;
-    setOpen({ id, spread });
+    setOpenId(id);
   };
   const closeCard = () => {
-    setOpen(null);
+    setOpenId(null);
     opener.current?.focus();
+    opener.current = null;
+  };
+  /** Every spread change closes the card. */
+  const goTo = (update: (s: number) => number) => {
+    setOpenId(null);
+    opener.current = null;
+    setSpread((s) => Math.min(LAST_SPREAD, Math.max(0, update(s))));
   };
 
   const renderPage = (page: number) => {
     if (page >= TOTAL_PAGES) return null;
-    if (page === 0) return <Contents onGo={(p) => setSpread(spreadOfPage(p))} />;
+    if (page === 0) return <Contents onGo={(p) => goTo(() => spreadOfPage(p))} />;
     return (
       <FlairPage rows={pages[page - 1]} pulled={pulled} onOpen={openCard} />
     );
@@ -60,7 +65,7 @@ export default function FlairBook({ active }: { active?: Project }) {
         label: spread === 0 ? "Contents · 1" : hasRight ? `${leftPage} · ${rightPage}` : `${leftPage}`,
         canBack: spread > 0,
         canForward: spread < LAST_SPREAD,
-        onTurn: (d) => setSpread((s) => Math.min(LAST_SPREAD, Math.max(0, s + d))),
+        onTurn: (d) => goTo((s) => s + d),
       }}
     >
       {openId && <FlairCard key={openId} id={openId} onClose={closeCard} />}
@@ -80,6 +85,7 @@ function Contents({ onGo }: { onGo: (page: number) => void }) {
             <li key={g.layer}>
               <button
                 onClick={() => onGo(start)}
+                aria-label={`${g.label}, page ${start}`}
                 className="flex w-full items-baseline gap-1 py-0.5 text-left text-base leading-tight hover:underline"
               >
                 <span className="truncate">{g.label}</span>
