@@ -157,7 +157,6 @@ export const projects: Project[] = [
     description:
       "E-commerce rebuild for a combat-sports retailer on WordPress and WooCommerce.",
     longDescription:
-      // TODO: review — written from the map tags only. Add specifics (scope, catalog size, results).
       "A rebuild of Combat Sport Supply's online store on WordPress and WooCommerce. The work covered the storefront, product catalog, and checkout experience, with custom PHP and JavaScript where the stock theme and plugins fell short.",
     heroImage: "/projects/combat-sport-supply/thumbnail.webp",
     images: ["/projects/combat-sport-supply/1.webp"], 
@@ -170,15 +169,15 @@ export const projects: Project[] = [
   },
   {
     id: "dfm-website-rebuild",
-    title: "DFM Website Rebuild",
+    title: "DFM & OARC Website Rebuild",
     kind: "client",
     accent: "#2B66B5",
     featured: true,
     description:
-      "Rebuild of the Idaho Division of Financial Management website on WordPress.",
+      "Rebuild of two Idaho state websites, DFM and OARC, on WordPress.",
     longDescription:
-      // TODO: review — written from the map tags only. Add your role and specifics.
-      "A rebuild of the Idaho Division of Financial Management's public website. It runs on WordPress with custom PHP organized in an MVC structure and is hosted on Azure. As a government site, accessibility was a core requirement throughout the build.",
+      "A rebuild of two Idaho state websites at the same time: the Division of Financial Management (DFM) and the Office of the Administrative Rules Coordinator (OARC). The two sites are basically the same build, but they live in separate repositories and run as two separate websites.\n\n" +
+      "Both run on WordPress with custom PHP organized in an MVC structure and are hosted on Azure. As government sites, accessibility was a core requirement throughout the build.",
     heroImage: "/projects/dfm/thumbnail.webp",
     images: ["/projects/dfm/1.webp"], 
     stack: {
@@ -198,7 +197,6 @@ export const projects: Project[] = [
     description:
       "WCAG accessibility remediation for the Idaho State Tax Commission website.",
     longDescription:
-      // TODO: review — written from the map tags only. Add audit scope, standard level (e.g. WCAG 2.1 AA), and outcomes.
       "Accessibility remediation for the Idaho State Tax Commission's WordPress website, bringing pages in line with WCAG guidelines. Work was tracked and delivered through Azure DevOps.",
     heroImage: "/projects/itc/thumbnail.webp",
     images: [], // TODO: add screenshots
@@ -221,7 +219,10 @@ export const projects: Project[] = [
       "Full-stack SaaS matchmaking platform for multiplayer gaming built around structured character-based data models and API-driven UI.",
     longDescription:
       // TODO: the map now lists Anthropic API, AWS EC2 and CI/CD — add a sentence on how each is used.
-      "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend. The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching. The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records. The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
+      "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend.\n\n" +
+      "The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching.\n\n" +
+      "The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records.\n\n" +
+      "The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
     heroImage: "/projects/partyup/thumbnail.webp",
     images: [
       "/projects/partyup/1.webp",
@@ -250,7 +251,8 @@ export const projects: Project[] = [
     featured: true, // note: map does NOT tag this Featured
     description: "Track calories, meals, and progress with persistent user data.",
     longDescription:
-      "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.",
+      "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.\n\n" +
+      "One of the main goals for the frontend was showing calories as blocks instead of just a number. Your daily total fills in block by block, kind of like a progress bar, so you can see exactly how much each food counts toward the day.",
     heroImage: "/projects/calorie-counter/thumbnail.webp",
     images: [
       "/projects/calorie-counter/1.webp",
@@ -330,8 +332,8 @@ export const projects: Project[] = [
     accent: "#3FBF9F",
     description: "Browser game built with Phaser and Vue.",
     longDescription:
-      // TODO: review — written from the map tags only. Add genre, core loop and what you learned.
-      "ToHero is a browser game built with Phaser for the game itself and Vue for the surrounding UI, bundled with Vite and deployed on Vercel.",
+      "I built ToHero for a talk I gave at Boise Code Camp. The talk was about pairing Vue, which we learned at Boise CodeWorks, with Phaser so people could make a portfolio project that's actually interactive. I built it in front of a live audience and deployed it to Vercel right there, so it went from nothing to a live site during the talk. The point was a quick portfolio win that anyone in the room could take home and make their own.\n\n" +
+      "Phaser runs the game itself and Vue handles the UI around it, bundled with Vite.",
     heroImage: "/projects/tohero/thumbnail.webp",
     images: ["/projects/tohero/1.webp",],
     stack: {
@@ -378,7 +380,6 @@ export const projects: Project[] = [
     accent: "#A0522D",
     description: "Freelance marketing website for a construction company.",
     longDescription:
-      // TODO: review — written from the map tags only. Add client goals and results.
       "A freelance website for 4 Bar M Construction, built with Vue and Vite and styled with Tailwind. The site presents the company's services and work with a fast, responsive layout.",
     heroImage: "/projects/4barm/thumbnail.webp",
     images: [], // TODO: add screenshots
@@ -399,7 +400,6 @@ export const projects: Project[] = [
     description:
       "WordPress plugin for filtering WooCommerce products, with Elementor support.",
     longDescription:
-      // TODO: review — written from the map tags only. Add filter types, how it hooks into Elementor, and test setup.
       "Filter Forge is a WordPress plugin written in PHP that adds product filtering to WooCommerce stores and integrates with Elementor so filters can be placed from the page builder. The plugin is covered by automated tests.",
     heroImage: "/projects/filter-forge/thumbnail.webp",
     images: [],
@@ -510,7 +510,7 @@ export const projects: Project[] = [
     accent: "#F08FC0",
     description: "Client website for a pet-boarding business, built with SEO in mind.",
     longDescription:
-      "A production website built for a client that has driven real traffic to their business. Search visibility was the client's top priority, so this project was a deep dive into SEO: semantic markup, metadata, page performance, and responsive layouts.",
+      "A production website built for a client that drove real traffic to their business. Search visibility was the client's top priority, so this project was a deep dive into SEO: semantic markup, metadata, page performance, and responsive layouts.",
     heroImage: "/projects/puppy-love-suites/thumbnail.webp", 
     images: ["/projects/puppy-love-suites/1.webp", "/projects/puppy-love-suites/2.webp"],
     stack: {
@@ -520,7 +520,6 @@ export const projects: Project[] = [
       styling: ["bootstrap", "css"],
       practice: ["seo", "responsive"],
     },
-    liveUrl: "https://puppylovesuites.com",
     githubUrl: "https://github.com/KylePep/vue-PuppyLoveSuites", // + from map
   },
   {
