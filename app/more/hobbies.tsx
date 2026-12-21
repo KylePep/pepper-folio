@@ -32,6 +32,7 @@ export const ART = {
   dog: "/more/SleepingSatch-sheet.png",
   fireplace: "/more/FirePlace-sheet.png",
   rug: "/more/Rug.png",
+  sandwich: "/more/PBJKit.png",
 } satisfies Record<string, string | null>;
 
 export type ArtKey = keyof typeof ART;
@@ -236,13 +237,10 @@ export const HOBBIES: Hobby[] = [
     pitch: -5,
     content: (
       <>
-        <p>
-          A short summary of who you are and what you do. Then your experience,
-          skills and a way to reach you.
-        </p>
+        <p>Please take a look at my resume, a full-stack software engineer.</p>
         <p>
           <a href="/resume.pdf" target="_blank" rel="noopener">
-            Download the full resume (PDF)
+            Download my resume (PDF)
           </a>
         </p>
       </>
@@ -265,8 +263,9 @@ export const HOBBIES: Hobby[] = [
     content: (
       <>
         <p>
-          Which saga hooked you, the characters you&apos;d defend in an
-          argument, fan art you&apos;ve drawn, and why it still matters to you.
+          One of my favorite things about Dragon Ball is how Akira Toriyama
+          never let cool get in the way of silly. Vegeta can look like the
+          most intimidating guy in the universe, but he's still wearing spandex with a widow's peak.
         </p>
       </>
     ),
@@ -288,8 +287,9 @@ export const HOBBIES: Hobby[] = [
     content: (
       <>
         <p>
-          How long you&apos;ve fenced, the treatise or tradition you train from,
-          your club, and your favorite technique.
+          I've been training longsword since January 2026. It's a fun
+          combination of history, physical problem-solving, and
+          getting hit with a sword.
         </p>
       </>
     ),
@@ -311,8 +311,43 @@ export const HOBBIES: Hobby[] = [
     content: (
       <>
         <p>
-          Projects you&apos;ve made, your tools, what you&apos;re learning next,
-          and maybe a small gallery of finished pieces.
+          I like making things that exist outside a screen. Leathercraft
+          has a satisfying kind of finality: the problems are physical,
+          mistakes are permanent, and eventually you have something
+          tangible to show for your work.
+        </p>
+        <p>
+          Making practical, everyday things that solve actual problems
+          is a big part of what makes it rewarding.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "sandwich",
+    unlockedBy: "pbjSandwich",
+    label: "Peanut Butter & Jelly Sandwich",
+    art: "sandwich",
+    surface: "desk",
+    facing: "camera",
+    thickness: 8,
+    x: 235,
+    y: 12,
+    w: 104,
+    h: 132,
+    yaw: 13,
+    pitch: -5,
+    content: (
+      <>
+        <p>
+          I've been out of a software job for about 10–11 months.
+          At roughly five PB&Js a week, that's somewhere around
+          225–240 sandwiches.
+        </p>
+        <p>
+          I've clearly developed a dependency. This is a plea for
+          someone to help me eat like an actual adult again.
+          Please hire me. Or bring vegetables.
         </p>
       </>
     ),
@@ -333,6 +368,6 @@ export const HOBBIES: Hobby[] = [
     pitch: -10,
     frames: 2,
     fps: 0.5,
-    content: <p>This is Satch. Usually asleep.</p>,
+    content: <p>This is Satch. He's a good boy. Usually grumbling at me. Contributes very little financially.</p>,
   },
 ];

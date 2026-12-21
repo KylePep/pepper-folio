@@ -20,7 +20,12 @@ export default function WorldMap({ linkedSlug }: Props) {
     <div className="relative h-full w-full">
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
-      {map && <MapCollectible map={map} id="dogBiscuit" coordinates={[-0.12275181833896909, 41.41311155827208]} />}
+      {map && (
+        <>
+          <MapCollectible map={map} id="dogBiscuit" coordinates={[-0.12275181833896909, 41.41311155827208]} />
+          <MapCollectible map={map} id="pbjSandwich" coordinates={[-57.84039314034848, -43.65354293168969]} />
+        </>
+      )}
 
       {error && <MapError message={error} />}
       {selected ? (
