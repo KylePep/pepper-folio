@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import CoreSkillsBook from "./CoreSkillsBook";
-import FlairBook from "./FlairBook";
+import CoreBook from "./book/CoreBook";
+import FlairBook from "./book/FlairBook";
 import CrystalRow from "./crystals/CrystalRow";
 import FlairOrbit from "./FlairOrbit";
 import SummoningCircle from "./SummoningCircle";
@@ -12,7 +12,7 @@ import CrystalDetailsModal from "./crystals/CrystalDetailsModal";
 
 export default function SkillsPage() {
   const circle = useSkillCircle();
-  const [displayBook, setDisplayBook] = useState("core");
+  const [displayBook, setDisplayBook] = useState<"core" | "flair">("core");
   // Pause button: freezes the flair orbit and shows the active crystal's details
   const [detailsOpen, setDetailsOpen] = useState(false);
 
@@ -27,6 +27,8 @@ export default function SkillsPage() {
   const handleToggleBook = () => {
     setDisplayBook((prev) => (prev === "core" ? "flair" : "core"));
   };
+  const toggleLabel = displayBook === "core" ? "Open flair book" : "Open core book";
+  const toggleIcon = displayBook === "core" ? "hn-book-heart-solid" : "hn-book-bookmark-solid";
 
   return (
     <TitleScreen
@@ -51,9 +53,9 @@ export default function SkillsPage() {
       startLabel="Begin the Ritual"
     >
       <div className="h-full w-full relative bg-[url('/wood_texture.jpg')] bg-repeat bg-size-[auto_100px] before:absolute before:inset-0 before:bg-radial before:from-transparent before:to-black/80 ">
-        <div className="relative z-10 grid grid-cols-1 grid-rows-2 h-5/6 w-full md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
+        <div className="relative z-10 flex flex-col h-5/6 w-full md:grid md:h-3/4 pt-14 md:pt-0 md:grid-cols-2 md:grid-rows-1">
           {/* ── summoning circle ── */}
-          <section style={{ containerType: "inline-size" }} className="relative flex flex-col items-center justify-center gap-2 py-6 md:py-0">
+          <section style={{ containerType: "inline-size" }} className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 py-2 md:py-0">
             <SummoningCircle
               slots={circle.slots}
               openLayers={circle.openLayers}
@@ -113,30 +115,43 @@ export default function SkillsPage() {
             )}
             <button
               onClick={handleToggleBook}
-              aria-label={displayBook === "core" ? "Show flair book" : "Show core skills book"}
+              aria-label={toggleLabel}
               className="absolute right-0 bottom-0 m-4 flex md:hidden text-2xl opacity-80 hover:opacity-100 active:scale-90 transition"
             >
-              <i className={`hn ${displayBook === "core" ? "hn-book-heart-solid" : "hn-book-bookmark-solid"}`} />
+              <i className={`hn ${toggleIcon}`} aria-hidden />
             </button>
           </section>
 
-          <div className="flex flex-col items-end">
-            {/* ── core skill palette ── */}
-            <section ref={coreBookRef} className={`${displayBook === "core" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
-              <CoreSkillsBook
-                slots={circle.slots}
-                openLayers={circle.openLayers}
-                focusedLayer={circle.focusedLayer}
-                onPlace={circle.place}
-                onClear={circle.clearSlot}
-                onFocusLayer={circle.focusLayer}
-              />
-            </section>
-
-            {/* ── flair reservoir ── */}
-            <section className={`${displayBook === "flair" ? "flex" : "hidden"} md:flex min-h-0 h-full w-full flex-col md:py-4`}>
-              <FlairBook active={circle.active} />
-            </section>
+          {/* spellbook: one at a time. Fixed 300px on phones; centred in the right half on desktop */}
+          <div className="flex h-[300px] shrink-0 flex-col px-3 pb-3 md:h-auto md:items-center md:justify-center md:px-12 md:pb-0 lg:pr-16">
+            <div className="flex min-h-0 w-full flex-1 flex-col md:max-w-160 md:flex-none">
+              <section
+                ref={displayBook === "core" ? coreBookRef : undefined}
+                className="flex min-h-0 flex-1 flex-col md:h-96 md:flex-none"
+              >
+                {displayBook === "core" ? (
+                  <CoreBook
+                    slots={circle.slots}
+                    openLayers={circle.openLayers}
+                    focusedLayer={circle.focusedLayer}
+                    onPlace={circle.place}
+                    onClear={circle.clearSlot}
+                    onFocusLayer={circle.focusLayer}
+                  />
+                ) : (
+                  <FlairBook active={circle.active} />
+                )}
+              </section>
+              <button
+                type="button"
+                onClick={handleToggleBook}
+                aria-label={toggleLabel}
+                className="mt-3 hidden items-center gap-2 self-end text-xl opacity-80 transition hover:opacity-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment md:flex"
+              >
+                <i className={`hn ${toggleIcon} text-2xl`} aria-hidden />
+                <span className="font-pixel-sans">{toggleLabel}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
