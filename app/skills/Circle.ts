@@ -8,7 +8,9 @@ import type { CoreLayer } from "@/lib/projects";
  * which is set responsively with Tailwind classes on the circle container.
  * Change the sizes in CIRCLE_SIZE and every slot and square follows.
  */
-export const CIRCLE_SIZE = "[--circle:16rem] sm:[--circle:18rem] md:[--circle:20rem]";
+// Phones: the circle shrinks with the height left over once the book (min(300px, 40dvh)) is placed.
+export const CIRCLE_SIZE =
+  "[--circle:min(16rem,calc(83.33dvh_-_102.67px_-_min(300px,40dvh)_-_36px))] sm:[--circle:18rem] md:[--circle:20rem]";
 
 export const circleVars = {
   "--slot-r": "calc(var(--circle) * 0.5)", // distance of the 4 layer slots from center

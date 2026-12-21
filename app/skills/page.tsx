@@ -123,8 +123,8 @@ export default function SkillsPage() {
             </button>
           </section>
 
-          {/* spellbook: one at a time. Fixed 300px on phones; centred in the right half on desktop */}
-          <div className="flex h-[300px] shrink-0 flex-col px-3 pb-3 md:h-auto md:items-center md:justify-center md:px-12 md:pb-0 lg:pr-16">
+          {/* spellbook: one at a time. min(300px, 40dvh) on phones; centred in the right half on desktop */}
+          <div className="flex h-[min(300px,40dvh)] shrink-0 flex-col px-3 pb-3 md:h-auto md:items-center md:justify-center md:px-12 md:pb-0 lg:pr-16">
             <div className="flex min-h-0 w-full flex-1 flex-col md:max-w-160 md:flex-none">
               <section
                 ref={displayBook === "core" ? coreBookRef : undefined}
