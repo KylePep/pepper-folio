@@ -159,8 +159,8 @@ export const projects: Project[] = [
     longDescription:
       // TODO: review — written from the map tags only. Add specifics (scope, catalog size, results).
       "A rebuild of Combat Sport Supply's online store on WordPress and WooCommerce. The work covered the storefront, product catalog, and checkout experience, with custom PHP and JavaScript where the stock theme and plugins fell short.",
-    heroImage: "/projects/combat-sport-supply/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/combat-sport-supply/thumbnail.webp",
+    images: ["/projects/combat-sport-supply/1.webp"], 
     stack: {
       language: ["php", "javascript"],
       cms: ["wordpress", "woocommerce"],
@@ -179,8 +179,8 @@ export const projects: Project[] = [
     longDescription:
       // TODO: review — written from the map tags only. Add your role and specifics.
       "A rebuild of the Idaho Division of Financial Management's public website. It runs on WordPress with custom PHP organized in an MVC structure and is hosted on Azure. As a government site, accessibility was a core requirement throughout the build.",
-    heroImage: "/projects/dfm/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/dfm/thumbnail.webp",
+    images: ["/projects/dfm/1.webp"], 
     stack: {
       language: ["php"],
       cms: ["wordpress"],
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     longDescription:
       // TODO: review — written from the map tags only. Add audit scope, standard level (e.g. WCAG 2.1 AA), and outcomes.
       "Accessibility remediation for the Idaho State Tax Commission's WordPress website, bringing pages in line with WCAG guidelines. Work was tracked and delivered through Azure DevOps.",
-    heroImage: "/projects/itc/thumbnail.png",
+    heroImage: "/projects/itc/thumbnail.webp",
     images: [], // TODO: add screenshots
     stack: {
       cms: ["wordpress"],
@@ -222,12 +222,12 @@ export const projects: Project[] = [
     longDescription:
       // TODO: the map now lists Anthropic API, AWS EC2 and CI/CD — add a sentence on how each is used.
       "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend. The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching. The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records. The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
-    heroImage: "/projects/partyup/thumbnail.png",
+    heroImage: "/projects/partyup/thumbnail.webp",
     images: [
-      "/projects/partyup/1.png",
-      "/projects/partyup/2.png",
-      "/projects/partyup/3.png",
-      "/projects/partyup/4.png",
+      "/projects/partyup/1.webp",
+      "/projects/partyup/2.webp",
+      "/projects/partyup/3.webp",
+      "/projects/partyup/4.webp",
     ],
     stack: {
       language: ["typescript", "csharp"],
@@ -251,12 +251,12 @@ export const projects: Project[] = [
     description: "Track calories, meals, and progress with persistent user data.",
     longDescription:
       "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.",
-    heroImage: "/projects/calorie-counter/thumbnail.png",
+    heroImage: "/projects/calorie-counter/thumbnail.webp",
     images: [
-      "/projects/calorie-counter/1.png",
-      "/projects/calorie-counter/2.png",
-      "/projects/calorie-counter/3.png",
-      "/projects/calorie-counter/4.png",
+      "/projects/calorie-counter/1.webp",
+      "/projects/calorie-counter/2.webp",
+      "/projects/calorie-counter/3.webp",
+      "/projects/calorie-counter/4.webp",
     ],
     stack: {
       language: ["javascript", "php"],
@@ -278,8 +278,8 @@ export const projects: Project[] = [
     description: "Full-stack web forum with posts, comments, and Google sign-in.",
     longDescription:
       "Postit is a full-stack forum built with Next.js, React, and TypeScript, backed by PostgreSQL. Users sign in with their Google account through NextAuth.js, then create posts and comment on others. It was my first project pairing React with a server-rendered framework and a relational database.",
-    heroImage: "/projects/postit/thumbnail.png", // old: /images/apps/postIt.png
-    images: ["/projects/postit/1.png", "/projects/postit/2.png"],
+    heroImage: "/projects/postit/thumbnail.webp", // old: /images/apps/postIt.png
+    images: ["/projects/postit/1.webp", "/projects/postit/2.webp"],
     stack: {
       language: ["typescript"],
       frontend: ["react", "nextjs"],
@@ -303,11 +303,11 @@ export const projects: Project[] = [
     longDescription:
       // TODO: map tags this "Hackathon" — consider mentioning which hackathon.
       "Built with Vue and Phaser on the frontend and an Express + MongoDB (Mongoose) API with Auth0 authentication. I designed the backend systems and data models that support a shared world state across players, and implemented pseudo-multiplayer through persistent data instead of real-time networking.",
-    heroImage: "/projects/wwdragon/thumbnail.png",
+    heroImage: "/projects/wwdragon/thumbnail.webp",
     images: [
-      "/projects/wwdragon/1.png",
-      "/projects/wwdragon/2.png",
-      "/projects/wwdragon/3.png",
+      "/projects/wwdragon/1.webp",
+      "/projects/wwdragon/2.webp",
+      "/projects/wwdragon/3.webp",
     ],
     stack: {
       language: ["javascript"],
@@ -332,8 +332,8 @@ export const projects: Project[] = [
     longDescription:
       // TODO: review — written from the map tags only. Add genre, core loop and what you learned.
       "ToHero is a browser game built with Phaser for the game itself and Vue for the surrounding UI, bundled with Vite and deployed on Vercel.",
-    heroImage: "/projects/tohero/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/tohero/thumbnail.webp",
+    images: ["/projects/tohero/1.webp",],
     stack: {
       language: ["javascript"],
       frontend: ["vue", "phaser"],
@@ -352,11 +352,11 @@ export const projects: Project[] = [
       "Open-source post-grad platform for the CodeWorks community, built by a four-person alumni team.",
     longDescription:
       "Together with three other CodeWorks alumni, I co-founded and curated an open-source platform that helps the CodeWorks community keep learning after graduation. We built it in a shared repository with a Vue frontend, Express API, and MongoDB, and practiced team workflows like branching, code review, and splitting features. My largest contributions were on the backend.",
-    heroImage: "/projects/challenges/hero.jpg", // old: /images/apps/challenges1.jpg
+    heroImage: "/projects/challenges/thumbnail.webp",
     images: [
-      "/projects/challenges/1.jpg",
-      "/projects/challenges/2.jpg",
-      "/projects/challenges/3.jpg",
+      "/projects/challenges/1.webp",
+      "/projects/challenges/2.webp",
+      "/projects/challenges/3.webp",
     ],
     stack: {
       language: ["javascript"],
@@ -380,7 +380,7 @@ export const projects: Project[] = [
     longDescription:
       // TODO: review — written from the map tags only. Add client goals and results.
       "A freelance website for 4 Bar M Construction, built with Vue and Vite and styled with Tailwind. The site presents the company's services and work with a fast, responsive layout.",
-    heroImage: "/projects/4barm/thumbnail.png",
+    heroImage: "/projects/4barm/thumbnail.webp",
     images: [], // TODO: add screenshots
     stack: {
       language: ["javascript"],
@@ -401,8 +401,8 @@ export const projects: Project[] = [
     longDescription:
       // TODO: review — written from the map tags only. Add filter types, how it hooks into Elementor, and test setup.
       "Filter Forge is a WordPress plugin written in PHP that adds product filtering to WooCommerce stores and integrates with Elementor so filters can be placed from the page builder. The plugin is covered by automated tests.",
-    heroImage: "/projects/filter-forge/thumbnail.png",
-    images: [], // TODO: add screenshots
+    heroImage: "/projects/filter-forge/thumbnail.webp",
+    images: [],
     stack: {
       language: ["php"],
       cms: ["wordpress", "woocommerce", "elementor"],
@@ -420,11 +420,11 @@ export const projects: Project[] = [
       "Social media app for organizing and sharing user-generated content.",
     longDescription:
       "Keepr is a social media application built with a .NET backend in C# and a Vue.js frontend. Users create and manage their own content and curate posts from other users into personalized vaults. This project strengthened my full-stack skills, especially C#, RESTful APIs, and relational data modeling with MySQL.",
-    heroImage: "/projects/keepr/thumbnail.png",
+    heroImage: "/projects/keepr/thumbnail.webp",
     images: [
-      "/projects/keepr/1.png",
-      "/projects/keepr/2.png",
-      "/projects/keepr/3.png",
+      "/projects/keepr/1.webp",
+      "/projects/keepr/2.webp",
+      "/projects/keepr/3.webp",
     ],
     stack: {
       language: ["csharp", "javascript"],
@@ -444,8 +444,8 @@ export const projects: Project[] = [
     description: "Recipe-sharing app for saving, discovering, and favoriting dishes.",
     longDescription:
       "All-Spice is a recipe-sharing web app where users save their own recipes, discover new dishes, and favorite the ones they love. It's built with a C# backend, a MySQL relational schema (recipes, ingredients, favorites), and a Vue frontend. The project sharpened my skills in designing user-friendly interfaces and modeling many-to-many relationships.",
-    heroImage: "/projects/allspice/thumbnail.png", // old: /images/apps/allSpice.png
-    images: ["/projects/allspice/1.png", "/projects/allspice/2.png"],
+    heroImage: "/projects/all-spice/thumbnail.webp", 
+    images: ["/projects/all-spice/1.webp", "/projects/all-spice/2.webp"],
     stack: {
       language: ["csharp", "javascript"],
       frontend: ["vue"],
@@ -464,8 +464,8 @@ export const projects: Project[] = [
     description: "Event management app for creating events and reserving tickets.",
     longDescription:
       "Tower is an event management web app where users create events, discover new ones, and reserve tickets. Building it taught me how to handle capacity limits, ticket reservations, and event cancellation states with a Vue + Express + MongoDB stack.",
-    heroImage: "/projects/tower/thumbnail.png", // old: /images/apps/tower.png
-    images: ["/projects/tower/1.png", "/projects/tower/2.png"],
+    heroImage: "/projects/tower/thumbnail.webp", // old: /images/apps/tower.png
+    images: ["/projects/tower/1.webp", "/projects/tower/2.webp"],
     stack: {
       language: ["javascript"],
       frontend: ["vue"],
@@ -485,11 +485,11 @@ export const projects: Project[] = [
     description: "Gamified fitness app with custom routines and earnable points.",
     longDescription:
       "CodeFitness turns working out into a game. Users browse a large exercise library, build personalized routines, and earn points for completing workouts. On this group project I served as project manager and product owner — defining features, prioritizing the backlog, and keeping the team aligned — while also contributing as a developer. It taught me a lot about leading a team as well as using gamification to make a web app engaging and motivating.",
-    heroImage: "/projects/codefitness/thumbnail.png", // old: /images/apps/codeFitness.png
+    heroImage: "/projects/codefitness/thumbnail.webp",
     images: [
-      "/projects/codefitness/1.png",
-      "/projects/codefitness/2.png",
-      "/projects/codefitness/3.png",
+      "/projects/codefitness/1.webp",
+      "/projects/codefitness/2.webp",
+      "/projects/codefitness/3.webp",
     ],
     stack: {
       language: ["javascript"],
@@ -511,8 +511,8 @@ export const projects: Project[] = [
     description: "Client website for a pet-boarding business, built with SEO in mind.",
     longDescription:
       "A production website built for a client that has driven real traffic to their business. Search visibility was the client's top priority, so this project was a deep dive into SEO: semantic markup, metadata, page performance, and responsive layouts.",
-    heroImage: "/projects/puppylove/thumbnail.png", // old: /images/apps/puppylovesuites.png
-    images: ["/projects/puppylove/1.png", "/projects/puppylove/2.png"],
+    heroImage: "/projects/puppy-love-suites/thumbnail.webp", 
+    images: ["/projects/puppy-love-suites/1.webp", "/projects/puppy-love-suites/2.webp"],
     stack: {
       language: ["javascript", "html"],
       frontend: ["vue"],
@@ -531,8 +531,8 @@ export const projects: Project[] = [
     description: "Recreation of a futuristic galaxy-travel agency site in React.",
     longDescription:
       "A front-end reproduction of a futuristic galaxy travel agency website, built with React, TypeScript, and Tailwind. It was an exercise in translating a design into reusable, typed components and responsive layouts.",
-    heroImage: "/projects/glxtrvl/thumbnail.png", // old: /images/apps/glxTrvl.png
-    images: ["/projects/glxtrvl/1.png"],
+    heroImage: "/projects/glx-trvl/thumbnail.webp",
+    images: ["/projects/glx-trvl/1.webp"],
     stack: {
       language: ["typescript"],
       frontend: ["react"],
@@ -549,11 +549,11 @@ export const projects: Project[] = [
     description: "Dragon Ball–themed clicker game in raw HTML, CSS, and JavaScript.",
     longDescription:
       "A clicker game where you fight your way through enemies from Dragon Ball Z, with an upgrade shop and unlockable characters. Built with raw HTML, CSS, and JavaScript — no frameworks or libraries — it was a great exercise in DOM manipulation, game-state management, and layout fundamentals.",
-    heroImage: "/projects/saiyan-clicker/thumbnail.png",
+    heroImage: "/projects/saiyan-clicker/thumbnail.webp",
     images: [
-      "/projects/saiyan-clicker/1.png",
-      "/projects/saiyan-clicker/2.png",
-      "/projects/saiyan-clicker/3.png",
+      "/projects/saiyan-clicker/1.webp",
+      "/projects/saiyan-clicker/2.webp",
+      "/projects/saiyan-clicker/3.webp",
     ],
     stack: {
       language: ["javascript", "html"],
@@ -571,11 +571,11 @@ export const projects: Project[] = [
     description: "My earlier portfolio sites: a Three.js 3D version and its Vue rebuild.",
     longDescription:
       "My first portfolio used Three.js to build an interactive 3D landing page. Over the following months I rebuilt it as a cleaner, more maintainable Vue + Bootstrap site with a centralized reactive data store and filterable project tags. Comparing the two shows how my approach to structure and scalability evolved.",
-    heroImage: "/projects/homepage/thumbnail.png", // old: /images/apps/landing.png
+    heroImage: "/projects/portfolio/thumbnail.webp", 
     images: [
-      "/projects/homepage/1.png", // old: oldLanding.png
-      "/projects/homepage/2.png", // old: oldLanding2.png
-      "/projects/homepage/3.png", // old: landing2.png
+      "/projects/portfolio/1.webp", 
+      "/projects/portfolio/2.webp", 
+      "/projects/portfolio/3.webp", 
     ],
     stack: {
       language: ["javascript"],
