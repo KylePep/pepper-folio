@@ -245,6 +245,7 @@ export const projects: Project[] = [
       practice: ["rest", "pwa"],
     },
     liveUrl: "https://partyup.kylepep.dev/",
+    githubUrl: "https://github.com/KylePep/PartyUp",
   },
   {
     id: "calorie-counter",
@@ -326,6 +327,7 @@ export const projects: Project[] = [
       practice: ["rest", "hackathon"], // + hackathon (from map)
     },
     liveUrl: "https://world-war-dragon.onrender.com/",
+    githubUrl: "https://github.com/KylePep/world_war_dragon",
   },
 
   // ───────────── NEW: game (from map) ─────────────
@@ -346,6 +348,7 @@ export const projects: Project[] = [
       devops: ["vercel", "vite"],
     },
     liveUrl: "https://demo-game-v3-ybb1.vercel.app",
+    githubUrl: "https://github.com/KylePep/ToHero",
   },
 
   {
