@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Geist,
   Geist_Mono,
@@ -16,6 +16,7 @@ import ScreenShake from "@/components/ScreenShake";
 import Navbar from "@/components/Navbar";
 import "@hackernoon/pixel-icon-library/fonts/iconfont.css";
 import { CollectiblesProvider } from "@/components/collectibles/CollectiblesContext";
+import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,6 +52,12 @@ export const metadata: Metadata = {
   title: "Kyle Peppersack Portfolio",
   description:
     "Kyle Peppersack is a web developer. This game-themed portfolio presents his projects, skills and background.",
+  applicationName: "KylePep",
+  appleWebApp: { title: "KylePep", statusBarStyle: "black" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1b1626",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -60,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${pixelSans.variable} ${pixelMono.variable} ${cartFonts} h-full antialiased`}
     >
       <body className="h-dvh flex flex-col overflow-hidden" >
+        <ServiceWorkerRegistrar />
         <CollectiblesProvider>
           <SiteHeader />
           <Navbar />
