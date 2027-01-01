@@ -348,7 +348,7 @@ export const projects: Project[] = [
       devops: ["vercel", "vite"],
     },
     liveUrl: "https://demo-game-v3-ybb1.vercel.app",
-    githubUrl: "https://github.com/KylePep/ToHero",
+    githubUrl: "https://github.com/KylePep/demo-game-v3",
   },
 
   {
