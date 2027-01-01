@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { CollectibleId } from "@/lib/collectiblesData";
+import { CONTACT } from "@/lib/contact";
 
 /* ------------------------------------------------------------------
    ART — point a key at a PNG in /public to replace its placeholder.
@@ -239,7 +240,7 @@ export const HOBBIES: Hobby[] = [
       <>
         <p>Please take a look at my resume, a full-stack software engineer.</p>
         <p>
-          <a href="/resume.pdf" target="_blank" rel="noopener">
+          <a href={CONTACT.resume} target="_blank" rel="noopener">
             Download my resume (PDF)
           </a>
         </p>

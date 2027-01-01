@@ -50,7 +50,7 @@ export const SKILL_DEFS = {
   vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png", description: "Progressive framework for building component-based interfaces." },
   nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg", description: "React framework with routing, server rendering and API routes." },
   threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png", description: "WebGL library for 3D scenes in the browser." },
-  inertia: { label: "Inertia.js", layer: "frontend", description: "Serves Vue or React pages from server routes, with no separate API." },
+  inertia: { label: "Inertia.js", layer: "frontend", icon: "/icons/frontend/inertia.svg", description: "Serves Vue or React pages from server routes, with no separate API." },
   phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png", description: "2D game framework for building browser games." },
 
   // Styling & UI
@@ -71,7 +71,7 @@ export const SKILL_DEFS = {
   // Data
   postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg", description: "Open-source relational database with strong SQL support." },
   mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png", description: "Widely used open-source relational database." },
-  neon: { label: "Neon", layer: "database", description: "Serverless PostgreSQL host that scales to zero between requests." },
+  neon: { label: "Neon", layer: "database", icon: "/icons/database/neon.svg", description: "Serverless PostgreSQL host that scales to zero between requests." },
   mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png", description: "Document database that stores flexible JSON-like records." },
 
   // ORM

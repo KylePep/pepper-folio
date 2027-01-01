@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { COLLECTIBLES, ALL_COLLECTIBLE_IDS } from "@/lib/collectiblesData";
 import { useCollectibles } from "@/components/collectibles/CollectiblesContext";
 import { ContactModal } from "@/components/ContactModal";
+import { CONTACT } from "@/lib/contact";
 
 const navText = "font-pixel-mono text-xs md:text-base";
 
@@ -52,7 +53,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop only. On smaller screens the resume lives in the Contact modal. */}
-        <a href="/resume.pdf" target="_blank" rel="noopener" className={`${navText} hidden lg:block`}>
+        <a href={CONTACT.resume} target="_blank" rel="noopener" className={`${navText} hidden lg:block`}>
           Resume
         </a>
         <ContactModal triggerClassName={`m-0 cursor-pointer p-0 ${navText}`} />
