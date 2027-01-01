@@ -50,6 +50,7 @@ export const SKILL_DEFS = {
   vue: { label: "Vue.js", layer: "frontend", icon: "/icons/frontend/vue.png", description: "Progressive framework for building component-based interfaces." },
   nextjs: { label: "Next.js", layer: "frontend", icon: "/icons/frontend/nextjs.svg", description: "React framework with routing, server rendering and API routes." },
   threejs: { label: "Three.js", layer: "frontend", icon: "/icons/frontend/threejs.png", description: "WebGL library for 3D scenes in the browser." },
+  inertia: { label: "Inertia.js", layer: "frontend", description: "Serves Vue or React pages from server routes, with no separate API." },
   phaser: { label: "Phaser", layer: "frontend", icon: "/icons/frontend/phaser.png", description: "2D game framework for building browser games." },
 
   // Styling & UI
@@ -70,6 +71,7 @@ export const SKILL_DEFS = {
   // Data
   postgresql: { label: "PostgreSQL", layer: "database", icon: "/icons/database/postgresql.svg", description: "Open-source relational database with strong SQL support." },
   mysql: { label: "MySQL", layer: "database", icon: "/icons/database/mysql.png", description: "Widely used open-source relational database." },
+  neon: { label: "Neon", layer: "database", description: "Serverless PostgreSQL host that scales to zero between requests." },
   mongodb: { label: "MongoDB", layer: "database", icon: "/icons/database/mongodb.png", description: "Document database that stores flexible JSON-like records." },
 
   // ORM
@@ -107,6 +109,7 @@ export const SKILL_DEFS = {
   accessibility: { label: "Accessibility", layer: "practice", description: "Building so people using assistive tech can use the site." },
   wcag: { label: "WCAG Compliance", layer: "practice", description: "Meeting the Web Content Accessibility Guidelines standard." },
   seo: { label: "SEO", layer: "practice", description: "Structure and metadata that help search engines find a site." },
+  pwa: { label: "Progressive Web App", layer: "practice", description: "Web apps that install to a home screen and open like native apps." },
   responsive: { label: "Responsive Design", layer: "practice", description: "Layouts that adapt from phones to wide desktops." },
   ecommerce: { label: "E-commerce", layer: "practice", description: "Catalogs, carts and checkout for selling online." },
   plugin: { label: "Plugin Development", layer: "practice", description: "Extending a platform with custom installable plugins." },
@@ -218,11 +221,11 @@ export const projects: Project[] = [
     description:
       "Full-stack SaaS matchmaking platform for multiplayer gaming built around structured character-based data models and API-driven UI.",
     longDescription:
-      // TODO: the map now lists Anthropic API, AWS EC2 and CI/CD — add a sentence on how each is used.
+      // TODO: the map now lists Anthropic API and CI/CD — add a sentence on how each is used.
       "PartyUp is a full-stack SaaS web application that implements a data-driven matchmaking system for multiplayer games. The platform is built with an ASP.NET Core 8 REST API, PostgreSQL, EF Core, and a React + TypeScript frontend.\n\n" +
       "The core architecture centers on a structured, character-based data model where users create game-specific character profiles derived from external game metadata via the RAWG.io API. These structured profiles are normalized into relational database entities that support efficient querying and matching.\n\n" +
       "The backend implements JWT authentication, BCrypt password hashing, and a relational schema designed around interaction tracking and deduplicated match generation. This includes a self-referencing CharacterInteraction table for user actions and a CharacterMatch table that enforces deterministic GUID ordering to prevent duplicate match records.\n\n" +
-      "The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The system is containerized with Docker and deployed as a full-stack SaaS application.",
+      "The frontend is a React + TypeScript SPA that consumes REST APIs and renders dynamic, data-driven UI flows based on game-specific metadata and user-defined character attributes. The frontend installs as a PWA. The API is containerized with Docker and runs on Render, backed by a Neon serverless PostgreSQL database.",
     heroImage: "/projects/partyup/thumbnail.webp",
     images: [
       "/projects/partyup/1.webp",
@@ -234,12 +237,12 @@ export const projects: Project[] = [
       language: ["typescript", "csharp"],
       frontend: ["react"],
       backend: ["dotnet"],
-      database: ["postgresql"],
-      orm: [ "efcore"],
+      database: ["postgresql", "neon"],
+      orm: ["efcore"],
       auth: ["jwt", "bcrypt"],
-      devops: ["docker", "aws", "cicd"], // + aws, cicd (from map)
+      devops: ["docker", "render", "cicd"],
       integration: ["rawg", "anthropic"], // + anthropic (from map)
-      practice: ["rest"],
+      practice: ["rest", "pwa"],
     },
     liveUrl: "https://partyup.kylepep.dev/",
   },
@@ -249,10 +252,11 @@ export const projects: Project[] = [
     kind: "personal",
     accent: "#7FB52E",
     featured: true, // note: map does NOT tag this Featured
-    description: "Track calories, meals, and progress with persistent user data.",
+    description: "Set a calorie goal, log food by search or barcode scan, and watch the day fill in block by block.",
     longDescription:
-      "A full-stack nutrition tracker built with Vue, Laravel, and PostgreSQL. Includes user authentication, image uploads stored in Google Cloud Storage, and integration with the USDA FoodData API. Much of the work went into normalizing inconsistent external food data so the user experience stays smooth and predictable.\n\n" +
-      "One of the main goals for the frontend was showing calories as blocks instead of just a number. Your daily total fills in block by block, kind of like a progress bar, so you can see exactly how much each food counts toward the day.",
+      "A full-stack calorie and nutrition tracker built as a single Laravel 11 app, with Vue 3 pages served through Inertia.js so there's no separate API layer to maintain. It estimates your daily energy needs (TDEE) from the Mifflin-St Jeor formula, and weight-loss goals never drop below a safe minimum. Food comes from the USDA FoodData Central database, either by search or by scanning a product barcode with your phone camera. The USDA API is proxied through Laravel so the key never reaches the browser. You can also create your own foods, with photos cropped in the browser and stored in Google Cloud Storage.\n\n" +
+      "One of the main goals for the frontend was showing calories as blocks instead of just a number. Each day is a grid of 100-calorie squares, and the ones inside your goal range light up, so you can see exactly how much room each food takes. The app also suggests foods that fit each meal, tracks weigh-ins and milestones, and starts each day in your own timezone so a late-night snack lands on the right date.\n\n" +
+      "It installs as a PWA and runs as a Docker container on Render, with a Neon serverless PostgreSQL database. Moving to Postgres meant fixing real portability bugs, like raw SQL that passed a decimal to an integer column.",
     heroImage: "/projects/calorie-counter/thumbnail.webp",
     images: [
       "/projects/calorie-counter/1.webp",
@@ -262,15 +266,16 @@ export const projects: Project[] = [
     ],
     stack: {
       language: ["javascript", "php"],
-      frontend: ["vue"],
+      frontend: ["vue", "inertia"],
       styling: ["tailwind"],
       backend: ["laravel"],
-      database: ["postgresql"],
-      devops: ["gcs"],
+      database: ["postgresql", "neon"],
+      devops: ["docker", "render", "gcs"],
       integration: ["usda"],
-      practice: ["rest"],
+      practice: ["mvc", "testing", "pwa"],
     },
-    githubUrl: "https://github.com/KylePep/calorie-counter", // + from map
+    liveUrl: "https://calorie-counter.kylepep.dev/",
+    githubUrl: "https://github.com/KylePep/calorie-counter",
   },
   {
     id: "postit",

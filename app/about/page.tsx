@@ -549,7 +549,7 @@ export default function AboutPage() {
               <SideScrollGrid>
                 <Board rows={2} colStart={1} colspan={4}>
                   <Sign world="Side Project" title="PartyUp">
-                    <p>Matchmaking for multiplayer gamers. React, .NET, PostgreSQL, Docker, AWS.</p>
+                    <p>Matchmaking for multiplayer gamers. React, .NET, PostgreSQL, Docker, Render.</p>
                     <SignLink href="https://partyup.kylepep.dev">Try it →</SignLink>
                   </Sign>
                 </Board>

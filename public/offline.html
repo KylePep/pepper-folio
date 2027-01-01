@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1b1626" />
+  <title>No signal · Kyle Peppersack Portfolio</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; text-align: center;
+      background: #1b1626; color: #f4ecd8;
+      font-family: ui-monospace, "Courier New", monospace;
+    }
+    img { width: 192px; image-rendering: pixelated; }
+    h1 { font-size: 1.25rem; letter-spacing: 0.2em; margin: 1.5rem 0 0.5rem; }
+    p { opacity: 0.8; margin: 0 1.5rem 1.5rem; }
+    button {
+      font: inherit; color: #1b1626; background: #f4ecd8; border: 0;
+      padding: 0.6rem 1.2rem; cursor: pointer; box-shadow: 4px 4px 0 #3f3222;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/pwa/icon-192.png" alt="" />
+    <h1>NO SIGNAL</h1>
+    <p>You're offline. Reconnect and press continue.</p>
+    <button type="button" onclick="location.reload()">Continue ▶</button>
+  </main>
+</body>
+</html>
