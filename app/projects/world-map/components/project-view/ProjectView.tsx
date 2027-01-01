@@ -11,6 +11,9 @@ type Props = { project: Project; onClose: () => void };
 
 export function ProjectView({ project, onClose }: Props) {
   const details = getProjectDetails(project.slug);
+  // The project record decides whether there's a live site. The map marker's url is only a
+  // fallback for markers with no record, since for some projects it points at the repo.
+  const liveUrl = details ? details.liveUrl : project.url || undefined;
   const panelRef = useRef<HTMLElement>(null);
 
   // Escape closes the panel.
@@ -72,7 +75,7 @@ export function ProjectView({ project, onClose }: Props) {
             <div className="flex flex-col-reverse md:flex-row justify-end gap-2">
               <div className="hidden md:block">
                 <ProjectLinks
-                  liveUrl={details?.liveUrl ?? (project.url || undefined)}
+                  liveUrl={liveUrl}
                   githubUrl={details?.githubUrl}
                 />
               </div>
@@ -88,7 +91,7 @@ export function ProjectView({ project, onClose }: Props) {
           </div>
           <div className="block md:hidden pt-2">
             <ProjectLinks
-              liveUrl={details?.liveUrl ?? (project.url || undefined)}
+              liveUrl={liveUrl}
               githubUrl={details?.githubUrl}
             />
           </div>

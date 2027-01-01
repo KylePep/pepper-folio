@@ -296,7 +296,6 @@ export const projects: Project[] = [
       auth: ["nextauth", "oauth"],
       devops: ["vercel"],
     },
-    liveUrl: "https://postit-4enw.vercel.app/",
     githubUrl: "https://github.com/KylePep/postit",
   },
   {

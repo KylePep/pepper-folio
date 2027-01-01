@@ -402,11 +402,13 @@ export default function AboutPage() {
                     Auth, relational schemas and third-party APIs in .NET and Node, plus production PHP for state clients. New projects and large existing ones.
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               <SideScrollGrid>
                 <Tags colStart={1} first={<Pickup label=".NET" image="/icons/backend/dotnet.svg" />} second={<Pickup label="NODE" image="/icons/backend/nodejs_express.svg" />} />
                 <Tags colStart={4} first={<Pickup label="PHP" image="/icons/languages/php.svg" />} />
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* FULL-STACK DELIVERY */}
@@ -416,11 +418,13 @@ export default function AboutPage() {
                     I take features from the UI through the API and database to deploy.
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               <SideScrollGrid>
                 <Tags colStart={1} first={<Pickup label="REACT" image="/icons/frontend/react.png" />} second={<Pickup label="TYPESCRIPT" image="/icons/languages/typescript.png" />} />
                 <Tags colStart={4} first={<Pickup label="POSTGRESQL" image="/icons/database/postgresql.svg" />} />
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* ACCESSIBILITY */}
@@ -430,10 +434,12 @@ export default function AboutPage() {
                     WCAG 2.1 remediation on state government sites, using Axe and Siteimprove.
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               <SideScrollGrid>
                 <Tags colStart={1} first={<Pickup label="WCAG 2.1" image="/icons/misc/wcag.svg" />} />
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* AI */}
@@ -443,10 +449,12 @@ export default function AboutPage() {
                     PartyUp uses the Anthropic API to generate a profile schema for each game.
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               <SideScrollGrid>
                 <Tags colStart={1} first={<Pickup label="ANTHROPIC API" image="/icons/misc/anthropic.png" />} />
+                <Ground height="quarter" />
               </SideScrollGrid>
 
             </World>
@@ -543,6 +551,7 @@ export default function AboutPage() {
                   <Sign world="Feb–Jun 2026" title="Between Contracts" />
                 </Board>
                 <Line>So I built something.</Line>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* PARTYUP */}
@@ -554,6 +563,7 @@ export default function AboutPage() {
                   </Sign>
                 </Board>
                 <Line>It&apos;s live. Go find a group.</Line>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* WORLD WAR DRAGON */}
@@ -565,6 +575,7 @@ export default function AboutPage() {
                   </Sign>
                 </Board>
                 <Line>A valiant effort!</Line>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* Filter Forge */}
@@ -576,10 +587,11 @@ export default function AboutPage() {
                     {/* <SignLink href="/projects">See it →</SignLink> */}
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
             </World>
 
-            <Gate time="night" chapter="Miles to Go" >
+            <Gate time="night" chapter="Miles to Go" platHeight="quarter" >
               <Collectible id="longSword" size={128} />
             </Gate>
 
@@ -595,7 +607,7 @@ export default function AboutPage() {
                 { src: "/adventure/5_night/Starry_night_2.png", speed: 0.8, height: "100%" },
               ]}
               foreground={[
-                { src: "/adventure/5_night/Starry_night_1.png", speed: 1.4, height: "100%" },
+                { src: "/adventure/5_night/Starry_night_1.png", speed: 1.4, height: "100%", x: "64px" },
               ]}
             >
               {/* HOW I WORK */}
@@ -606,6 +618,7 @@ export default function AboutPage() {
                     <p>I want my code to be easy for the next engineer to work in.</p>
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* OUTSIDE OF WORK */}
@@ -616,6 +629,7 @@ export default function AboutPage() {
                   </Sign>
                 </Board>
                 <Line>The fun part is learning under pressure.</Line>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* CONTACT: links live inside the sign, so nothing sits right under it */}
@@ -626,11 +640,13 @@ export default function AboutPage() {
                     <ContactLinks />
                   </Sign>
                 </Board>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* breathing room under the stars */}
               <SideScrollGrid>
                 <Line>If you made it this far, I appreciate you taking the time.</Line>
+                <Ground height="quarter" />
               </SideScrollGrid>
 
               {/* THE END */}
@@ -645,7 +661,7 @@ export default function AboutPage() {
                   </Sign>
                 </Board>
 
-                <GridCell col={3} colSpan={2} row={4} className="flex gap-4">
+                <GridCell col={3} colSpan={2} row={4} className="flex gap-4 z-100">
                   <p className="text-sm opacity-70">
                     Icons from{" "}
                     <a href="https://pixeliconlibrary.com" className="underline">Pixel Icon Library</a>{" "}
@@ -657,6 +673,7 @@ export default function AboutPage() {
                   </p>
                 </GridCell>
 
+                <Ground height="quarter" />
               </SideScrollGrid>
             </World>
           </div>
