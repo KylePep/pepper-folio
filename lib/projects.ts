@@ -232,6 +232,9 @@ export const projects: Project[] = [
       "/projects/partyup/2.webp",
       "/projects/partyup/3.webp",
       "/projects/partyup/4.webp",
+      "/projects/partyup/5.webp",
+      "/projects/partyup/6.webp",
+      "/projects/partyup/7.webp",
     ],
     stack: {
       language: ["typescript", "csharp"],
