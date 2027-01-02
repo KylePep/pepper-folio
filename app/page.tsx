@@ -3,6 +3,7 @@
 import { useState } from "react";
 import DraggableCart from "@/components/DraggableCart";
 import PixelParticles from "@/components/PixelParticles";
+import { useShare } from "@/components/useShare";
 import { navLink } from "@/components/navLinks";
 import { CONTACT } from "@/lib/contact";
 
@@ -18,6 +19,7 @@ const socialClass =
 
 export default function Landing() {
   const [hasDragged, setHasDragged] = useState(false);
+  const { share, status } = useShare();
 
   const trackSpotlight = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -39,6 +41,15 @@ export default function Landing() {
         <a href={CONTACT.email} aria-label="Email" title="Email" className={socialClass}>
           <span className="hn hn-envelope" aria-hidden />
         </a>
+        <button type="button" onClick={share} aria-label="Share" title="Share" className={`${socialClass} relative`}>
+          <span className="hn hn-share" aria-hidden />
+          <span
+            aria-live="polite"
+            className="absolute top-full right-1/2 translate-x-1/2 mt-1 whitespace-nowrap font-pixel-mono text-[10px]"
+          >
+            {status === "copied" ? "Copied!" : status === "failed" ? "Couldn't share" : ""}
+          </span>
+        </button>
         <a href={CONTACT.resume} target="_blank" rel="noopener" className={`${socialClass} font-pixel-mono text-xs md:text-sm`}>
           Resume
         </a>
