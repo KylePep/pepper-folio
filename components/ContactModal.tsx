@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Modal from "./Modal";
+import { useShare } from "./useShare";
 import { CONTACT as LINKS } from "@/lib/contact";
 
 const linkClass =
@@ -14,6 +15,7 @@ type ContactModalProps = {
 
 export function ContactModal({ triggerClassName = "" }: ContactModalProps) {
   const [open, setOpen] = useState(false);
+  const { share, status } = useShare();
 
   return (
     <>
@@ -48,6 +50,14 @@ export function ContactModal({ triggerClassName = "" }: ContactModalProps) {
             <a href={LINKS.resume} target="_blank" rel="noopener" className={linkClass}>
               Resume <span aria-hidden>→</span>
             </a>
+          </li>
+          <li>
+            <button type="button" onClick={share} className={`${linkClass} w-full`}>
+              <span aria-live="polite">
+                {status === "copied" ? "Link copied!" : status === "failed" ? "Couldn't share" : "Share"}
+              </span>
+              <span className="hn hn-share" aria-hidden />
+            </button>
           </li>
         </ul>
       </Modal>
