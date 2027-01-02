@@ -11,6 +11,9 @@ type Props = { project: Project; onClose: () => void };
 
 export function ProjectView({ project, onClose }: Props) {
   const details = getProjectDetails(project.slug);
+  // The project record decides whether there's a live site. The map marker's url is only a
+  // fallback for markers with no record, since for some projects it points at the repo.
+  const liveUrl = details ? details.liveUrl : project.url || undefined;
   const panelRef = useRef<HTMLElement>(null);
 
   // Escape closes the panel.
@@ -45,7 +48,7 @@ export function ProjectView({ project, onClose }: Props) {
       role="dialog"
       aria-labelledby="project-title"
       style={{ "--accent": accent, "--rarity": rarity.color } as CSSProperties}
-      className="qv-panel absolute inset-x-0 bottom-0 z-20 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:pb-0 md:mt-4 md:inset-x-auto md:inset-y-0 md:left-0 md:h-4/5 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
+      className="qv-panel absolute inset-x-0 bottom-0 z-50 flex h-4/5 pb-24 mx-4 flex-col overflow-y-auto bg-[#f4ecd8] text-stone-800 shadow-2xl border-t-4 border-[var(--accent)] rounded md:pb-0 md:mt-4 md:inset-x-auto md:inset-y-0 md:left-0 md:h-4/5 md:w-3/4 md:border-r-4 md:border-[var(--accent)] md:mb-0"
     >
       <div className="max-h-full overflow-auto">
 
@@ -72,7 +75,7 @@ export function ProjectView({ project, onClose }: Props) {
             <div className="flex flex-col-reverse md:flex-row justify-end gap-2">
               <div className="hidden md:block">
                 <ProjectLinks
-                  liveUrl={details?.liveUrl ?? (project.url || undefined)}
+                  liveUrl={liveUrl}
                   githubUrl={details?.githubUrl}
                 />
               </div>
@@ -88,7 +91,7 @@ export function ProjectView({ project, onClose }: Props) {
           </div>
           <div className="block md:hidden pt-2">
             <ProjectLinks
-              liveUrl={details?.liveUrl ?? (project.url || undefined)}
+              liveUrl={liveUrl}
               githubUrl={details?.githubUrl}
             />
           </div>

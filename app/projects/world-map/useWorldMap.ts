@@ -59,7 +59,7 @@ export function useWorldMap(linkedSlug?: string | null) {
       registerMarkerIcons(map);
       mapRef.current = map;
       setMapInstance(map);
-      map.addControl(new NavigationControl({ showCompass: false }), "bottom-right");
+      map.addControl(new NavigationControl({ showCompass: false }), "top-right");
 
       map.on("click", (e) => console.log([e.lngLat.lng, e.lngLat.lat]));
 
